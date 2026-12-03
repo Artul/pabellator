@@ -9,9 +9,15 @@ import {WeaponSheet} from "./modules/sheets/WeaponSheet.js";
 import {ItemSheet} from "./modules/sheets/ItemSheet.js";
 import {ItemDataModel} from "./modules/models/abstracts/ItemDataModel.js";
 import {ArmorSheet} from "./modules/sheets/ArmorSheet.js";
+import {InitKeybinds} from "./modules/keybinds.js";
+import {InitSettings} from "./modules/settings.js";
+import {InitSpectatorCamera} from "./modules/spectatorCamera.js";
 
 Hooks.once("init", async () => {
     console.log("PaBellator | Initializing Pen and Bellator System");
+    game.pabellator = {};
+    InitKeybinds();
+
     CONFIG.PABELLATOR = PABELLATOR;
     CONFIG.INITIALIZING = true;
 
@@ -40,6 +46,14 @@ Hooks.once("init", async () => {
 });
 
 Hooks.once("ready", async () => {
+    InitSettings();
+    InitSpectatorCamera();
+    game.socket.on("module.pabellator", (event) => {
+        if (event === "toggle-combat-mode") {
+            game.pabellator.spectatorCamera?.ToggleCombatMode();
+        }
+    });
+
    CONFIG.INITIALIZING = false;
    if (!game.user.isGM) {
        return;

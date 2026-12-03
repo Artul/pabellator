@@ -95,3 +95,38 @@
     filter: brightness(1.2);
   }
 }
+
+
+
+
+
+
+
+
+
+
+/////// SPECTATOR
+body.pabellator-hide-ui #ui-left,
+body.pabellator-hide-ui #ui-middle,
+body.pabellator-hide-ui #ui-right,
+body.pabellator-hide-ui #players,
+body.pabellator-hide-ui #hotbar,
+body.pabellator-hide-ui #navigation,
+body.pabellator-hide-ui #controls,
+body.pabellator-hide-ui #sidebar {
+  display: none !important;
+}
+.currency {
+  flex-flow: wrap;
+}
+.currency::before {
+  content: "";
+  flex-basis: 100%;
+  order: 6;
+}
+.currency > label {
+  order: 1;
+}
+.currency > label:nth-child(n + 6) {
+  order: 7;
+}
