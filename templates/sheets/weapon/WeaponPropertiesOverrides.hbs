@@ -1,0 +1,23 @@
+<div class="weapon-properties-overrides">
+    {{#each activePropertyOverrides as |property|}}
+        <fieldset class="property-override-group">
+            <legend>{{localize property.label}}</legend>
+            {{#each property.groups as |group|}}
+                <div class="field-group">
+                    <label class="group-label">{{localize group.label}}</label>
+                    <div class="group-inputs">
+                        {{#each group.fields as |field|}}
+                            {{#if field.isSelect}}
+                                <select class="input-field" name="system.properties.{{property.key}}.overrides.{{field.path}}" {{#unless @root.isEditing}}disabled{{/unless}}>
+                                    {{selectOptions field.options selected=field.value localize=field.localizeOptions}}
+                                </select>
+                            {{else}}
+                                <input class="input-field" type="{{#if field.isNumber}}number{{else}}text{{/if}}" name="system.properties.{{property.key}}.overrides.{{field.path}}" value="{{field.value}}" placeholder="{{localize field.placeholder}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+                </div>
+            {{/each}}
+        </fieldset>
+    {{/each}}
+</div>

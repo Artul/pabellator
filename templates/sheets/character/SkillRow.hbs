@@ -1,0 +1,19 @@
+<div class="skill-row" data-skill="{{key}}">
+    <span class="skill-name clickable-label" data-action="rollSkill" data-skill-id="{{key}}">{{localize (concat "PABELLATOR.skills." key)}}</span>
+    {{#with (lookup @root.character.skills key) as |skillData|}}
+        <div class="skill-progress" data-value="{{skillData.value}}">
+            {{#if @root.isEditing}}
+                {{#each @root.config.skillBonuses as |bonus index|}}
+                    {{#if index}}
+                        <div class="skill-progress-segment editable" data-action="skillLevel" data-skill-id="{{../../key}}" data-skill-level="{{index}}"></div>
+                    {{/if}}
+                {{/each}}
+            {{else}}
+                <div class="skill-progress-segment"></div>
+                <div class="skill-progress-segment"></div>
+                <div class="skill-progress-segment"></div>
+            {{/if}}
+        </div>
+        <output class="skill-value">{{skillData.modifier}}</output>
+    {{/with}}
+</div>

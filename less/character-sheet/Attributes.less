@@ -1,0 +1,49 @@
+.attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.attribute {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface-raised);
+
+  label {
+    display: block;
+    text-align: center;
+    font-size: .78rem;
+    font-weight: 700;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+.attribute-value {
+  display: block;
+  align-content: center;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  height: 32px;
+}
+.attribute-modifier {
+  display: block;
+  min-height: 1.1em;
+  margin-top: 3px;
+  color: var(--accent);
+  text-align: center;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .attributes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

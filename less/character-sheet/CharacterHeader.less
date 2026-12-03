@@ -1,0 +1,52 @@
+.character-header {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) 108px;
+  gap: 14px;
+  align-items: center;
+}
+
+.character-identity {
+  display: grid;
+  gap: 7px;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    border-radius: 7px;
+    font: inherit;
+
+    &:first-child { font-size: 1.2rem; font-weight: 700; }
+  }
+  .name {
+    color: var(--ink);
+    height: 32px;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .species {
+    color: var(--ink);
+    height: 32px;
+  }
+}
+
+.character-level {
+  display: flex;
+  aspect-ratio: 1;
+  margin: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 3rem;
+  font-weight: 700;
+  border-radius: 50%;
+  border-width: 3px;
+  border-style: solid;
+  border-color: var(--accent-strong);
+}
+
+.system-image {
+  width: 108px;
+  background-image: url(assets/PaBellatorLogo.png) !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}

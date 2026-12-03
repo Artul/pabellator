@@ -1,0 +1,61 @@
+.combat-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.combat-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+
+  &:first-child {
+    border-right: 1px solid var(--line);
+  }
+
+  .initiative-icon {
+    transition: color 0.15s ease;
+  }
+  &:hover .initiative-icon, &:hover .combat-stat-label {
+    color: var(--accent);
+  }
+}
+
+.combat-stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.combat-stat-symbol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 64px;
+  }
+
+  .armor-icon {
+    color: var(--accent);
+  }
+
+  .initiative-icon {
+    color: var(--muted);
+  }
+}
+
+.combat-stat-value {
+  position: absolute;
+  color: #20242b;
+  font-size: 24px;
+  font-weight: 900;
+  -webkit-text-stroke: 1.5px #111820;
+  paint-order: stroke fill;
+  line-height: 1;
+}

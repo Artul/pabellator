@@ -1,0 +1,46 @@
+@import "WeaponPropertiesGrid.less";
+@import "WeaponPropertiesOverrides.less";
+
+.field-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.group-label {
+  flex: 0 0 200px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.group-inputs {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+
+  // Basis-Verhalten: Passt sich an seinen Inhalt an und wächst bei freiem Platz mit
+  input,
+  select {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 60px;
+  }
+
+  // Zahlenfelder brauchen weniger Platz als Text/Formeln
+  input[type="number"] {
+    flex: 0 1 65px;
+    min-width: 50px;
+  }
+
+  // Text-/Formelfelder bekommen genug Mindestbreite, um sauber umzubrechen
+  input[type="text"] {
+    flex: 1 1 110px;
+    min-width: 90px;
+  }
+
+  // Dropdowns orientieren sich an der Breite ihrer Optionen und strecken sich bei Platz
+  select {
+    flex: 1 1 fit-content;
+    max-width: 100%;
+  }
+}

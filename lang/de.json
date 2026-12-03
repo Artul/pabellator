@@ -1,0 +1,195 @@
+{
+  "PABELLATOR": {
+    "sheets": {
+      "armor": {
+        "title": "Rüstungs daten",
+        "bonusTitle": "Rüstungs bonus"
+      },
+      "character": {
+        "sidebar": {
+          "health": "Leben",
+          "temporary-health": "Temporäre Leben",
+          "encumbrance": "Tragekapazität",
+          "death": "Todesnähe"
+        },
+        "skill-categories": {
+          "physical": {
+            "name": "Physisch",
+            "movement": "Bewegung"
+          },
+          "orientation": {
+            "name": "Orientierung"
+          },
+          "social": {
+            "name": "Sozial",
+            "expression": "Ausdruck",
+            "interaction": "Interagieren"
+          },
+          "craftsmanship": {
+            "name": "Handwerkskunst",
+            "everyday": "Alltag",
+            "technic": "Technik",
+            "mastery": "Meisterhandwerk"
+          },
+          "knowledge": {
+            "name": "Wissen",
+            "languages": "Sprachen",
+            "analysis": "Analyse",
+            "sciences": "Wissenschaften"
+          },
+          "fighting": {
+            "name": "Kämpfen",
+            "tactics": "Taktiken",
+            "warfare": "Kriegsführung"
+          },
+          "stealth": {
+            "name": "Heimlichkeit"
+          },
+          "arcana": {
+            "name": "Magie"
+          },
+          "specializedSkills": {
+            "name": "Spezialisierte Fertigkeiten"
+          }
+        }
+      },
+      "item": {
+        "description": "Beschreibung"
+      },
+      "weapon": {
+        "title": "Waffen daten",
+        "attackRollTitle": "Angriffswurf",
+        "attackRoll": {
+          "skill": "Fertigkeit",
+          "bonus": ""
+        },
+        "damageRollTitle": "Schadenswurf",
+        "damageRoll": {
+          "diceAmount": "",
+          "diceDenomination": "",
+          "bonus": "",
+          "type": "Schadensart"
+        },
+        "properties-title": "Eigenschaften",
+        "properties": {
+          "versatile": "Versatile",
+          "finesse": "Finesse",
+          "thrown": "Werfen"
+        }
+      }
+    },
+    "attributes": {
+      "willpower": "Willenskraft",
+      "dexterity": "Geschicklichkeit",
+      "intelligence": "Intelligenz",
+      "concentration": "Konzentration",
+      "bodyStrength": "Körperstärke",
+      "charisma": "Charisma",
+      "perception": "Wahrnehmung",
+      "stamina": "Ausdauer",
+      "luck": "Glück",
+      "fantasy": "Fantasie"
+    },
+    "skills": {
+      "athletic": "Athletik",
+      "acrobatic": "Akrobatik",
+      "stamina": "Ausdauer",
+      "riding": "Reiten",
+      "swimming": "Schwimmen",
+      "brawling": "Raufen",
+      "throwing": "Werfen",
+      "jumping": "Springen",
+      "balancing": "Balancieren",
+      "navigation": "Navigieren",
+      "localKnowledge": "Ortskunde",
+      "somatic": "Gestik",
+      "singing": "Singen",
+      "presenting": "Vortragen",
+      "etiquette": "Etikette",
+      "persuasion": "Überzeugen",
+      "deception": "Täuschen",
+      "intimidation": "Einschüchtern",
+      "negotiation": "Verhandeln",
+      "interrogation": "Verhören",
+      "performance": "Schauspielern",
+      "cooking": "Kochen",
+      "carving": "Schnitzen",
+      "sewing": "Nähen",
+      "mending": "Flicken",
+      "cleaning": "Reinigen",
+      "alchemy": "Alchemie",
+      "equipmentManufacturing": "Gerätebau",
+      "woodworking": "Holzbearbeitung",
+      "forging": "Schmiedekunst",
+      "weaponsmithing": "Waffenschmieden",
+      "timberConstruction": "Holzbau",
+      "engineeringOfMachinery": "Technik - Maschinen",
+      "complexEquipmentManufacturing": "Gerätebau - komplex",
+      "masteryOfAlchemy": "Alchemistische Meisterkunst",
+      "languages": "Sprachen",
+      "basicKnowledge": "Grundwissen",
+      "investigation": "Untersuchen",
+      "logic": "Logik",
+      "traceAnalysis": "Spurenkunde",
+      "natureStudies": "Naturkunde",
+      "medicine": "Medizin",
+      "occultism": "Okkultismus",
+      "arcaneKnowledge": "Arkanes Wissen",
+      "religion": "Religion",
+      "history": "Geschichte",
+      "sciences": "Wissenschaften",
+      "legalStudies": "Rechtskunde",
+      "astronomy": "Astronomie",
+      "geology": "Geologie",
+      "philosophy": "Philosophie",
+      "unarmedStyle": "Waffenloser Stil",
+      "shieldUse": "Schildführung",
+      "armedCloseQuartersCombat": "Bewaffneter Nahkampf",
+      "rangedCombat": "Fernkampf",
+      "strategy": "Strategie",
+      "tactics": "Taktiken",
+      "warfare": "Kriegsführung",
+      "siegecraft": "Belagerung",
+      "shadowing": "Beschatten",
+      "hiding": "Verstecken",
+      "disguising": "Verkleiden",
+      "pickpocketing": "Taschendiebstahl",
+      "pickingLocks": "Schlösser öffnen",
+      "untying": "Entfesseln",
+      "trapLore": "Fallenkunde",
+      "forgery": "Dokumenten Fälschung",
+      "spellcraft": "Zauberkunde",
+      "ritualMagic": "Ritualmagie",
+      "runeMagic": "Runenmagie",
+      "magicalAnalysis": "Magische Analyse",
+      "conjuration": "Beschwörungskunde",
+      "natureMagic": "Naturmagie",
+      "sacredMagic": "Heilige Magie",
+      "illusionMagic": "Illusionsmagie",
+      "elementalMagic": "Elementarmagie",
+      "soulMagic": "Seelenmagie",
+      "timeMagic": "Zeitmagie",
+      "shadowMagic": "Schattenmagie",
+      "highLevelDiplomacy": "Diplomatie - hohe Ebene",
+      "espionage": "Spionage",
+      "cryptography": "Kryptographie",
+      "monsterLore": "Monsterkunde",
+      "artifactLore": "Artefaktkunde"
+    },
+    "checks": {
+      "attributes": "{attribute} Check",
+      "skills": "{skill} Check",
+      "initiative": "Initiative"
+    },
+    "damageTypes": {
+      "slashing": "Schnitt",
+      "bludgeoning": "Wucht",
+      "piercing": "Stich"
+    },
+    "currencies": {
+      "gold": "GP",
+      "silver": "SP",
+      "copper": "CP"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+export class PaBellatorActor extends Actor {}

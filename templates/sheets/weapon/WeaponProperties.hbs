@@ -1,0 +1,13 @@
+<section class="panel">
+    <div class="panel-heading">
+        {{localize "PABELLATOR.sheets.weapon.properties-title"}}
+    </div>
+    <div class="panel-content-section">
+        {{> "systems/pabellator/templates/sheets/weapon/WeaponPropertiesGrid.hbs"}}
+    </div>
+    {{#if activePropertyOverrides.length}}
+        <div class="panel-content-section">
+            {{> "systems/pabellator/templates/sheets/weapon/WeaponPropertiesOverrides.hbs"}}
+        </div>
+    {{/if}}
+</section>

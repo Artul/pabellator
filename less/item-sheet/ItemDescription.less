@@ -1,0 +1,45 @@
+.item-description {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  .item-description-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px 11px;
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+    > span {
+      text-align: center;
+    }
+    .item-description-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+  .item-description-content {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 10px;
+    overflow-y: auto;
+    .item-description-text {
+      overflow-wrap: anywhere;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+  }
+
+  prose-mirror {
+    .editor-menu {
+      background: var(--surface-raised);
+      border-radius: 0;
+    }
+    .editor-container {
+      .editor-content {
+        padding: 0 10px;
+      }
+    }
+  }
+}

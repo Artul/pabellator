@@ -1,0 +1,91 @@
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.inventory-category {
+  overflow: hidden;
+}
+.inventory-table {
+  width: 100%;
+  border: none;
+  border-collapse: collapse;
+  margin: 0;
+  th, td {
+    padding: 8px 10px;
+    border: none;
+    vertical-align: middle;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  tbody tr + tr {
+    border-top: 1px solid var(--line);
+  }
+}
+.col-quantity {
+  width: 120px;
+  min-width: 120px;
+}
+.col-equip {
+  width: 40px;
+  min-width: 40px;
+}
+.col-view {
+  width: 40px;
+  min-width: 40px;
+}
+.inventory-item-name {
+  font-weight: 600;
+}
+.inventory-item-name-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.inventory-item-image {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: none;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.inventory-quantity {
+  white-space: nowrap;
+}
+.inventory-quantity-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.quantity-input {
+  width: 36px;
+  min-width: 36px;
+  padding: 2px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.inventory-attack,
+.inventory-damage {
+  text-align: center;
+}
+.inventory-equip,
+.inventory-view {
+  width: 40px;
+  text-align: center;
+}
+.inventory-empty {
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.equipped {
+  color: var(--accent);
+}

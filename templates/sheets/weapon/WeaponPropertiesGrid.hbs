@@ -1,0 +1,8 @@
+<div class="weapon-properties-grid">
+    {{#each propertyGrid as |property|}}
+        <label class="property-checkbox {{#if property.active}}is-active{{/if}}">
+            <input type="checkbox" name="system.properties.{{property.key}}.enabled" {{checked property.active}} {{#unless @root.isEditing}}disabled{{/unless}}/>
+            <span>{{localize property.label}}</span>
+        </label>
+    {{/each}}
+</div>

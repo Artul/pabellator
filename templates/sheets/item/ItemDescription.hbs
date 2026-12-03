@@ -1,0 +1,24 @@
+<div class="item-description panel">
+    {{#if @root.isEditingDescription}}
+        <prose-mirror class="input-field" name="system.description" value="{{item.system.description}}" document-uuid="{{item.uuid}}" >
+            {{{enrichedDescription}}}
+        </prose-mirror>
+    {{else}}
+        <div class="item-description-heading">
+            <div></div>
+            <span>{{localize "PABELLATOR.sheets.item.description"}}</span>
+            <div class="item-description-actions">
+                {{#if @root.isEditing}}
+                    <div class="clickable-label" data-action="editDescription">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+        <div class="item-description-content">
+            <div class="item-description-text">
+                {{{enrichedDescription}}}
+            </div>
+        </div>
+    {{/if}}
+</div>

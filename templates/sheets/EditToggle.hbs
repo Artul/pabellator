@@ -1,0 +1,9 @@
+<div>
+  {{#if @root.editable}}
+    <div class="edit-toggle" data-action="toggleEditing" data-editing="{{@root.previousIsEditing}}">
+      <div class="edit-toggle-slider">
+        <div class="edit-toggle-knob"></div>
+      </div>
+    </div>
+  {{/if}}
+</div>

@@ -1,0 +1,58 @@
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 30px;
+  min-height: 30px;
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child { border: 0; }
+}
+
+.skill-name { font-size: .81rem; }
+
+
+.skill-progress {
+  display: flex;
+  height: 10px;
+  flex: 1;
+  min-width: 60px;
+  overflow: hidden;
+
+  .skill-progress-segment {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--input-background);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+
+    &.editable:hover {
+      border-color: var(--accent-strong);
+    }
+    &:first-child {
+      border-top-left-radius: 2px;
+      border-bottom-left-radius: 2px;
+    }
+    &:last-child {
+      border-top-right-radius: 2px;
+      border-bottom-right-radius: 2px;
+    }
+  }
+
+  &[data-value="1"] .skill-progress-segment:nth-child(-n+1),
+  &[data-value="2"] .skill-progress-segment:nth-child(-n+2),
+  &[data-value="3"] .skill-progress-segment:nth-child(-n+3) {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:not(:has(.editable)) {
+    .skill-progress-segment {
+      cursor: default;
+    }
+  }
+}

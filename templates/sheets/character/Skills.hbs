@@ -1,0 +1,25 @@
+<section class="character-skills">
+  <div class="skills-grid" id="skills">
+    {{#each config.skills as |category categoryKey|}}
+      <section class="skill-category" data-category="{{categoryKey}}">
+        <div class="skill-category-heading">
+          <h3>{{localize (concat "PABELLATOR.sheets.character.skill-categories." categoryKey ".name")}}</h3>
+        </div>
+
+        <div class="skill-list">
+          {{!-- Skills direkt in der Kategorie stehen vor den Unterkategorien. --}}
+          {{#each category.skills as |skill skillKey|}}
+            {{> "systems/pabellator/templates/sheets/character/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey="root"}}
+          {{/each}}
+
+          {{#each category.subcategories as |subcategory subcategoryKey|}}
+            <div class="skill-subcategory-heading">{{localize (concat "PABELLATOR.sheets.character.skill-categories." categoryKey "." subcategoryKey)}}</div>
+            {{#each subcategory as |skill skillKey|}}
+              {{> "systems/pabellator/templates/sheets/character/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey=subcategoryKey}}
+            {{/each}}
+          {{/each}}
+        </div>
+      </section>
+    {{/each}}
+  </div>
+</section>

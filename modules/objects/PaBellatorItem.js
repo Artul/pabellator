@@ -1,0 +1,1 @@
+export class PaBellatorItem extends Item {}

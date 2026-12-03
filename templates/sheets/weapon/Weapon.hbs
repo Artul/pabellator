@@ -1,0 +1,32 @@
+<section class="panel">
+    <div class="panel-heading">
+        {{localize "PABELLATOR.sheets.weapon.title"}}
+    </div>
+    <div class="panel-content-section">
+        <div class="field-group">
+            <label class="group-label clickable-label" data-action="attackRoll">{{localize "PABELLATOR.sheets.weapon.attackRollTitle"}}</label>
+            <div class="group-inputs">
+                <select class="input-field" name="system.attackRoll.attribute" {{#unless @root.isEditing}}disabled{{/unless}}>
+                    {{selectOptions attackRollOptions.attribute selected=@root.item.system.attackRoll.attribute localize=true}}
+                </select>
+                <select class="input-field" name="system.attackRoll.skill" {{#unless @root.isEditing}}disabled{{/unless}}>
+                    {{selectOptions attackRollOptions.skill selected=@root.item.system.attackRoll.skill localize=true}}
+                </select>
+                <input class="input-field" type="text" name="system.attackRoll.bonus" placeholder="{{localize PABELLATOR.sheets.weapon.attackRoll.bonus}}" value="{{@root.item.system.attackRoll.bonus}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+            </div>
+        </div>
+        <div class="field-group">
+            <label class="group-label clickable-label" data-action="damageRoll">{{localize "PABELLATOR.sheets.weapon.damageRollTitle"}}</label>
+            <div class="group-inputs">
+                <input class="input-field" type="number" name="system.damageRoll.diceAmount" placeholder="{{localize PABELLATOR.sheets.weapon.damageRoll.diceAmount}}" value="{{@root.item.system.damageRoll.diceAmount}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+                <select class="input-field" name="system.damageRoll.diceDenomination" {{#unless @root.isEditing}}disabled{{/unless}}>
+                    {{selectOptions damageRollOptions.diceDenomination selected=@root.item.system.damageRoll.diceDenomination localize=true}}
+                </select>
+                <input class="input-field" type="text" name="system.damageRoll.bonus" placeholder="{{localize PABELLATOR.sheets.weapon.damageRoll.bonus}}" value="{{@root.item.system.damageRoll.bonus}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+                <select class="input-field" name="system.damageRoll.type" {{#unless @root.isEditing}}disabled{{/unless}}>
+                    {{selectOptions damageRollOptions.type selected=@root.item.system.damageRoll.type localize=true}}
+                </select>
+            </div>
+        </div>
+    </div>
+</section>

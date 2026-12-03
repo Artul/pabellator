@@ -1,0 +1,19 @@
+<section class="combat-stats panel">
+    <div class="combat-stat">
+        <span class="combat-stat-label">RÜSTUNGSKLASSE</span>
+        <div class="combat-stat-symbol">
+            <i class="fa-solid fa-shield armor-icon"></i>
+            <span class="combat-stat-value">{{character.armor}}</span>
+        </div>
+    </div>
+
+    <div class="combat-stat clickable-label" data-action="rollInitiative">
+        <span class="combat-stat-label">INITIATIVE</span>
+        <div class="combat-stat-symbol">
+            <i class="fa-solid fa-dice-d20 initiative-icon"></i>
+            <span class="combat-stat-value">
+                {{#if (gt character.initiativeBonus 0)}}+{{/if}}{{character.initiativeBonus}}
+            </span>
+        </div>
+    </div>
+</section>

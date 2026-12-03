@@ -1,0 +1,13 @@
+<section class="panel">
+    <div class="panel-heading">
+        {{localize "PABELLATOR.sheets.armor.title"}}
+    </div>
+    <div class="panel-content-section">
+        <div class="field-group">
+            <label class="group-label">{{localize "PABELLATOR.sheets.armor.bonusTitle"}}</label>
+            <div class="group-inputs">
+                <input class="input-field" type="text" name="system.bonus" placeholder="{{localize PABELLATOR.sheets.armor.bonus}}" value="{{@root.item.system.bonus}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+            </div>
+        </div>
+    </div>
+</section>

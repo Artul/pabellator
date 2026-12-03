@@ -1,0 +1,12 @@
+import {ItemSheet} from "./ItemSheet.js";
+
+export class ArmorSheet extends ItemSheet {
+  static PARTS = {
+    ...super.PARTS,
+    armor: { template: "systems/pabellator/templates/sheets/armor/Armor.hbs" },
+  }
+  _configureRenderOptions(options) {
+    super._configureRenderOptions(options);
+    options.parts = ["editToggle", "itemHeader", "itemDescription", "armor"];
+  }
+}
