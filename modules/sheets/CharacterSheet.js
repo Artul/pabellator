@@ -308,11 +308,18 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             labelParts.push(advantageLabel);
         }
         const label = labelParts.join(" | ");
-        const formula = `${baseRoll}`;
-        const roll = new Roll(formula);
-        await roll.toMessage({
-            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-            flavor: label,
+        const formula = `${baseRoll} + ${this.#getInitiativeBonus()}`;
+        const token = this.document.token ?? this.document.getActiveTokens()[0];
+        const alreadyInCombat = Boolean(game.combat?.combatants.some((combatant) => token ? combatant.tokenId === token.id : combatant.actorId === this.document.id));
+        await this.actor.rollInitiative({
+            createCombatants: !alreadyInCombat,
+            rerollInitiative: true,
+            initiativeOptions: {
+                formula,
+                messageOptions: {
+                    flavor: label,
+                },
+            },
         });
     }
     /**

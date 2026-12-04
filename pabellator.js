@@ -33,6 +33,11 @@ Hooks.once("init", async () => {
         loot: ItemDataModel,
     };
 
+    CONFIG.Combat.initiative = {
+        formula: "1d20",
+        decimals: 2,
+    }
+
     foundry.applications.apps.DocumentSheetConfig.unregisterSheet(Actor, "core", foundry.appv1.sheets.ActorSheet);
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "pabellator", CharacterSheet, { types: ["character"], makeDefault: true, label: "PABELLATOR.SheetClassCharacter" });
 
