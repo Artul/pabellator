@@ -226,7 +226,7 @@ export class WeaponDataModel extends EquipmentDataModel {
 
         // 3. Aktive Eigenschaften & Schadensart für die Anzeige sammeln
         const activePropertyLabels = Object.entries(this.properties)
-          .filter(([propertyKey, propertyData]) => propertyData?.enabled)
+          .filter(([propertyKey, propertyData]) => propertyData?.enabled && (CONFIG.PABELLATOR.weaponProperties[propertyKey].mode !== "manual" || (manualChoice === propertyKey) ))
           .map(([propertyKey]) => game.i18n.localize(`PABELLATOR.sheets.weapon.properties.${propertyKey}`));
 
         const damageTypeLabel = damageRoll.type ? game.i18n.localize(`PABELLATOR.damageTypes.${damageRoll.type}`) : "";

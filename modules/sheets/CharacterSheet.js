@@ -41,7 +41,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         header: { template: "systems/pabellator/templates/sheets/character/CharacterHeader.hbs" },
         character: {
             template: "systems/pabellator/templates/sheets/character/Character.hbs",
-            scrollable: [".character-main"],
+            scrollable: [""], // empty-string if it is the root otherwise the class of a child (example: ".character-main")
         },
     }
     get title() {
@@ -74,7 +74,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
                     deathProgress: baseData.document.system.health.deathProgress,
                 },
                 encumbrance: {
-                    value: 1,
+                    value: this.#getItemsWeight(),
                     maximum: Math.ceil(baseData.document.system.attributes.bodyStrength.value / 2),
                 },
                 attributes: baseData.document.system.attributes,
@@ -556,5 +556,12 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     }
     #getInitiativeBonus() {
         return 0;
+    }
+    #getItemsWeight() {
+        let value = 0;
+        for (const item of this.actor.items) {
+            value += Number(item.system.weight);
+        }
+        return value;
     }
 }

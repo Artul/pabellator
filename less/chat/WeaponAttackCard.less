@@ -3,12 +3,12 @@
   flex-direction: column;
   gap: 0.5rem;
 
-  .card-header {
-    display: flex;
+  header.card-header {
+    display: flex !important;
+    flex-direction: row;
     align-items: center;
     gap: 0.5rem;
     padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.15));
 
     img {
       flex: 0 0 auto;
@@ -43,7 +43,6 @@
       padding: 0.1rem 0.4rem;
       border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
       border-radius: 3px;
-      background: var(--surface-input, rgba(0, 0, 0, 0.06));
       font-size: 0.75rem;
     }
   }

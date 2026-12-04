@@ -298,8 +298,8 @@
   min-width: 40px;
 }
 .col-actions {
-  width: 40px;
-  min-width: 40px;
+  width: 60px;
+  min-width: 60px;
 }
 .inventory-item-name {
   font-weight: 600;
@@ -338,9 +338,12 @@
 .inventory-damage {
   text-align: center;
 }
-.inventory-equip,
-.inventory-actions {
+.inventory-equip {
   width: 40px;
+  text-align: center;
+}
+.inventory-actions {
+  width: 60px;
   text-align: center;
 }
 .inventory-actions-content {
@@ -457,13 +460,76 @@
   align-items: stretch;
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  overflow-y: auto;
 }
 .character-main {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.5rem;
+}
+.pabellator.chat-card.weapon-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pabellator.chat-card.weapon-card header.card-header {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+}
+.pabellator.chat-card.weapon-card header.card-header img {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 4px;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details {
+  display: flex;
+  flex-direction: column;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details .advantage-label {
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+.pabellator.chat-card.weapon-card .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.pabellator.chat-card.weapon-card .card-tags .tag {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label .damage-type {
+  font-weight: normal;
+  opacity: 0.85;
 }
 .item-header {
   display: flex;
