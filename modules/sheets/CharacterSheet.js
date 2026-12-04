@@ -242,7 +242,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
      */
     static async #onRollAttribute(event, target) {
         const attributeId = target.dataset.attributeId;
-        const attribute = game.i18n.localize(`PABELLATOR.sheets.character.attributes.${attributeId}`);
+        const attribute = game.i18n.localize(`PABELLATOR.attributes.${attributeId}`);
         const label = game.i18n.format("PABELLATOR.checks.attributes", { attribute });
         const formula = `1d20 + @attributes.${attributeId}.modifier`;
         const roll = new Roll(formula, this.actor.getRollData());
@@ -257,7 +257,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
      */
     static async #onRollSkill(event, target) {
         const skillId = target.dataset.skillId;
-        const skill = game.i18n.localize(`PABELLATOR.sheets.character.skills.${skillId}`);
+        const skill = game.i18n.localize(`PABELLATOR.skills.${skillId}`);
         const label = game.i18n.format("PABELLATOR.checks.skills", { skill });
         const formula = `1d20 + @skills.${skillId}.modifier`;
         const roll = new Roll(formula, this.actor.getRollData());
@@ -351,7 +351,64 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
      * @param {PointerEvent} event   The originating click event
      * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
      */
-    static async #onWeaponAttack(event, target) {}
+    static async #onWeaponAttack(event, target) {
+        const itemId = target.dataset.itemId;
+        const weapon = this.actor.items.get(itemId);
+        if (!weapon || weapon.type !== "weapon") {
+            return;
+        }
+
+        // 1. Vorteil / Nachteil über Alt / Strg bestimmen
+        let advantageMode = "normal";
+        if (event.altKey) {
+            advantageMode = "advantage";
+        } else if (event.ctrlKey) {
+            advantageMode = "disadvantage";
+        }
+
+        // 2. Falls die Waffe aktive "manual"-Properties (z.B. Versatile) hat, kurz abfragen
+        const manualPropertyKeys = Object.entries(weapon.system.properties)
+          .filter(([propertyKey, propertyData]) =>
+            propertyData?.enabled && CONFIG.PABELLATOR.weaponProperties[propertyKey]?.mode === "manual"
+          )
+          .map(([propertyKey]) => propertyKey);
+
+        let manualChoice = null;
+
+        if (manualPropertyKeys.length > 0) {
+            const optionsHtml = [
+                `<label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+        <input type="radio" name="manualProperty" value="" checked />
+        <span>Standard</span>
+      </label>`,
+                ...manualPropertyKeys.map(propertyKey => `
+        <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+          <input type="radio" name="manualProperty" value="${propertyKey}" />
+          <span>${game.i18n.localize(`PABELLATOR.sheets.weapon.properties.${propertyKey}`)}</span>
+        </label>
+      `)
+            ].join("");
+
+            const promptResult = await foundry.applications.api.DialogV2.prompt({
+                window: { title: weapon.name },
+                content: `<form>${optionsHtml}</form>`,
+                ok: {
+                    label: game.i18n.localize("Roll"),
+                    callback: (promptEvent, button) =>
+                      button.form.querySelector('input[name="manualProperty"]:checked')?.value || null
+                },
+                rejectClose: false
+            });
+
+            // Wenn der Dialog über das "X" geschlossen wurde -> abbrechen
+            if (promptResult === undefined) {
+                return;
+            }
+            manualChoice = promptResult;
+        }
+        // 3. Waffenangriff ausführen und im Chat posten
+        await weapon.system.useWeapon({ advantageMode, manualChoice });
+    }
     /**
      * @param {PointerEvent} event   The originating click event
      * @param {HTMLElement} target   The capturing HTML element that defined [data-action]

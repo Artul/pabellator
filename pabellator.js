@@ -59,10 +59,17 @@ Hooks.once("ready", async () => {
        return;
    }
 });
-
+Hooks.on("renderChatMessageHTML", (message, html) => {
+    html.querySelectorAll(".pabellator.chat-card .dice-roll").forEach(rollElement => {
+        rollElement.addEventListener("click", () => {
+            rollElement.querySelector(".dice-tooltip")?.classList.toggle("expanded");
+        });
+    });
+});
 function preloadHandlebarsTemplates() {
     const templatePaths = [
         // "systems/pabellator/templates/partials/template.hbs",
+        "systems/pabellator/templates/chat/WeaponAttackCard.hbs",
         "systems/pabellator/templates/sheets/EditToggle.hbs",
         "systems/pabellator/templates/sheets/Progressbar.hbs",
         "systems/pabellator/templates/sheets/character/Attributes.hbs",

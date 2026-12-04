@@ -191,6 +191,10 @@
       "silver": "SP",
       "copper": "CP"
     },
+    "advantageModes": {
+      "advantage": "Vorteil",
+      "disadvantage": "Nachteil"
+    },
     "settings": {
       "enable-spectator-camera": {
         "name": "Zuschauerkamera aktivieren",

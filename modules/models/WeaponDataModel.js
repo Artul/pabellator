@@ -198,4 +198,65 @@ export class WeaponDataModel extends EquipmentDataModel {
             flavor: `${this.parent.name} — ${game.i18n.localize("PABELLATOR.sheets.weapon.damageRollTitle")}${typeLabel}`
         });
     }
+
+
+
+    /**
+     * Führt einen vollständigen Waffenangriff (Angriff + Schaden) aus und postet eine kombinierte Chat-Karte.
+     * @param {object} options
+     * @param {"normal"|"advantage"|"disadvantage"} [options.advantageMode="normal"]
+     * @param {string|null} [options.manualChoice=null]
+     */
+    async useWeapon({ advantageMode = "normal", manualChoice = null } = {}) {
+        const actor = this.parent.actor;
+        const rollData = actor?.getRollData() ?? {};
+        const { attackRoll, damageRoll } = this.resolveAttackData(manualChoice);
+
+        // 1. Angriffswurf bauen (Normal: 1d20, Vorteil: 2d20kh1, Nachteil: 2d20kl1)
+        // Falls dein System einen anderen Basiswürfel nutzt (z.B. 2d6), passe die drei Strings hier an:
+        const baseDiceFormula = {
+            normal: "1d20",
+            advantage: "2d20kh1",
+            disadvantage: "2d20kl1"
+        }[advantageMode] ?? "1d20";
+
+        const attackFormulaParts = [baseDiceFormula, this.#buildAttackRollBonuses(attackRoll)];
+
+        const evaluatedAttackRoll = await new Roll(attackFormulaParts.join(" + "), rollData).evaluate();
+
+        // 2. Schadenswurf bauen und auswerten
+        const evaluatedDamageRoll = await damageRoll.toRoll(rollData).evaluate();
+
+        // 3. Aktive Eigenschaften & Schadensart für die Anzeige sammeln
+        const activePropertyLabels = Object.entries(this.properties)
+          .filter(([propertyKey, propertyData]) => propertyData?.enabled)
+          .map(([propertyKey]) => game.i18n.localize(`PABELLATOR.sheets.weapon.properties.${propertyKey}`));
+
+        const damageTypeLabel = damageRoll.type ? game.i18n.localize(`PABELLATOR.damageTypes.${damageRoll.type}`) : "";
+
+        const advantageLabel = advantageMode !== "normal" ? game.i18n.localize(`PABELLATOR.advantageModes.${advantageMode}`) : "";
+
+        const attackRollHtml = await evaluatedAttackRoll.render();
+        const damageRollHtml = await evaluatedDamageRoll.render();
+        // 4. Chat-Template rendern
+        const chatContent = await foundry.applications.handlebars.renderTemplate(
+          "systems/pabellator/templates/chat/WeaponAttackCard.hbs",
+          {
+              weapon: this.parent,
+              advantageLabel,
+              damageTypeLabel,
+              activePropertyLabels,
+              attackRollHtml,
+              damageRollHtml
+          }
+        );
+
+        // 5. Nachricht mit beiden Rolls im `rolls`-Array erstellen (wichtig für 3D-Würfel!)
+        return ChatMessage.create({
+            speaker: ChatMessage.getSpeaker({ actor }),
+            content: chatContent,
+            rolls: [evaluatedAttackRoll, evaluatedDamageRoll],
+            sound: CONFIG.sounds.dice
+        });
+    }
 }

@@ -1,0 +1,75 @@
+.pabellator.chat-card.weapon-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.15));
+
+    img {
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .header-details {
+      display: flex;
+      flex-direction: column;
+
+      h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.2;
+      }
+
+      .advantage-label {
+        font-size: 0.8rem;
+        font-style: italic;
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    .tag {
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
+      border-radius: 3px;
+      background: var(--surface-input, rgba(0, 0, 0, 0.06));
+      font-size: 0.75rem;
+    }
+  }
+
+  .card-rolls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    .roll-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .roll-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+
+        .damage-type {
+          font-weight: normal;
+          opacity: 0.85;
+        }
+      }
+    }
+  }
+}

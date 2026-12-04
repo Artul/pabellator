@@ -1,0 +1,38 @@
+<div class="pabellator chat-card weapon-card">
+    <header class="card-header">
+        <img src="{{weapon.img}}" alt="{{weapon.name}}" width="36" height="36" />
+        <div class="header-details">
+            <h3>{{weapon.name}}</h3>
+            {{#if advantageLabel}}
+                <span class="advantage-label">{{advantageLabel}}</span>
+            {{/if}}
+        </div>
+    </header>
+
+    {{#if activePropertyLabels.length}}
+        <div class="card-tags">
+            {{#each activePropertyLabels as |label|}}
+                <span class="tag">{{label}}</span>
+            {{/each}}
+        </div>
+    {{/if}}
+
+    <div class="card-rolls">
+        <div class="roll-section">
+            <div class="roll-label">
+                {{localize "PABELLATOR.sheets.weapon.attackRollTitle"}}
+            </div>
+            {{{attackRollHtml}}}
+        </div>
+
+        <div class="roll-section">
+            <div class="roll-label">
+                {{localize "PABELLATOR.sheets.weapon.damageRollTitle"}}
+                {{#if damageTypeLabel}}
+                    <span class="damage-type">({{damageTypeLabel}})</span>
+                {{/if}}
+            </div>
+            {{{damageRollHtml}}}
+        </div>
+    </div>
+</div>
