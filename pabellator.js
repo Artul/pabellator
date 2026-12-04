@@ -59,13 +59,7 @@ Hooks.once("ready", async () => {
        return;
    }
 });
-Hooks.on("renderChatMessageHTML", (message, html) => {
-    html.querySelectorAll(".pabellator.chat-card .dice-roll").forEach(rollElement => {
-        rollElement.addEventListener("click", () => {
-            rollElement.querySelector(".dice-tooltip")?.classList.toggle("expanded");
-        });
-    });
-});
+
 function preloadHandlebarsTemplates() {
     const templatePaths = [
         // "systems/pabellator/templates/partials/template.hbs",

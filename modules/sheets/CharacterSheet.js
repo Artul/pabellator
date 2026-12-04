@@ -1,3 +1,5 @@
+import {GetAdvantageMode, GetBaseRollDice} from "../utils.js";
+
 export class CharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
     sheetContext = {
         isEditing: false,
@@ -243,8 +245,15 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     static async #onRollAttribute(event, target) {
         const attributeId = target.dataset.attributeId;
         const attribute = game.i18n.localize(`PABELLATOR.attributes.${attributeId}`);
-        const label = game.i18n.format("PABELLATOR.checks.attributes", { attribute });
-        const formula = `1d20 + @attributes.${attributeId}.modifier`;
+        const labelParts = [game.i18n.format("PABELLATOR.checks.attributes", { attribute })];
+        const advantageMode = GetAdvantageMode(event);
+        const baseRoll = GetBaseRollDice(advantageMode);
+        const advantageLabel = advantageMode !== "normal" ? game.i18n.localize(`PABELLATOR.advantageModes.${advantageMode}`) : "";
+        if (advantageMode !== "normal") {
+            labelParts.push(advantageLabel);
+        }
+        const label = labelParts.join(" | ");
+        const formula = `${baseRoll} + @attributes.${attributeId}.modifier`;
         const roll = new Roll(formula, this.actor.getRollData());
         await roll.toMessage({
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
@@ -258,8 +267,15 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     static async #onRollSkill(event, target) {
         const skillId = target.dataset.skillId;
         const skill = game.i18n.localize(`PABELLATOR.skills.${skillId}`);
-        const label = game.i18n.format("PABELLATOR.checks.skills", { skill });
-        const formula = `1d20 + @skills.${skillId}.modifier`;
+        const labelParts = [game.i18n.format("PABELLATOR.checks.skills", { skill })];
+        const advantageMode = GetAdvantageMode(event);
+        const baseRoll = GetBaseRollDice(advantageMode);
+        const advantageLabel = advantageMode !== "normal" ? game.i18n.localize(`PABELLATOR.advantageModes.${advantageMode}`) : "";
+        if (advantageMode !== "normal") {
+            labelParts.push(advantageLabel);
+        }
+        const label = labelParts.join(" | ");
+        const formula = `${baseRoll} + @skills.${skillId}.modifier`;
         const roll = new Roll(formula, this.actor.getRollData());
         await roll.toMessage({
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
@@ -283,8 +299,15 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
      * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
      */
     static async #onRollInitiative(event, target) {
-        const label = game.i18n.format("PABELLATOR.checks.initiative");
-        const formula = `1d20`;
+        const labelParts = [game.i18n.format("PABELLATOR.checks.initiative")];
+        const advantageMode = GetAdvantageMode(event);
+        const baseRoll = GetBaseRollDice(advantageMode);
+        const advantageLabel = advantageMode !== "normal" ? game.i18n.localize(`PABELLATOR.advantageModes.${advantageMode}`) : "";
+        if (advantageMode !== "normal") {
+            labelParts.push(advantageLabel);
+        }
+        const label = labelParts.join(" | ");
+        const formula = `${baseRoll}`;
         const roll = new Roll(formula);
         await roll.toMessage({
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
@@ -358,13 +381,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             return;
         }
 
-        // 1. Vorteil / Nachteil über Alt / Strg bestimmen
-        let advantageMode = "normal";
-        if (event.altKey) {
-            advantageMode = "advantage";
-        } else if (event.ctrlKey) {
-            advantageMode = "disadvantage";
-        }
+        const advantageMode = GetAdvantageMode(event);
 
         // 2. Falls die Waffe aktive "manual"-Properties (z.B. Versatile) hat, kurz abfragen
         const manualPropertyKeys = Object.entries(weapon.system.properties)

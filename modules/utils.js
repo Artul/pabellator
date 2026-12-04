@@ -43,8 +43,24 @@ export function PrepareSkills(skills) {
     });
     return newSkills;
 }
-
-
+export function GetBaseRollDice(advantageMode = "normal") {
+    if (advantageMode === "advantage") {
+        return "1d20kh1";
+    }
+    if (advantageMode === "disadvantage") {
+        return "1d20kl1";
+    }
+    return "1d20";
+}
+export function GetAdvantageMode(event) {
+    let advantageMode = "normal";
+    if (event.altKey) {
+        advantageMode = "advantage";
+    } else if (event.ctrlKey) {
+        advantageMode = "disadvantage";
+    }
+    return advantageMode;
+}
 /**
  * A funktion to get the corner coordinates of a measure template
  *

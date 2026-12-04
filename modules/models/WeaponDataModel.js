@@ -1,6 +1,7 @@
 import { EquipmentDataModel } from "./abstracts/EquipmentDataModel.js";
 import {DamageData, DamageField} from "../fields/DamageField.js";
 import {FormulaField} from "../fields/FormulaField.js";
+import {GetBaseRollDice} from "../utils.js";
 const { SchemaField, StringField, TypedObjectField, ObjectField, BooleanField } = foundry.data.fields;
 
 export class WeaponDataModel extends EquipmentDataModel {
@@ -214,11 +215,7 @@ export class WeaponDataModel extends EquipmentDataModel {
 
         // 1. Angriffswurf bauen (Normal: 1d20, Vorteil: 2d20kh1, Nachteil: 2d20kl1)
         // Falls dein System einen anderen Basiswürfel nutzt (z.B. 2d6), passe die drei Strings hier an:
-        const baseDiceFormula = {
-            normal: "1d20",
-            advantage: "2d20kh1",
-            disadvantage: "2d20kl1"
-        }[advantageMode] ?? "1d20";
+        const baseDiceFormula = GetBaseRollDice(advantageMode);
 
         const attackFormulaParts = [baseDiceFormula, this.#buildAttackRollBonuses(attackRoll)];
 
