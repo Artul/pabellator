@@ -10,7 +10,7 @@
             <col>
             <col class="col-quantity">
             <col class="col-equip">
-            <col class="col-view">
+            <col class="col-actions">
         </colgroup>
         <thead>
         <tr>
@@ -55,9 +55,14 @@
                     </div>
                 </td>
 
-                <td class="inventory-view">
-                    <div class="clickable-label" data-action="viewItem" data-item-id="{{item.id}}">
-                        <i class="fa-solid fa-eye"></i>
+                <td class="inventory-actions">
+                    <div class="inventory-actions-content">
+                        <div class="clickable-label" data-action="viewItem" data-item-id="{{item.id}}">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div class="clickable-label" data-action="removeItem" data-item-id="{{item.id}}">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
                     </div>
                 </td>
             </tr>

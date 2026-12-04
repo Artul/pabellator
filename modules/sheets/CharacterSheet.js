@@ -26,6 +26,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             decreaseItemQuantity: CharacterSheet.#onDecreaseItemQuantity,
             toggleEquipItem: CharacterSheet.#onToggleEquipItem,
             viewItem: CharacterSheet.#onViewItem,
+            removeItem: CharacterSheet.#onRemoveItem,
         },
         form: {
             submitOnChange: true,
@@ -491,6 +492,29 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             return;
         }
         item.sheet.render(true);
+    }
+    /**
+     * @param {PointerEvent} event   The originating click event
+     * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
+     */
+    static async #onRemoveItem(event, target) {
+        const itemId = target.dataset.itemId;
+        const item = this.document.items.get(itemId);
+        if (!item) {
+            return;
+        }
+
+        const confirmed = await foundry.applications.api.DialogV2.confirm({
+            window: { title: `Entfernen: ${item.name}` },
+            content: `<p>Möchtest du <strong>${item.name}</strong> wirklich aus dem Inventar löschen?</p>`,
+            rejectClose: false
+        });
+
+        if (!confirmed) {
+            return;
+        }
+
+        await item.delete();
     }
 
     async #getInventory(items) {
