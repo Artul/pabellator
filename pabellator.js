@@ -6,12 +6,13 @@ import { ArmorDataModel } from "./modules/models/ArmorDataModel.js";
 import { PaBellatorItem } from "./modules/objects/PaBellatorItem.js";
 import { PaBellatorActor } from "./modules/objects/PaBellatorActor.js";
 import {WeaponSheet} from "./modules/sheets/WeaponSheet.js";
-import {ItemSheet} from "./modules/sheets/ItemSheet.js";
+import {OrdinaryItemSheet} from "./modules/sheets/OrdinaryItemSheet.js";
 import {ItemDataModel} from "./modules/models/abstracts/ItemDataModel.js";
 import {ArmorSheet} from "./modules/sheets/ArmorSheet.js";
 import {InitKeybinds} from "./modules/keybinds.js";
 import {InitSettings} from "./modules/settings.js";
 import {InitSpectatorCamera} from "./modules/spectatorCamera.js";
+import {OrdinaryItemDataModel} from "./modules/models/OrdinaryItemDataModel.js";
 
 Hooks.once("init", async () => {
     console.log("PaBellator | Initializing Pen and Bellator System");
@@ -30,7 +31,8 @@ Hooks.once("init", async () => {
     CONFIG.Item.dataModels = {
         weapon: WeaponDataModel,
         armor: ArmorDataModel,
-        loot: ItemDataModel,
+        loot: OrdinaryItemDataModel,
+        ordinary: OrdinaryItemDataModel,
     };
 
     CONFIG.Combat.initiative = {
@@ -44,7 +46,8 @@ Hooks.once("init", async () => {
     foundry.applications.apps.DocumentSheetConfig.unregisterSheet(Item, "core", foundry.appv1.sheets.ActorSheet);
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", ArmorSheet, { types: ["armor"], makeDefault: true, label: "PABELLATOR.SheetClassArmor" });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", WeaponSheet, { types: ["weapon"], makeDefault: true, label: "PABELLATOR.SheetClassWeapon" });
-    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", ItemSheet, { types: ["loot"], makeDefault: true, label: "PABELLATOR.SheetClassLoot" });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["loot"], makeDefault: true, label: "PABELLATOR.SheetClassLoot" });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["ordinary"], makeDefault: true, label: "PABELLATOR.SheetClassOrdinary" });
 
     preloadHandlebarsTemplates();
     registerHandlebarsHelpers();
@@ -63,6 +66,40 @@ Hooks.once("ready", async () => {
    if (!game.user.isGM) {
        return;
    }
+
+    // 1. Welt-Items (in der Item-Sidebar) migrieren
+    const worldLootItems = game.items.filter((item) => item.type === "loot");
+    for (const item of worldLootItems) {
+        await item.update({ type: "ordinary" }, { recursive: false });
+    }
+    // 2. Embedded Items in allen Welt-Actors (Charaktere, NPCs, etc.) migrieren
+    for (const actor of game.actors) {
+        const actorLootItems = actor.items.filter((item) => item.type === "loot");
+        if (actorLootItems.length > 0) {
+            await actor.updateEmbeddedDocuments(
+              "Item",
+              actorLootItems.map((item) => ({ _id: item.id, type: "ordinary" })),
+              { recursive: false }
+            );
+        }
+    }
+    // 3. Embedded Items auf unlinked Tokens in allen Szenen migrieren
+    for (const scene of game.scenes) {
+        for (const token of scene.tokens) {
+            if (token.actorLink || !token.actor) continue;
+            const tokenLootItems = token.actor.items.filter((item) => item.type === "loot");
+            if (tokenLootItems.length > 0) {
+                await token.actor.updateEmbeddedDocuments(
+                  "Item",
+                  tokenLootItems.map((item) => ({ _id: item.id, type: "ordinary" })),
+                  { recursive: false }
+                );
+            }
+        }
+    }
+    if (worldLootItems.length > 0) {
+        ui.notifications.info(`Migration abgeschlossen: Loot-Items wurden zu Ordinary Items umgewandelt.`);
+    }
 });
 
 function preloadHandlebarsTemplates() {

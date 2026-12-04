@@ -1,6 +1,6 @@
-import {ItemSheet} from "./ItemSheet.js";
+import {OrdinaryItemSheet} from "./OrdinaryItemSheet.js";
 
-export class WeaponSheet extends ItemSheet {
+export class WeaponSheet extends OrdinaryItemSheet {
   sheetContext = {};
   static DEFAULT_OPTIONS = {
     ...super.DEFAULT_OPTIONS,

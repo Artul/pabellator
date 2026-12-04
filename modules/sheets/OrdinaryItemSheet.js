@@ -1,4 +1,4 @@
-export class ItemSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
+export class OrdinaryItemSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
   isEditing = false;
   previousIsEditing = false;
   isEditingDescription = false;
@@ -6,8 +6,8 @@ export class ItemSheet extends foundry.applications.api.HandlebarsApplicationMix
     tag: "form",
     classes: [],
     actions: {
-      toggleEditing: ItemSheet.#onToggleEditing,
-      editDescription: ItemSheet.#onEditDescription,
+      toggleEditing: OrdinaryItemSheet.#onToggleEditing,
+      editDescription: OrdinaryItemSheet.#onEditDescription,
     },
     form: {
       submitOnChange: true,

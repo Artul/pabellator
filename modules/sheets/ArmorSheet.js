@@ -1,6 +1,6 @@
-import {ItemSheet} from "./ItemSheet.js";
+import {OrdinaryItemSheet} from "./OrdinaryItemSheet.js";
 
-export class ArmorSheet extends ItemSheet {
+export class ArmorSheet extends OrdinaryItemSheet {
   static PARTS = {
     ...super.PARTS,
     armor: { template: "systems/pabellator/templates/sheets/armor/Armor.hbs" },

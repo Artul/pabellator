@@ -39,6 +39,9 @@
       },
       "loot": {
         "htmlFields": ["description"]
+      },
+      "ordinary": {
+        "htmlFields": ["description"]
       }
     }
   }
