@@ -7,6 +7,10 @@
       },
       "character": {
         "sidebar": {
+          "image": {
+            "portrait": "Portrait",
+            "token": "Token"
+          },
           "health": "Leben",
           "temporary-health": "Temporäre Leben",
           "encumbrance": "Tragekapazität",

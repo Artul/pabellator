@@ -1,9 +1,16 @@
 <aside class="character-sidebar">
   <div class="image-slot character-image">
-    <img src="{{actor.img}}" data-edit="img" data-action="editImage" alt="">
+    <div class="character-image-toggle" data-action="toggleShowTokenImage" data-showing-token="{{@root.previousIsShowingTokenImage}}">
+        <span class="toggle-label is-portrait">{{localize "PABELLATOR.sheets.character.sidebar.image.portrait"}}</span>
+          <div class="toggle-slider">
+              <div class="toggle-knob"></div>
+          </div>
+        <span class="toggle-label is-token">{{localize "PABELLATOR.sheets.character.sidebar.image.token"}}</span>
+    </div>
+    <img src="{{ifThen isShowingTokenImage actor.prototypeToken.texture.src actor.img}}" data-action="editImage" data-edit="{{ifThen isShowingTokenImage 'prototypeToken.texture.src' 'img'}}" alt="{{actor.name}}" />
   </div>
 
-    {{> "systems/pabellator/templates/sheets/character/CombatStats.hbs"}}
+  {{> "systems/pabellator/templates/sheets/character/CombatStats.hbs"}}
   <section class="panel character-vitals">
     <div class="vital">
       <div class="vital-heading">

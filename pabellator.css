@@ -54,7 +54,64 @@
   margin-top: 0.5rem;
 }
 .character-image {
+  position: relative;
   width: 100%;
+}
+.character-image-toggle {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  user-select: none;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.character-image-toggle:hover {
+  border-color: var(--accent);
+}
+.character-image-toggle[data-showing-token="false"] .toggle-label.is-portrait {
+  color: #ffffff;
+}
+.character-image-toggle[data-showing-token="true"] .toggle-label.is-token {
+  color: #ffffff;
+}
+.character-image-toggle[data-showing-token="true"] .toggle-slider .toggle-knob {
+  transform: translateX(0.7rem);
+}
+.toggle-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 150ms ease;
+}
+.toggle-slider {
+  position: relative;
+  width: 1.5rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  flex: 0 0 auto;
+}
+.toggle-knob {
+  position: absolute;
+  top: 0.1rem;
+  left: 0.1rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: transform 150ms ease, background 150ms ease;
 }
 .character-vitals {
   padding: 0;

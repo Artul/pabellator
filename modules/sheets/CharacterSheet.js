@@ -1,10 +1,11 @@
 import {GetAdvantageMode, GetBaseRollDice} from "../utils.js";
 
 export class CharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
-    sheetContext = {
-        isEditing: false,
-        previousIsEditing: false,
-    };
+    sheetContext = {};
+    isEditing = false;
+    previousIsEditing = false;
+    isShowingTokenImage = true;
+    previousIsShowingTokenImage = true;
     temporaryMaximum = 0;
     static CHANGE_ACTIONS = {
         updateHealth: CharacterSheet.#onHealthUpdate,
@@ -16,6 +17,8 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         actions: {
             toggleEditing: CharacterSheet.#onToggleEditing,
             changeLevel: CharacterSheet.#onChangeLevel,
+            toggleShowTokenImage: CharacterSheet.#onToggleShowTokenImage,
+            editImage: CharacterSheet.#onEditImage,
             rollInitiative: CharacterSheet.#onRollInitiative,
             deathProgress: CharacterSheet.#onDeathProgress,
             rollAttribute: CharacterSheet.#onRollAttribute,
@@ -57,8 +60,10 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         const context = {
             isOwner: baseData.document.isOwner,
             editable: baseData.editable,
-            isEditing: baseData.editable ? this.sheetContext.isEditing : false,
-            previousIsEditing: this.sheetContext.previousIsEditing,
+            isEditing: baseData.editable ? this.isEditing : false,
+            previousIsEditing: this.previousIsEditing,
+            isShowingTokenImage: this.isShowingTokenImage,
+            previousIsShowingTokenImage: this.previousIsShowingTokenImage,
             actor: baseData.document,
             config: CONFIG.PABELLATOR,
             isGM: baseData.user.isGM,
@@ -75,7 +80,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
                 },
                 encumbrance: {
                     value: this.#getItemsWeight(),
-                    maximum: Math.ceil(baseData.document.system.attributes.bodyStrength.value / 2),
+                    maximum: baseData.document.system.attributes.bodyStrength.value,
                 },
                 attributes: baseData.document.system.attributes,
                 skills: baseData.document.system.skills,
@@ -89,14 +94,19 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     }
     async _onRender(context, options) {
         await super._onRender(context, options);
-        const toggle = this.element.querySelector(".edit-toggle");
-        if (toggle) {
-            toggle.dataset.editing = String(context.isEditing);
+        const editToggle = this.element.querySelector(".edit-toggle");
+        if (editToggle) {
+            editToggle.dataset.editing = String(context.isEditing);
+        }
+        const imageToggle = this.element.querySelector(".character-image-toggle");
+        if (imageToggle) {
+            imageToggle.dataset.showingToken = String(context.isShowingTokenImage);
         }
     }
     async _postRender(context, options) {
         super._postRender(context, options);
-        this.sheetContext.previousIsEditing = this.sheetContext.isEditing;
+        this.previousIsEditing = this.isEditing;
+        this.previousIsShowingTokenImage = this.isShowingTokenImage;
     }
     _onChangeForm(formConfig, event) {
         const actionName = event.target?.dataset?.changeAction;
@@ -113,7 +123,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
      * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
      */
     static async #onToggleEditing(event, target) {
-        this.sheetContext.isEditing = !this.sheetContext.isEditing;
+        this.isEditing = !this.isEditing;
         await this.render();
     }
     /**
@@ -294,6 +304,44 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         this.actor.update({
             [`system.skills.${skillId}`]: newSkillLevel,
         });
+    }
+    /**
+     * @param {PointerEvent} event   The originating click event
+     * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
+     */
+    static async #onToggleShowTokenImage(event, target) {
+        this.isShowingTokenImage = !this.isShowingTokenImage;
+        await this.render();
+    }
+    static async #onEditImage(event, target) {
+        const fieldPath = target.dataset.edit;
+        if (!fieldPath) {
+            return;
+        }
+        const currentImage = foundry.utils.getProperty(this.actor, fieldPath);
+        const filePicker = new foundry.applications.apps.FilePicker.implementation({
+            type: "image",
+            current: currentImage,
+            callback: async (selectedPath) => {
+                await this.actor.update({ [fieldPath]: selectedPath });
+                if (fieldPath === "prototypeToken.texture.src") {
+                    for (const scene of game.scenes) {
+                        const linkedTokenUpdates = scene.tokens
+                          .filter((tokenDocument) => tokenDocument.actorId === this.document.id && tokenDocument.actorLink)
+                          .map((tokenDocument) => ({
+                              _id: tokenDocument.id,
+                              "texture.src": selectedPath
+                          }));
+
+                        if (linkedTokenUpdates.length > 0) {
+                            await scene.updateEmbeddedDocuments("Token", linkedTokenUpdates);
+                        }
+                    }
+                }
+            }
+        });
+
+        await filePicker.browse();
     }
     /**
      * @param {PointerEvent} event   The originating click event
