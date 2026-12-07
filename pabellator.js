@@ -70,7 +70,14 @@ Hooks.once("ready", async () => {
     // 1. Welt-Items (in der Item-Sidebar) migrieren
     const worldLootItems = game.items.filter((item) => item.type === "loot");
     for (const item of worldLootItems) {
-        await item.update({ type: "ordinary" }, { recursive: false });
+        await item.update({
+            type: "ordinary",
+            "==system": {
+                description: item.system.description,
+                price: item.system.price,
+                weight: item.system.weight,
+                quantity: item.system.quantity,
+            }}, { recursive: false });
     }
     // 2. Embedded Items in allen Welt-Actors (Charaktere, NPCs, etc.) migrieren
     for (const actor of game.actors) {
@@ -78,7 +85,16 @@ Hooks.once("ready", async () => {
         if (actorLootItems.length > 0) {
             await actor.updateEmbeddedDocuments(
               "Item",
-              actorLootItems.map((item) => ({ _id: item.id, type: "ordinary" })),
+              actorLootItems.map((item) => ({
+                  _id: item.id,
+                  type: "ordinary",
+                  "==system": {
+                      description: item.system.description,
+                      price: item.system.price,
+                      weight: item.system.weight,
+                      quantity: item.system.quantity,
+                  }
+              })),
               { recursive: false }
             );
         }
@@ -91,7 +107,16 @@ Hooks.once("ready", async () => {
             if (tokenLootItems.length > 0) {
                 await token.actor.updateEmbeddedDocuments(
                   "Item",
-                  tokenLootItems.map((item) => ({ _id: item.id, type: "ordinary" })),
+                  tokenLootItems.map((item) => ({
+                      _id: item.id,
+                      type: "ordinary",
+                      "==system": {
+                          description: item.system.description,
+                          price: item.system.price,
+                          weight: item.system.weight,
+                          quantity: item.system.quantity,
+                      }
+                  })),
                   { recursive: false }
                 );
             }
