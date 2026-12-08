@@ -17,9 +17,9 @@ export const PABELLATOR = {
                 "movement": {
                     "athletic": { shortHand: "" },
                     "acrobatic": { shortHand: "" },
-                    "stamina": { shortHand: "" },
                     "riding": { shortHand: "" },
                     "swimming": { shortHand: "" },
+                    "climbing": { shortHand: "" },
                     "brawling": { shortHand: "" },
                     "throwing": { shortHand: "" },
                     "jumping": { shortHand: "" },
@@ -62,6 +62,10 @@ export const PABELLATOR = {
                     "sewing": { shortHand: "" },
                     "mending": { shortHand: "" },
                     "cleaning": { shortHand: "" },
+                },
+                "creativity": {
+                    "art": { shortHand: "" },
+                    "music": { shortHand: "" }
                 },
                 "technic": {
                     "alchemy": { shortHand: "" },
@@ -136,21 +140,78 @@ export const PABELLATOR = {
                 "forgery": { shortHand: "" },
             }
         },
+        "elementalMagic": {
+            subcategories: {
+                "earthMagic": {
+                    "crystalMagic": { shortHand: "" },
+                    "sedimentMagic": { shortHand: "" },
+                },
+                "airMagic": {
+                    "soundMagic": { shortHand: "" },
+                },
+                "fireMagic": {
+                    "explosionMagic": { shortHand: "" },
+                },
+                "waterMagic": {
+                    "iceMagic": { shortHand: "" },
+                },
+                "lightningMagic": {
+                    "electrokinesis": { shortHand: "" },
+                }
+            },
+            skills: {
+                "earthMagic": { shortHand: "" },
+                "airMagic": { shortHand: "" },
+                "fireMagic": { shortHand: "" },
+                "waterMagic": { shortHand: "" },
+                "lightningMagic": { shortHand: "" },
+            }
+        },
+        "abstractArcana": {
+            subcategories: {
+                "poisonMagic": {
+                    "acidMagic": { shortHand: "" },
+                },
+                "lifeMagic": {
+                    "natureMagic": { shortHand: "" },
+                    "healingMagic": { shortHand: "" },
+                    "deathMagic": { shortHand: "" },
+                    "soulMagic": { shortHand: "" },
+                    "bloodMagic": { shortHand: "" },
+                },
+                "mindMagic": {
+                    "illusionMagic": { shortHand: "" },
+                    "dreamMagic": { shortHand: "" },
+                }
+            },
+            skills: {
+                "sacredMagic": { shortHand: "" },
+                "shadowMagic": { shortHand: "" },
+                "lightMagic": { shortHand: "" },
+                "gravityMagic": { shortHand: "" },
+                "dimensionMagic": { shortHand: "" },
+                "timeMagic": { shortHand: "" },
+                "transformationMagic": { shortHand: "" },
+                "conjuration": {shortHand: "" },
+                "poisonMagic": {shortHand: "" },
+                "lifeMagic": {shortHand: "" },
+                "mindMagic": {shortHand: "" },
+            }
+        },
+        "metaMagic": {
+            subcategories: {},
+            skills: {
+                "runeMagic": { shortHand: "" },
+                "resonanceMagic": { shortHand: "" },
+                "antiMagic": { shortHand: "" },
+            }
+        },
         "arcana": {
             subcategories: {},
             skills: {
                 "spellcraft": { shortHand: "" },
                 "ritualMagic": { shortHand: "" },
-                "runeMagic": { shortHand: "" },
                 "magicalAnalysis": { shortHand: "" },
-                "conjuration": {shortHand: "" },
-                "natureMagic": { shortHand: "" },
-                "sacredMagic": { shortHand: "" },
-                "illusionMagic": { shortHand: "" },
-                "elementalMagic": { shortHand: "" },
-                "soulMagic": { shortHand: "" },
-                "timeMagic": { shortHand: "" },
-                "shadowMagic": { shortHand: "" },
             }
         },
         "specializedSkills": {
@@ -166,9 +227,11 @@ export const PABELLATOR = {
     },
     skillBonuses: [
         { bonus: 0, cost: 0 },
-        { bonus: 4, cost: 20 },
-        { bonus: 8, cost: 40 },
-        { bonus: 16, cost: 80 }
+        { bonus: 2, cost: 20 },
+        { bonus: 4, cost: 30 },
+        { bonus: 6, cost: 40 },
+        { bonus: 8, cost: 50 },
+        { bonus: 10, cost: 60 }
     ],
     weaponProperties: {
         versatile: {

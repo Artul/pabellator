@@ -32,6 +32,7 @@
           "craftsmanship": {
             "name": "Handwerkskunst",
             "everyday": "Alltag",
+            "creativity": "Kreativität",
             "technic": "Technik",
             "mastery": "Meisterhandwerk"
           },
@@ -48,6 +49,23 @@
           },
           "stealth": {
             "name": "Heimlichkeit"
+          },
+          "elementalMagic": {
+            "name": "Elementare Magien",
+            "earthMagic": "Erdmagie",
+            "airMagic": "Luftmagie",
+            "fireMagic": "Feuermagie",
+            "waterMagic": "Wassermagie",
+            "lightningMagic": "Blitzmagie"
+          },
+          "abstractArcana": {
+            "name": "Abstrakte Magien",
+            "poisonMagic": "Giftmagie",
+            "lifeMagic": "Lebensmagie",
+            "mindMagic": "Gedankenmagie"
+          },
+          "metaMagic": {
+            "name": "Meta-Magien"
           },
           "arcana": {
             "name": "Magie"
@@ -97,9 +115,9 @@
     "skills": {
       "athletic": "Athletik",
       "acrobatic": "Akrobatik",
-      "stamina": "Ausdauer",
       "riding": "Reiten",
       "swimming": "Schwimmen",
+      "climbing": "Klettern",
       "brawling": "Raufen",
       "throwing": "Werfen",
       "jumping": "Springen",
@@ -121,6 +139,8 @@
       "sewing": "Nähen",
       "mending": "Flicken",
       "cleaning": "Reinigen",
+      "art": "Kunst",
+      "music": "Musik",
       "alchemy": "Alchemie",
       "equipmentManufacturing": "Gerätebau",
       "woodworking": "Holzbearbeitung",
@@ -178,7 +198,32 @@
       "espionage": "Spionage",
       "cryptography": "Kryptographie",
       "monsterLore": "Monsterkunde",
-      "artifactLore": "Artefaktkunde"
+      "artifactLore": "Artefaktkunde",
+      "earthMagic": "Erdmagie",
+      "crystalMagic": "Kristallmagie",
+      "sedimentMagic": "Sedimentmagie",
+      "airMagic": "Luftmagie",
+      "soundMagic": "Schallmagie",
+      "fireMagic": "Feuermagie",
+      "explosionMagic": "Explosionsmagie",
+      "waterMagic": "Wassermagie",
+      "iceMagic": "Eismagie",
+      "lightningMagic": "Blitzmagie",
+      "electrokinesis": "Elektrokinese",
+      "poisonMagic": "Giftmagie",
+      "acidMagic": "Säure magie",
+      "lifeMagic": "Lebensmagie",
+      "healingMagic": "Heilmagie",
+      "deathMagic": "Totenmagie",
+      "bloodMagic": "Blutmagie",
+      "mindMagic": "Gedankenmagie",
+      "lightMagic": "Lichtmagie",
+      "gravityMagic": "Gravitationsmagie",
+      "dimensionMagic": "Raummagie",
+      "dreamMagic": "Traummagie",
+      "transformationMagic": "Verwandlungsmagie",
+      "resonanceMagic": "Resonanzmagie",
+      "antiMagic": "Antimagie"
     },
     "checks": {
       "attributes": "{attribute} Check",
