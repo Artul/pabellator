@@ -19,6 +19,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             changeLevel: CharacterSheet.#onChangeLevel,
             toggleShowTokenImage: CharacterSheet.#onToggleShowTokenImage,
             editImage: CharacterSheet.#onEditImage,
+            grantMovement: CharacterSheet.#onGrantMovement,
             rollInitiative: CharacterSheet.#onRollInitiative,
             deathProgress: CharacterSheet.#onDeathProgress,
             rollAttribute: CharacterSheet.#onRollAttribute,
@@ -87,6 +88,10 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
                 items: await this.#getInventory(baseData.document.items),
                 armor: this.#getArmorValue(),
                 initiativeBonus: this.#getInitiativeBonus(),
+                movement: {
+                    speed: baseData.document.system.movement.speed,
+                    granted: baseData.document.system.movement.granted,
+                },
             }
         };
         this.sheetContext = context;
@@ -342,6 +347,13 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         });
 
         await filePicker.browse();
+    }
+    /**
+     * @param {PointerEvent} event   The originating click event
+     * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
+     */
+    static async #onGrantMovement(event, target) {
+        this.actor.grantMovement();
     }
     /**
      * @param {PointerEvent} event   The originating click event

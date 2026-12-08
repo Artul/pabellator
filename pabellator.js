@@ -1,3 +1,4 @@
+import "./modules/combat.js"
 import { PABELLATOR } from "./modules/config.js";
 import { CharacterSheet } from "./modules/sheets/CharacterSheet.js";
 import { CharacterDataModel } from "./modules/models/CharacterDataModel.js";
@@ -7,12 +8,12 @@ import { PaBellatorItem } from "./modules/objects/PaBellatorItem.js";
 import { PaBellatorActor } from "./modules/objects/PaBellatorActor.js";
 import {WeaponSheet} from "./modules/sheets/WeaponSheet.js";
 import {OrdinaryItemSheet} from "./modules/sheets/OrdinaryItemSheet.js";
-import {ItemDataModel} from "./modules/models/abstracts/ItemDataModel.js";
 import {ArmorSheet} from "./modules/sheets/ArmorSheet.js";
 import {InitKeybinds} from "./modules/keybinds.js";
 import {InitSettings} from "./modules/settings.js";
 import {InitSpectatorCamera} from "./modules/spectatorCamera.js";
 import {OrdinaryItemDataModel} from "./modules/models/OrdinaryItemDataModel.js";
+import {PaBellatorTokenRuler} from "./modules/PaBellatorTokenRuler.js";
 
 Hooks.once("init", async () => {
     console.log("PaBellator | Initializing Pen and Bellator System");
@@ -35,6 +36,7 @@ Hooks.once("init", async () => {
         ordinary: OrdinaryItemDataModel,
     };
 
+    CONFIG.Token.rulerClass = PaBellatorTokenRuler;
     CONFIG.Combat.initiative = {
         formula: "1d20",
         decimals: 2,
@@ -46,8 +48,9 @@ Hooks.once("init", async () => {
     foundry.applications.apps.DocumentSheetConfig.unregisterSheet(Item, "core", foundry.appv1.sheets.ActorSheet);
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", ArmorSheet, { types: ["armor"], makeDefault: true, label: "PABELLATOR.SheetClassArmor" });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", WeaponSheet, { types: ["weapon"], makeDefault: true, label: "PABELLATOR.SheetClassWeapon" });
-    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["loot"], makeDefault: true, label: "PABELLATOR.SheetClassLoot" });
+    //foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["loot"], makeDefault: true, label: "PABELLATOR.SheetClassLoot" });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["ordinary"], makeDefault: true, label: "PABELLATOR.SheetClassOrdinary" });
+
 
     preloadHandlebarsTemplates();
     registerHandlebarsHelpers();
