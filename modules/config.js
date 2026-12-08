@@ -251,9 +251,9 @@ export const PABELLATOR = {
     attackRollSkills: ["unarmedStyle", "shieldUse", "armedCloseQuartersCombat", "rangedCombat"],
     damageTypes: ["slashing", "bludgeoning", "piercing"],
     currencies: {
-        gold: {},
-        silver:{},
-        copper: {}
+        gold: { icon: "", },
+        silver: { icon: "", },
+        copper: { icon: "", }
     },
     equipmentSlotTypes: ["finger", "hand", "body", "head"]
 };

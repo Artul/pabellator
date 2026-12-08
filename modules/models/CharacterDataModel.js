@@ -20,6 +20,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
             movement: new SchemaField({
                 granted: new NumberField({ initial: 0, min: 0 })
             }),
+            currencies: new TypedObjectField(new NumberField({ integer: true, initial: 0 })),
         }
     }
     prepareDerivedData() {

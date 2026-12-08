@@ -295,6 +295,26 @@
   position: static;
   font-size: 13px;
 }
+.inventory-currencies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+.currency-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.currency-entry i {
+  font-size: 18px;
+}
+.currency-entry input {
+  width: 65px;
+  text-align: center;
+}
 .attributes-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

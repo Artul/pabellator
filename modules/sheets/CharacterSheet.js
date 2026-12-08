@@ -92,6 +92,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
                     speed: baseData.document.system.movement.speed,
                     granted: baseData.document.system.movement.granted,
                 },
+                currencies: baseData.document.system.currencies,
             }
         };
         this.sheetContext = context;

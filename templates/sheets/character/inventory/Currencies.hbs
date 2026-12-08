@@ -1,0 +1,8 @@
+<div class="inventory-currencies panel">
+    {{#each config.currencies as |currency key|}}
+        <div class="currency-entry">
+            <i class="{{currency.icon}}"></i>
+            <input class="input-field" type="number" name="system.currencies.{{key}}" value="{{lookup @root.character.currencies key}}" min="0">
+        </div>
+    {{/each}}
+</div>

@@ -141,6 +141,7 @@ function preloadHandlebarsTemplates() {
         "systems/pabellator/templates/sheets/character/CombatStats.hbs",
         "systems/pabellator/templates/sheets/character/SkillRow.hbs",
         "systems/pabellator/templates/sheets/character/Skills.hbs",
+        "systems/pabellator/templates/sheets/character/inventory/Currencies.hbs",
         "systems/pabellator/templates/sheets/character/inventory/Equipment.hbs",
         "systems/pabellator/templates/sheets/character/inventory/Inventory.hbs",
         "systems/pabellator/templates/sheets/character/inventory/Miscellaneous.hbs",
