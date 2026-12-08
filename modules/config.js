@@ -159,7 +159,13 @@ export const PABELLATOR = {
                     "electrokinesis": { shortHand: "" },
                 }
             },
-            skills: {}
+            skills: {
+                "earthMagic": { shortHand: "" },
+                "airMagic": { shortHand: "" },
+                "fireMagic": { shortHand: "" },
+                "waterMagic": { shortHand: "" },
+                "lightningMagic": { shortHand: "" },
+            }
         },
         "abstractArcana": {
             subcategories: {
@@ -187,6 +193,9 @@ export const PABELLATOR = {
                 "timeMagic": { shortHand: "" },
                 "transformationMagic": { shortHand: "" },
                 "conjuration": {shortHand: "" },
+                "poisonMagic": {shortHand: "" },
+                "lifeMagic": {shortHand: "" },
+                "mindMagic": {shortHand: "" },
             }
         },
         "metaMagic": {

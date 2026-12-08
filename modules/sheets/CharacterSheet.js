@@ -4,8 +4,8 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     sheetContext = {};
     isEditing = false;
     previousIsEditing = false;
-    isShowingTokenImage = true;
-    previousIsShowingTokenImage = true;
+    isShowingTokenImage = false;
+    previousIsShowingTokenImage = false;
     temporaryMaximum = 0;
     static CHANGE_ACTIONS = {
         updateHealth: CharacterSheet.#onHealthUpdate,
