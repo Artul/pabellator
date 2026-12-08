@@ -1,0 +1,20 @@
+<section class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+  <div class="character-attributes">
+    <div class="attributes-grid" id="attributes">
+      {{#each config.attributes as |attribute key|}}
+        <div class="attribute">
+          <label class="clickable-label" for="{{key}}" data-action="rollAttribute" data-attribute-id="{{key}}">{{localize (concat "PABELLATOR.attributes." key)}}</label>
+          {{#with (lookup ../character.attributes key) as |attributeData|}}
+            {{#if @root.isEditing}}
+              <input class="input-field" name="system.attributes.{{key}}" type="number" min="2" max="20" step="1" placeholder="2–20" value="{{attributeData.value}}">
+            {{else}}
+              <output class="attribute-value">{{attributeData.value}}</output>
+            {{/if}}
+            <output class="attribute-modifier">Mod {{attributeData.modifier}}</output>
+          {{/with}}
+        </div>
+      {{/each}}
+    </div>
+    {{> "systems/pabellator/templates/sheets/character/attributes/Skills.hbs"}}
+  </div>
+</section>

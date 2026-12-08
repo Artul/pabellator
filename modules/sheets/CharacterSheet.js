@@ -40,6 +40,19 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         },
         position: {
             width: 1000
+        },
+        window: {
+            resizable: false,
+        }
+    }
+    static TABS = {
+        primary: {
+            tabs: [
+                { id: "attributes", icon: "fa-solid fa-user", label: "PABELLATOR.sheets.character.tabs.attributes" },
+                { id: "inventory", icon: "fa-solid fa-backpack", label: "PABELLATOR.sheets.character.tabs.inventory" },
+                { id: "biography", icon: "fa-solid fa-book-open", label: "PABELLATOR.sheets.character.tabs.biography" },
+            ],
+            initial: "attributes"
         }
     }
     static PARTS = {
@@ -72,6 +85,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             config: CONFIG.PABELLATOR,
             isGM: baseData.user.isGM,
             effects: baseData.document.effects,
+            tabs: this._prepareTabs("primary"),
             character: {
                 age: baseData.document.system.age,
                 level: baseData.document.system.level,
@@ -100,6 +114,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(baseData.document.system.biography, { async: true, relativeTo: baseData.document }),
         };
         this.sheetContext = context;
+        console.log(context);
         return context;
     }
     async _onRender(context, options) {

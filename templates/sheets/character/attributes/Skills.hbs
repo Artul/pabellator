@@ -9,13 +9,13 @@
         <div class="skill-list">
           {{!-- Skills direkt in der Kategorie stehen vor den Unterkategorien. --}}
           {{#each category.skills as |skill skillKey|}}
-            {{> "systems/pabellator/templates/sheets/character/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey="root"}}
+            {{> "systems/pabellator/templates/sheets/character/attributes/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey="root"}}
           {{/each}}
 
           {{#each category.subcategories as |subcategory subcategoryKey|}}
             <div class="skill-subcategory-heading">{{localize (concat "PABELLATOR.sheets.character.skill-categories." categoryKey "." subcategoryKey)}}</div>
             {{#each subcategory as |skill skillKey|}}
-              {{> "systems/pabellator/templates/sheets/character/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey=subcategoryKey}}
+              {{> "systems/pabellator/templates/sheets/character/attributes/SkillRow.hbs" skill=skill key=skillKey categoryKey=categoryKey subcategoryKey=subcategoryKey}}
             {{/each}}
           {{/each}}
         </div>

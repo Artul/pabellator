@@ -318,14 +318,19 @@
   width: 65px;
   text-align: center;
 }
+.character-attributes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 .attributes-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0.5rem;
 }
 .attribute {
   min-width: 0;
-  padding: 8px;
+  padding: 0.5rem;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--surface-raised);
@@ -910,6 +915,41 @@
 }
 .progressbar .progressbar-fill.weight {
   background: var(--weight);
+}
+.pabellator-tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+.pabellator-tab-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, text-shadow 0.15s ease, filter 0.15s ease;
+}
+.pabellator-tab-button:hover {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+  filter: brightness(1.2);
+}
+.pabellator-tab-button span {
+  line-height: 1.1;
+}
+.pabellator-tab-button i {
+  font-size: 1.1rem;
+}
+.pabellator-tab-button.active {
+  color: var(--accent);
 }
 :root {
   --ink: #e2e8f0;

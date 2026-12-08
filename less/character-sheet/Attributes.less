@@ -1,12 +1,17 @@
+.character-attributes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 .attributes-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .attribute {
   min-width: 0;
-  padding: 8px;
+  padding: 0.5rem;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--surface-raised);

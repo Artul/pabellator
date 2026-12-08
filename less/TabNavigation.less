@@ -1,0 +1,37 @@
+.pabellator-tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+
+.pabellator-tab-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, text-shadow 0.15s ease, filter 0.15s ease;
+  &:hover {
+    color: var(--accent);
+    text-shadow: 0 0 6px var(--accent);
+    filter: brightness(1.2);
+  }
+  span {
+    line-height: 1.1;
+  }
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.pabellator-tab-button.active {
+  color: var(--accent);
+}
