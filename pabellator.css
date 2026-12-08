@@ -308,8 +308,11 @@
   align-items: center;
   gap: 6px;
 }
-.currency-entry i {
-  font-size: 18px;
+.currency-entry img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border: none;
 }
 .currency-entry input {
   width: 65px;
