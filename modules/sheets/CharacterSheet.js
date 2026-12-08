@@ -6,6 +6,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     previousIsEditing = false;
     isShowingTokenImage = false;
     previousIsShowingTokenImage = false;
+    isEditingBiography = false;
     temporaryMaximum = 0;
     static CHANGE_ACTIONS = {
         updateHealth: CharacterSheet.#onHealthUpdate,
@@ -31,6 +32,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             toggleEquipItem: CharacterSheet.#onToggleEquipItem,
             viewItem: CharacterSheet.#onViewItem,
             removeItem: CharacterSheet.#onRemoveItem,
+            editBiography: CharacterSheet.#onEditBiography,
         },
         form: {
             submitOnChange: true,
@@ -65,6 +67,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             previousIsEditing: this.previousIsEditing,
             isShowingTokenImage: this.isShowingTokenImage,
             previousIsShowingTokenImage: this.previousIsShowingTokenImage,
+            isEditingBiography: this.isEditingBiography,
             actor: baseData.document,
             config: CONFIG.PABELLATOR,
             isGM: baseData.user.isGM,
@@ -93,7 +96,8 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
                     granted: baseData.document.system.movement.granted,
                 },
                 currencies: baseData.document.system.currencies,
-            }
+            },
+            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(baseData.document.system.biography, { async: true, relativeTo: baseData.document }),
         };
         this.sheetContext = context;
         return context;
@@ -123,7 +127,12 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         }
         super._onChangeForm(formConfig, event);
     }
-
+    _prepareSubmitData(event, form, formData) {
+        if (event.type === "change" && event.target === this.element.querySelector("prose-mirror")) {
+            this.isEditingBiography = false;
+        }
+        return super._prepareSubmitData(event, form, formData);
+    }
     /**
      * @param {PointerEvent} event   The originating click event
      * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
@@ -583,6 +592,14 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         }
 
         await item.delete();
+    }
+    /**
+     * @param {PointerEvent} event   The originating click event
+     * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
+     */
+    static async #onEditBiography(event, target) {
+        this.isEditingBiography = true;
+        await this.render();
     }
 
     async #getInventory(items) {

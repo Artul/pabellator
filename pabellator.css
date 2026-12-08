@@ -696,46 +696,6 @@
   font-size: 14px;
   line-height: 2rem;
 }
-.item-description {
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-}
-.item-description .item-description-heading {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  padding: 10px 11px;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--line);
-  font-weight: 700;
-}
-.item-description .item-description-heading > span {
-  text-align: center;
-}
-.item-description .item-description-heading .item-description-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-.item-description .item-description-content {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  padding: 10px;
-  overflow-y: auto;
-}
-.item-description .item-description-content .item-description-text {
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.item-description prose-mirror .editor-menu {
-  background: var(--surface-raised);
-  border-radius: 0;
-}
-.item-description prose-mirror .editor-container .editor-content {
-  padding: 0 10px;
-}
 .weapon-properties-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -887,6 +847,46 @@
 .edit-toggle:focus-visible .edit-toggle-slider {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+.html-editor {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+.html-editor .html-editor-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 10px 11px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.html-editor .html-editor-heading > span {
+  text-align: center;
+}
+.html-editor .html-editor-heading .html-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.html-editor .html-editor-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+.html-editor .html-editor-content .html-editor-text {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.html-editor prose-mirror .editor-menu {
+  background: var(--surface-raised);
+  border-radius: 0;
+}
+.html-editor prose-mirror .editor-container .editor-content {
+  padding: 0 10px;
 }
 .progressbar {
   position: relative;

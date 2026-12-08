@@ -1,7 +1,7 @@
 import {PrepareAttributes, PrepareSkills} from "../utils.js";
 import {EquipmentDataModel} from "./abstracts/EquipmentDataModel.js";
 
-const { SchemaField, NumberField, TypedObjectField } = foundry.data.fields;
+const { SchemaField, NumberField, TypedObjectField, HTMLField } = foundry.data.fields;
 
 export class CharacterDataModel extends foundry.abstract.TypeDataModel {
     static defineSchema() {
@@ -21,6 +21,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
                 granted: new NumberField({ initial: 0, min: 0 })
             }),
             currencies: new TypedObjectField(new NumberField({ integer: true, initial: 0 })),
+            biography: new HTMLField({ initial: "" }),
         }
     }
     prepareDerivedData() {

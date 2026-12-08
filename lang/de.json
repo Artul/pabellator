@@ -73,7 +73,8 @@
           "specializedSkills": {
             "name": "Spezialisierte Fertigkeiten"
           }
-        }
+        },
+        "biography": "Biographie"
       },
       "item": {
         "description": "Beschreibung"
