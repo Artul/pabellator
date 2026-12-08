@@ -1,0 +1,8 @@
+<nav class="pabellator-tabs tabs panel">
+    {{#each tabs as |tab|}}
+        <a class="pabellator-tab-button {{tab.cssClass}}" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+            {{#if tab.icon}}<i class="{{tab.icon}}"></i>{{/if}}
+            {{#if tab.label}}<span>{{localize tab.label}}</span>{{/if}}
+        </a>
+    {{/each}}
+</nav>

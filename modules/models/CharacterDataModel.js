@@ -1,7 +1,7 @@
 import {PrepareAttributes, PrepareSkills} from "../utils.js";
 import {EquipmentDataModel} from "./abstracts/EquipmentDataModel.js";
 
-const { SchemaField, NumberField, TypedObjectField } = foundry.data.fields;
+const { SchemaField, NumberField, TypedObjectField, HTMLField } = foundry.data.fields;
 
 export class CharacterDataModel extends foundry.abstract.TypeDataModel {
     static defineSchema() {
@@ -17,9 +17,19 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
             healthGainsByLevel: new TypedObjectField(new NumberField({ integer: true })),
             attributes: new TypedObjectField(new NumberField({ integer: true, initial: 10 })),
             skills: new TypedObjectField(new NumberField({ integer: true, initial: 0 })),
+            movement: new SchemaField({
+                granted: new NumberField({ initial: 0, min: 0 })
+            }),
+            currencies: new TypedObjectField(new NumberField({ integer: true, initial: 0 })),
+            biography: new HTMLField({ initial: "" }),
         }
     }
     prepareDerivedData() {
+        const speciesItem = this.parent.items.find(i => i.type === "species");
+        const baseSpeed = speciesItem?.system?.speed ?? 6;
+
+        this.movement.speed = Math.max(0, baseSpeed);
+
         this.attributes = PrepareAttributes(this.attributes);
         this.skills = PrepareSkills(this.skills);
     }
@@ -30,6 +40,16 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
             skills: this.skills,
         }
     }
+    /**
+     * Fügt dem Akteur für den aktuellen Kampfzug Bewegungsreichweite hinzu.
+     * @param {number} [amount] - Meter, die hinzugefügt werden (Standard: volle Bewegungsrate des Akteurs)
+     */
+    async grantMovement(amount = null) {
+        const add = amount ?? this.system.movement.speed;
+        const current = this.system.movement.granted || 0;
+        await this.update({ "system.movement.granted": current + add });
+    }
+
     /**
      * Dummy-Funktion für Spezies-Slots (später durch das ausgerüstete Spezies-Item ersetzen).
      * Gibt die maximal verfügbaren Slots pro Typ für einen Menschen zurück.

@@ -1,0 +1,24 @@
+<div class="html-editor panel">
+    {{#if isEditing}}
+        <prose-mirror class="input-field" name="{{fieldName}}" value="{{text}}" document-uuid="{{document.uuid}}">
+            {{{enrichedText}}}
+        </prose-mirror>
+    {{else}}
+        <div class="html-editor-heading">
+            <div></div>
+            <span>{{title}}</span>
+            <div class="html-editor-actions">
+                {{#if isEditingDocument}}
+                    <div class="clickable-label" data-action="{{editAction}}">
+                        <i class="fa-solid fa-pen"></i>
+                    </div>
+                {{/if}}
+            </div>
+        </div>
+        <div class="html-editor-content">
+            <div class="html-editor-text">
+                {{{enrichedText}}}
+            </div>
+        </div>
+    {{/if}}
+</div>

@@ -73,7 +73,13 @@
           "specializedSkills": {
             "name": "Spezialisierte Fertigkeiten"
           }
-        }
+        },
+        "tabs": {
+          "attributes": "Attribute",
+          "inventory": "Inventar",
+          "biography": "Biographie"
+        },
+        "biography": "Biographie"
       },
       "item": {
         "description": "Beschreibung"

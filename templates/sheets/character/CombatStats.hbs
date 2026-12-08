@@ -1,5 +1,14 @@
 <section class="combat-stats panel">
-    <div class="combat-stat">
+    <div class="combat-stat initiative-stat clickable-label" data-action="rollInitiative">
+        <span class="combat-stat-label">INITIATIVE</span>
+        <div class="combat-stat-symbol">
+            <i class="fa-solid fa-dice-d20 initiative-icon"></i>
+            <span class="combat-stat-value">
+                {{#if (gt character.initiativeBonus 0)}}+{{/if}}{{character.initiativeBonus}}
+            </span>
+        </div>
+    </div>
+    <div class="combat-stat armor-stat">
         <span class="combat-stat-label">RÜSTUNGSKLASSE</span>
         <div class="combat-stat-symbol">
             <i class="fa-solid fa-shield armor-icon"></i>
@@ -7,13 +16,16 @@
         </div>
     </div>
 
-    <div class="combat-stat clickable-label" data-action="rollInitiative">
-        <span class="combat-stat-label">INITIATIVE</span>
+
+
+    <div class="combat-stat movement-stat clickable-label" data-action="grantMovement">
+        <span class="combat-stat-label" >BEWEGUNGSRATE</span>
         <div class="combat-stat-symbol">
-            <i class="fa-solid fa-dice-d20 initiative-icon"></i>
-            <span class="combat-stat-value">
-                {{#if (gt character.initiativeBonus 0)}}+{{/if}}{{character.initiativeBonus}}
-            </span>
+            <i class="fa-solid fa-person-running movement-icon"></i>
+            <div class="combat-stat-values">
+                <span class="combat-stat-value">{{character.movement.speed}}</span>
+                <span class="combat-stat-granted">({{character.movement.granted}})</span>
+            </div>
         </div>
     </div>
 </section>

@@ -219,64 +219,118 @@
 .combat-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
   overflow: hidden;
 }
-.combat-stat {
+.combat-stats .combat-stat {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 10px;
+  min-width: 0;
 }
-.combat-stat:first-child {
+.combat-stats .initiative-stat {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--line);
+}
+.combat-stats .armor-stat {
   border-right: 1px solid var(--line);
 }
-.combat-stat .initiative-icon {
-  transition: color 0.15s ease;
-}
-.combat-stat:hover .initiative-icon,
-.combat-stat:hover .combat-stat-label {
-  color: var(--accent);
-}
-.combat-stat-label {
+.combat-stats .combat-stat-label {
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
-.combat-stat-symbol {
+.combat-stats .combat-stat-symbol {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.combat-stat-symbol i {
+.combat-stats .combat-stat-symbol i {
   font-size: 64px;
 }
-.combat-stat-symbol .armor-icon {
+.combat-stats .initiative-icon {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.combat-stats .armor-icon {
   color: var(--accent);
 }
-.combat-stat-symbol .initiative-icon {
+.combat-stats .movement-icon {
   color: var(--muted);
 }
-.combat-stat-value {
+.combat-stats .initiative-stat:hover .initiative-icon {
+  color: var(--accent);
+}
+.combat-stats .movement-stat:hover .movement-icon {
+  color: var(--accent);
+}
+.combat-stats .combat-stat-value,
+.combat-stats .combat-stat-granted {
   position: absolute;
   color: #20242b;
-  font-size: 24px;
   font-weight: 900;
   -webkit-text-stroke: 1.5px #111820;
   paint-order: stroke fill;
   line-height: 1;
 }
+.combat-stats .combat-stat-value {
+  font-size: 24px;
+}
+.combat-stats .combat-stat-values {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.combat-stats .combat-stat-values .combat-stat-value {
+  position: static;
+}
+.combat-stats .combat-stat-granted {
+  position: static;
+  font-size: 13px;
+}
+.inventory-currencies {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+.currency-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.currency-entry img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border: none;
+}
+.currency-entry input {
+  width: 65px;
+  text-align: center;
+}
+.character-attributes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
 .attributes-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0.5rem;
 }
 .attribute {
   min-width: 0;
-  padding: 8px;
+  padding: 0.5rem;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--surface-raised);
@@ -647,46 +701,6 @@
   font-size: 14px;
   line-height: 2rem;
 }
-.item-description {
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-}
-.item-description .item-description-heading {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  align-items: center;
-  padding: 10px 11px;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--line);
-  font-weight: 700;
-}
-.item-description .item-description-heading > span {
-  text-align: center;
-}
-.item-description .item-description-heading .item-description-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-.item-description .item-description-content {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  padding: 10px;
-  overflow-y: auto;
-}
-.item-description .item-description-content .item-description-text {
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.item-description prose-mirror .editor-menu {
-  background: var(--surface-raised);
-  border-radius: 0;
-}
-.item-description prose-mirror .editor-container .editor-content {
-  padding: 0 10px;
-}
 .weapon-properties-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -839,6 +853,46 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.html-editor {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+.html-editor .html-editor-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 10px 11px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.html-editor .html-editor-heading > span {
+  text-align: center;
+}
+.html-editor .html-editor-heading .html-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.html-editor .html-editor-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+.html-editor .html-editor-content .html-editor-text {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.html-editor prose-mirror .editor-menu {
+  background: var(--surface-raised);
+  border-radius: 0;
+}
+.html-editor prose-mirror .editor-container .editor-content {
+  padding: 0 10px;
+}
 .progressbar {
   position: relative;
   height: 34px;
@@ -861,6 +915,41 @@
 }
 .progressbar .progressbar-fill.weight {
   background: var(--weight);
+}
+.pabellator-tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+.pabellator-tab-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, text-shadow 0.15s ease, filter 0.15s ease;
+}
+.pabellator-tab-button:hover {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+  filter: brightness(1.2);
+}
+.pabellator-tab-button span {
+  line-height: 1.1;
+}
+.pabellator-tab-button i {
+  font-size: 1.1rem;
+}
+.pabellator-tab-button.active {
+  color: var(--accent);
 }
 :root {
   --ink: #e2e8f0;
