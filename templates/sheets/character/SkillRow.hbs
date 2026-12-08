@@ -5,13 +5,15 @@
             {{#if @root.isEditing}}
                 {{#each @root.config.skillBonuses as |bonus index|}}
                     {{#if index}}
-                        <div class="skill-progress-segment editable" data-action="skillLevel" data-skill-id="{{../../key}}" data-skill-level="{{index}}"></div>
+                        <div class="skill-progress-segment {{#if (lte index skillData.value)}}active{{/if}} editable" data-action="skillLevel" data-skill-id="{{../../key}}" data-skill-level="{{index}}"></div>
                     {{/if}}
                 {{/each}}
             {{else}}
-                <div class="skill-progress-segment"></div>
-                <div class="skill-progress-segment"></div>
-                <div class="skill-progress-segment"></div>
+                {{#each @root.config.skillBonuses as |bonus index|}}
+                    {{#if index}}
+                        <div class="skill-progress-segment {{#if (lte index skillData.value)}}active{{/if}}"></div>
+                    {{/if}}
+                {{/each}}
             {{/if}}
         </div>
         <output class="skill-value">{{skillData.modifier}}</output>

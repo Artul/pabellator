@@ -501,9 +501,7 @@
   border-top-right-radius: 2px;
   border-bottom-right-radius: 2px;
 }
-.skill-progress[data-value="1"] .skill-progress-segment:nth-child(-n+1),
-.skill-progress[data-value="2"] .skill-progress-segment:nth-child(-n+2),
-.skill-progress[data-value="3"] .skill-progress-segment:nth-child(-n+3) {
+.skill-progress .skill-progress-segment.active {
   background: var(--accent);
   border-color: var(--accent);
 }

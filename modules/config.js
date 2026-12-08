@@ -166,9 +166,11 @@ export const PABELLATOR = {
     },
     skillBonuses: [
         { bonus: 0, cost: 0 },
-        { bonus: 4, cost: 20 },
-        { bonus: 8, cost: 40 },
-        { bonus: 16, cost: 80 }
+        { bonus: 2, cost: 20 },
+        { bonus: 4, cost: 30 },
+        { bonus: 6, cost: 40 },
+        { bonus: 8, cost: 50 },
+        { bonus: 10, cost: 60 }
     ],
     weaponProperties: {
         versatile: {
