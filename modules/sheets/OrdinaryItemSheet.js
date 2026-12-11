@@ -15,6 +15,9 @@ export class OrdinaryItemSheet extends foundry.applications.api.HandlebarsApplic
     },
     position: {
       width: 600
+    },
+    window: {
+      resizable: false,
     }
   };
   static PARTS = {

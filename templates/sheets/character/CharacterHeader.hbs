@@ -1,13 +1,8 @@
 <header class="character-header panel">
   <div class="image-slot system-image"></div>
   <div class="character-identity">
-    {{#if @root.isEditing}}
-      <input class="input-field" type="text" name="name" placeholder="Charaktername" value="{{@root.actor.name}}">
-      <input class="input-field" type="text" name="species" placeholder="Spezies" value="{{@root.character.species}}">
-    {{else}}
-      <div class="name">{{@root.actor.name}}</div>
-      <div class="species">{{@root.character.species}}</div>
-    {{/if}}
+    <input class="input-field" type="text" name="name" placeholder="Charaktername" value="{{@root.actor.name}}" {{#unless @root.isEditing}}disabled{{/unless}}>
+    <input class="input-field" type="text" name="species" placeholder="Spezies" value="{{@root.character.species}}" {{#unless @root.isEditing}}disabled{{/unless}}>
   </div>
   <div class="character-level">
     <label class="clickable-label" data-action="changeLevel">{{@root.character.level}}</label>

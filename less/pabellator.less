@@ -2,6 +2,7 @@
 @import "character-sheet/CharacterSheet.less";
 @import "chat/WeaponAttackCard.less";
 @import "item-sheet/ItemSheet.less";
+@import "species-sheet/SpeciesSheet.less";
 @import "weapon-sheet/WeaponSheet.less";
 @import "EditToggle.less";
 @import "HtmlEditor.less";
@@ -77,7 +78,7 @@
 }
 
 .image-slot {
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-input);
@@ -100,10 +101,13 @@
   }
 }
 
-
-
-
-
+.system-banner {
+  aspect-ratio: 2172 / 406;
+  background-image: url(icons/PaBellatorBanner.png);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
 
 
 

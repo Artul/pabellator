@@ -84,6 +84,13 @@
       "item": {
         "description": "Beschreibung"
       },
+      "species": {
+        "tabs": {
+          "description": "Beschreibung",
+          "detail": "Detail",
+          "advancement": "XXXXXXXX"
+        }
+      },
       "weapon": {
         "title": "Waffen daten",
         "attackRollTitle": "Angriffswurf",

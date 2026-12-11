@@ -14,6 +14,8 @@ import {InitSettings} from "./modules/settings.js";
 import {InitSpectatorCamera} from "./modules/spectatorCamera.js";
 import {OrdinaryItemDataModel} from "./modules/models/OrdinaryItemDataModel.js";
 import {PaBellatorTokenRuler} from "./modules/PaBellatorTokenRuler.js";
+import {SpeciesDataModel} from "./modules/models/SpeciesDataModel.js";
+import {SpeciesSheet} from "./modules/sheets/SpeciesSheet.js";
 
 Hooks.once("init", async () => {
     console.log("PaBellator | Initializing Pen and Bellator System");
@@ -34,6 +36,7 @@ Hooks.once("init", async () => {
         armor: ArmorDataModel,
         loot: OrdinaryItemDataModel,
         ordinary: OrdinaryItemDataModel,
+        species: SpeciesDataModel,
     };
 
     CONFIG.Token.rulerClass = PaBellatorTokenRuler;
@@ -50,6 +53,7 @@ Hooks.once("init", async () => {
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", WeaponSheet, { types: ["weapon"], makeDefault: true, label: "PABELLATOR.SheetClassWeapon" });
     //foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["loot"], makeDefault: true, label: "PABELLATOR.SheetClassLoot" });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", OrdinaryItemSheet, { types: ["ordinary"], makeDefault: true, label: "PABELLATOR.SheetClassOrdinary" });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "pabellator", SpeciesSheet, { types: ["species"], makeDefault: true, label: "PABELLATOR.SheetClassSpecies" });
 
 
     preloadHandlebarsTemplates();
