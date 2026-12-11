@@ -20,7 +20,7 @@
   ],
   "socket": true,
   "grid": {
-    "distance": 1,
+    "distance": 1.5,
     "units": "Meter"
   },
   "url": "#{URL}#",
@@ -41,6 +41,9 @@
         "htmlFields": ["description"]
       },
       "ordinary": {
+        "htmlFields": ["description"]
+      },
+      "species": {
         "htmlFields": ["description"]
       }
     }

@@ -255,5 +255,6 @@ export const PABELLATOR = {
         silver: { icon: "systems/pabellator/icons/currency/SilverCoins.webp", },
         copper: { icon: "systems/pabellator/icons/currency/CopperCoins.webp", }
     },
-    equipmentSlotTypes: ["finger", "hand", "body", "head"]
+    equipmentSlotTypes: ["finger", "hand", "body", "head"],
+    creatureTypes: ["Humanoid", "Beast", "Monster"],
 };

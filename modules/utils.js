@@ -61,6 +61,9 @@ export function GetAdvantageMode(event) {
     }
     return advantageMode;
 }
+export function Mixing(Base, ...Mixins) {
+    return Mixins.reduce((CurrentBase, Mixin) => Mixin(CurrentBase), Base);
+}
 /**
  * A funktion to get the corner coordinates of a measure template
  *
