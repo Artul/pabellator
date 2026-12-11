@@ -8,8 +8,11 @@ export class ItemDataModel extends foundry.abstract.TypeDataModel {
                 value: new NumberField({ initial: 0 }),
                 currency: new StringField({ initial: () => Object.keys(CONFIG.PABELLATOR.currencies)[0] ?? null }),
             }),
-            weight: new NumberField({ initial: 0 }),
+            weight: new NumberField({ initial: 0, min: 0 }),
             quantity: new NumberField({ integer: true, min: 0, initial: 1 }),
         }
+    }
+    get totalWeight() {
+        return this.weight * this.quantity;
     }
 }

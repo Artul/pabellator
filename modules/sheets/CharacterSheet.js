@@ -653,7 +653,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
     #getItemsWeight() {
         let value = 0;
         for (const item of this.actor.items) {
-            value += Number(item.system.weight);
+            value += Number(item.system.totalWeight);
         }
         return value;
     }
