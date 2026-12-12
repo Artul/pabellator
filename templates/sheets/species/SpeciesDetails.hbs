@@ -1,0 +1,60 @@
+<section class="tab {{tabs.detail.cssClass}}" data-group="primary" data-tab="detail">
+    <div class="species-details">
+        {{!-- General --}}
+        <div class="panel">
+            <div class="panel-heading">
+                {{localize "PABELLATOR.sheets.species.general"}}
+            </div>
+            <div class="panel-content-section">
+                <div class="form-group">
+                    <label>{{localize "PABELLATOR.sheets.species.movementRate"}}</label>
+                    <input class="input-field" type="number" name="system.movementRate" value="{{item.system.movementRate}}" min="0" {{#unless @root.isEditing}}disabled{{/unless}}>
+                </div>
+
+                <div class="form-group">
+                    <label>{{localize "PABELLATOR.sheets.species.creatureType"}}</label>
+                    <select class="input-field" name="system.creatureType" {{#unless @root.isEditing}}disabled{{/unless}}>
+                        <option value=""></option>
+                        {{#each config.creatureTypes as |type|}}
+                            <option value="{{type}}" {{#if (eq ../item.system.creatureType type)}}selected{{/if}}>
+                                {{localize (concat "PABELLATOR.creatureTypes." type)}}
+                            </option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        {{!-- Nourishment --}}
+        <div class="panel">
+            <div class="panel-heading">
+                {{localize "PABELLATOR.sheets.species.nourishment"}}
+            </div>
+            <div class="panel-content-section">
+                <div class="form-group">
+                    <label>{{localize "PABELLATOR.sheets.species.food"}}</label>
+                    <input class="input-field" type="number" name="system.nourishment.food" value="{{item.system.nourishment.food}}" min="0" {{#unless @root.isEditing}}disabled{{/unless}}>
+                </div>
+                <div class="form-group">
+                    <label>{{localize "PABELLATOR.sheets.species.liquid"}}</label>
+                    <input class="input-field" type="number" name="system.nourishment.liquid" value="{{item.system.nourishment.liquid}}" min="0" {{#unless @root.isEditing}}disabled{{/unless}}>
+                </div>
+            </div>
+        </div>
+
+        {{!-- Equipment Slots --}}
+        <div class="panel">
+            <div class="panel-heading">
+                {{localize "PABELLATOR.sheets.species.equipmentSlots"}}
+            </div>
+            <div class="panel-content-section">
+                {{#each config.equipmentSlotTypes as |slotType|}}
+                    <div class="form-group">
+                        <label>{{localize (concat "PABELLATOR.equipmentSlots." slotType)}}</label>
+                        <input class="input-field" type="number" name="system.equipmentSlots.{{slotType}}" value="{{lookup ../item.system.equipmentSlots slotType}}" min="0" {{#unless @root.isEditing}}disabled{{/unless}}>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+    </div>
+</section>

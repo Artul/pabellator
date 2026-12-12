@@ -155,6 +155,7 @@ function preloadHandlebarsTemplates() {
         "systems/pabellator/templates/sheets/character/inventory/Weapons.hbs",
         "systems/pabellator/templates/sheets/weapon/WeaponPropertiesGrid.hbs",
         "systems/pabellator/templates/sheets/weapon/WeaponPropertiesOverrides.hbs",
+        "systems/pabellator/templates/sheets/species/SpeciesDetails.hbs",
     ];
     return foundry.applications.handlebars.loadTemplates(templatePaths);
 }

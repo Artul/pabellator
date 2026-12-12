@@ -24,7 +24,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
     primary: {
       tabs: [
         { id: "description", icon: "fa-solid fa-user", label: "PABELLATOR.sheets.species.tabs.description" },
-        { id: "details", icon: "fa-solid fa-backpack", label: "PABELLATOR.sheets.species.tabs.detail" },
+        { id: "detail", icon: "fa-solid fa-backpack", label: "PABELLATOR.sheets.species.tabs.detail" },
         { id: "advancement", icon: "fa-solid fa-book-open", label: "PABELLATOR.sheets.species.tabs.advancement" },
       ],
       initial: "description",
@@ -33,7 +33,10 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
   static PARTS = {
     editToggle: { template: "systems/pabellator/templates/sheets/EditToggle.hbs" },
     speciesHeader: { template: "systems/pabellator/templates/sheets/species/SpeciesHeader.hbs" },
-    speciesSheet: { template: "systems/pabellator/templates/sheets/species/SpeciesSheet.hbs" },
+    speciesSheet: {
+      template: "systems/pabellator/templates/sheets/species/SpeciesSheet.hbs",
+      scrollable: [".species-details"],
+    },
   }
   get title() {
     return this.item.name;

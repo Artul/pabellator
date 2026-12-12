@@ -89,7 +89,14 @@
           "description": "Beschreibung",
           "detail": "Detail",
           "advancement": "XXXXXXXX"
-        }
+        },
+        "general": "Allgemein",
+        "movementRate": "Bewegungsrate",
+        "creatureType": "Kreaturen art",
+        "nourishment": "Ernährung",
+        "food": "Essen",
+        "liquid": "Trinken",
+        "equipmentSlots": "Ausrüstungs plätze"
       },
       "weapon": {
         "title": "Waffen daten",
@@ -256,6 +263,17 @@
     "advantageModes": {
       "advantage": "Vorteil",
       "disadvantage": "Nachteil"
+    },
+    "equipmentSlots": {
+      "finger": "Finger",
+      "hand": "Hand",
+      "body": "Körper",
+      "head": "Kopf"
+    },
+    "creatureTypes": {
+      "humanoid": "Humanoid",
+      "beast": "Tier",
+      "monster": "Monster"
     },
     "settings": {
       "enable-spectator-camera": {
