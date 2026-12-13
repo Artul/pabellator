@@ -79,7 +79,23 @@
           "inventory": "Inventar",
           "biography": "Biographie"
         },
-        "biography": "Biographie"
+        "biography": "Biographie",
+        "weapon-table": {
+          "title": "Waffen",
+          "attack": "Angriff",
+          "damage": "Schaden",
+          "empty": "Keine Waffen vorhanden"
+        },
+        "equipment-table": {
+          "title": "Ausrüstung",
+          "empty": "Keine Ausrüstung vorhanden"
+        },
+        "item-table": {
+          "title": "Sonstiges",
+          "name": "Name",
+          "quantity": "Menge",
+          "empty": "Keine sonstige items vorhanden"
+        }
       },
       "item": {
         "description": "Beschreibung"
