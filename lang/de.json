@@ -88,7 +88,7 @@
         "tabs": {
           "description": "Beschreibung",
           "detail": "Detail",
-          "advancement": "XXXXXXXX"
+          "advancement": "Aufstiege"
         },
         "general": "Allgemein",
         "movementRate": "Bewegungsrate",
@@ -118,6 +118,14 @@
           "finesse": "Finesse",
           "thrown": "Werfen"
         }
+      },
+      "advancements": {
+        "title": "Aufstiege",
+        "level": "{level}. Level"
+      },
+      "add-advancement-dialog": {
+        "title": "Aufstieg Hinzufügen",
+        "select-type": "Aufstiegsart Auswählen"
       }
     },
     "attributes": {
@@ -274,6 +282,13 @@
       "humanoid": "Humanoid",
       "beast": "Tier",
       "monster": "Monster"
+    },
+    "advancements": {
+      "grantItems": "Items gewähren",
+      "chooseItems": "Items auswählen"
+    },
+    "common": {
+      "confirm": "Bestätigen"
     },
     "settings": {
       "enable-spectator-camera": {

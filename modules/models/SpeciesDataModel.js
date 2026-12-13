@@ -1,9 +1,7 @@
-import {Mixing} from "../utils.js";
-import {Advancements} from "./mixins/Advancements.js";
+import {AdvancementField} from "../fields/AdvancementField.js";
+const { HTMLField, NumberField, SchemaField, StringField, TypedObjectField, ArrayField } = foundry.data.fields;
 
-const { HTMLField, NumberField, SchemaField, StringField, TypedObjectField } = foundry.data.fields;
-
-export class SpeciesDataModel extends Mixing(foundry.abstract.TypeDataModel, Advancements) {
+export class SpeciesDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: new HTMLField({ initial: "" }),
@@ -21,6 +19,7 @@ export class SpeciesDataModel extends Mixing(foundry.abstract.TypeDataModel, Adv
           ...Object.fromEntries(CONFIG.PABELLATOR.creatureTypes.map((entry) => [entry, `PABELLATOR.creatureTypes.${entry}`])),
         }),
       }),
+      advancements: new ArrayField(new AdvancementField(), { initial: []})
     }
   }
 }

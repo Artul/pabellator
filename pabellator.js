@@ -1,4 +1,5 @@
 import "./modules/combat.js"
+import "./modules/models/advancements/index.js"
 import { PABELLATOR } from "./modules/config.js";
 import { CharacterSheet } from "./modules/sheets/CharacterSheet.js";
 import { CharacterDataModel } from "./modules/models/CharacterDataModel.js";
@@ -138,6 +139,7 @@ function preloadHandlebarsTemplates() {
     const templatePaths = [
         // "systems/pabellator/templates/partials/template.hbs",
         "systems/pabellator/templates/chat/WeaponAttackCard.hbs",
+        "systems/pabellator/templates/sheets/Advancements.hbs",
         "systems/pabellator/templates/sheets/EditToggle.hbs",
         "systems/pabellator/templates/sheets/HtmlEditor.hbs",
         "systems/pabellator/templates/sheets/Progressbar.hbs",

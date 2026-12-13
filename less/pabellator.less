@@ -4,6 +4,7 @@
 @import "item-sheet/ItemSheet.less";
 @import "species-sheet/SpeciesSheet.less";
 @import "weapon-sheet/WeaponSheet.less";
+@import "Advancements.less";
 @import "EditToggle.less";
 @import "HtmlEditor.less";
 @import "Progressbar.less";
@@ -38,12 +39,18 @@
 }
 
 .panel-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
   padding: 10px 11px;
   background: var(--surface-raised);
   border-bottom: 1px solid var(--line);
   font-weight: 700;
   text-align: center;
+}
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .panel-content-section {
@@ -103,7 +110,7 @@
 
 .system-banner {
   aspect-ratio: 2172 / 406;
-  background-image: url(icons/PaBellatorBanner.png);
+  background-image: url(icons/PaBellatorBanner.webp);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
