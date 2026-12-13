@@ -44,7 +44,7 @@
 }
 .system-image {
   width: 108px;
-  background-image: url(icons/PaBellatorLogo.png) !important;
+  background-image: url(icons/PaBellatorLogo.webp) !important;
   background-repeat: no-repeat !important;
   background-size: contain !important;
 }
@@ -1119,7 +1119,7 @@
 }
 .system-banner {
   aspect-ratio: 2172 / 406;
-  background-image: url(icons/PaBellatorBanner.png);
+  background-image: url(icons/PaBellatorBanner.webp);
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
