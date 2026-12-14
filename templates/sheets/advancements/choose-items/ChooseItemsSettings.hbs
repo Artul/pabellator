@@ -1,0 +1,15 @@
+<div class="panel choose-items-settings">
+  <div class="panel-heading">
+    <div></div>
+    <span>{{localize "PABELLATOR.sheets.advancements.choose-items.settings"}}</span>
+    <div></div>
+  </div>
+  <div class="panel-content-section">
+    <div class="form-group">
+      <label>
+        {{localize "PABELLATOR.sheets.advancements.choose-items.selection-count"}}
+      </label>
+      <input class="input-field" type="number" name="selectionCount" value="{{advancement.selectionCount}}" min="1" step="1" {{#unless @root.isEditing}}disabled{{/unless}}>
+    </div>
+  </div>
+</div>

@@ -1,15 +1,15 @@
 import {GrantItemsAdvancementData} from "./GrantItemsAdvancementData.js";
-import {AdvancementSheet} from "../../sheets/abstracts/AdvancementSheet.js";
+import {ChooseItemsAdvancementSheet} from "../../sheets/advancements/ChooseItemsAdvancementSheet.js";
 const { NumberField } = foundry.data.fields;
 
 export class ChooseItemsAdvancementData extends GrantItemsAdvancementData {
   static type = "chooseItems";
   static icon = "systems/pabellator/icons/advancements/ChooseItems.webp";
-  static sheetClass = AdvancementSheet;
+  static sheetClass = ChooseItemsAdvancementSheet;
   static defineSchema() {
     return {
       ...super.defineSchema(),
-      chooseCount: new NumberField({
+      selectionCount: new NumberField({
         initial: 1,
         min: 1,
         integer: true

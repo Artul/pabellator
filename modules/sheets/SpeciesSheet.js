@@ -29,9 +29,9 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
   static TABS = {
     primary: {
       tabs: [
-        { id: "description", icon: "fa-solid fa-user", label: "PABELLATOR.sheets.species.tabs.description" },
-        { id: "detail", icon: "fa-solid fa-backpack", label: "PABELLATOR.sheets.species.tabs.detail" },
-        { id: "advancement", icon: "fa-solid fa-book-open", label: "PABELLATOR.sheets.species.tabs.advancement" },
+        { id: "description", icon: "fa-solid fa-file-lines", label: "PABELLATOR.sheets.species.tabs.description" },
+        { id: "detail", icon: "fa-solid fa-sliders", label: "PABELLATOR.sheets.species.tabs.detail" },
+        { id: "advancement", icon: "fa-solid fa-stairs", label: "PABELLATOR.sheets.species.tabs.advancement" },
       ],
       initial: "description",
     }

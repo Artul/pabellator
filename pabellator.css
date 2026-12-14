@@ -260,6 +260,19 @@
   width: 50px;
   text-align: right;
 }
+.choose-items-settings .form-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.choose-items-settings .form-group label {
+  color: var(--muted);
+}
+.choose-items-settings .form-group .input-field {
+  width: 70px;
+  text-align: right;
+}
 .grant-items-table {
   width: 100%;
   border-collapse: collapse;
