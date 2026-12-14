@@ -1,8 +1,11 @@
 import {GrantItemsAdvancementData} from "./GrantItemsAdvancementData.js";
-import {RegisterAdvancement} from "./AdvancementRegistry.js";
+import {AdvancementSheet} from "../../sheets/abstracts/AdvancementSheet.js";
 const { NumberField } = foundry.data.fields;
 
-export class ChooseItemsAdvancementData extends RegisterAdvancement("chooseItems", "systems/pabellator/icons/advancements/ChooseItems.webp", GrantItemsAdvancementData) {
+export class ChooseItemsAdvancementData extends GrantItemsAdvancementData {
+  static type = "chooseItems";
+  static icon = "systems/pabellator/icons/advancements/ChooseItems.webp";
+  static sheetClass = AdvancementSheet;
   static defineSchema() {
     return {
       ...super.defineSchema(),

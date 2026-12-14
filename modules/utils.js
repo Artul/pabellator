@@ -68,18 +68,14 @@ export function mapAdvancements(items) {
     return [];
   }
   const advancementsByLevel = new Map();
-  for (const item of items) {
-    // 1. Prüfen, ob überhaupt ein Type vorhanden ist
-    const itemData = item?.toObject();
-    if (!itemData?.type) {
+  for (const item of Object.values(items)) {
+    if (!item?.type) {
       continue;
     }
-    // 2. Prüfen, ob für diesen Type ein Model registriert ist
-    const AdvancementModel = AdvancementRegistry.get(itemData.type);
+    const AdvancementModel = AdvancementRegistry[item.type];
     if (!AdvancementModel) {
       continue;
     }
-    // 3. Prüfen, ob das Item tatsächlich eine Instanz dieses Models ist
     if (!(item instanceof AdvancementModel)) {
       continue;
     }
@@ -93,7 +89,6 @@ export function mapAdvancements(items) {
       content: item.toTableHTML(item)
     });
   }
-
   return Array.from(advancementsByLevel, ([level, advancements]) => ({ level, advancements }))
     .sort((a, b) => a.level - b.level);
 }

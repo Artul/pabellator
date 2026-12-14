@@ -1,9 +1,7 @@
-export const AdvancementRegistry = new Map();
+import {GrantItemsAdvancementData} from "./GrantItemsAdvancementData.js";
+import {ChooseItemsAdvancementData} from "./ChooseItemsAdvancementData.js";
 
-export const RegisterAdvancement = (type, icon, Base) => class extends Base {
-  static {
-    this.type = type;
-    this.icon = icon;
-    AdvancementRegistry.set(type, this);
-  }
-};
+export const AdvancementRegistry = Object.freeze({
+  [GrantItemsAdvancementData.type]: GrantItemsAdvancementData,
+  [ChooseItemsAdvancementData.type]: ChooseItemsAdvancementData,
+});

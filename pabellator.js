@@ -1,5 +1,4 @@
 import "./modules/combat.js"
-import "./modules/models/advancements/index.js"
 import { PABELLATOR } from "./modules/config.js";
 import { CharacterSheet } from "./modules/sheets/CharacterSheet.js";
 import { CharacterDataModel } from "./modules/models/CharacterDataModel.js";
@@ -39,7 +38,7 @@ Hooks.once("init", async () => {
     loot: OrdinaryItemDataModel,
     ordinary: OrdinaryItemDataModel,
     species: SpeciesDataModel,
-    };
+  };
 
   CONFIG.Token.rulerClass = PaBellatorTokenRuler;
   CONFIG.Combat.initiative = {

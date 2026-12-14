@@ -1,5 +1,6 @@
-import {AdvancementField} from "../fields/AdvancementField.js";
-const { HTMLField, NumberField, SchemaField, StringField, TypedObjectField, ArrayField } = foundry.data.fields;
+import {AdvancementRegistry} from "./advancements/AdvancementRegistry.js";
+
+const { HTMLField, NumberField, SchemaField, StringField, TypedObjectField, TypedSchemaField } = foundry.data.fields;
 
 export class SpeciesDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -19,7 +20,7 @@ export class SpeciesDataModel extends foundry.abstract.TypeDataModel {
           ...Object.fromEntries(CONFIG.PABELLATOR.creatureTypes.map((entry) => [entry, `PABELLATOR.creatureTypes.${entry}`])),
         }),
       }),
-      advancements: new ArrayField(new AdvancementField(), { initial: []})
+      advancements: new TypedObjectField(new TypedSchemaField(AdvancementRegistry))
     }
   }
 }

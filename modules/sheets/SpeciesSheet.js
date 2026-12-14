@@ -1,5 +1,4 @@
 import {mapAdvancements} from "../utils.js";
-import {AdvancementField} from "../fields/AdvancementField.js";
 import {AdvancementRegistry} from "../models/advancements/AdvancementRegistry.js";
 
 export class SpeciesSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
@@ -106,7 +105,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
   static async #onAddAdvancement(event, target) {
-    const options = Array.from(AdvancementRegistry.keys())
+    const options = Object.keys(AdvancementRegistry)
       .map((Type) => `
             <option value="${Type}">
                 ${game.i18n.localize(`PABELLATOR.advancements.${Type}`)}
@@ -139,50 +138,27 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
 
     if (!type) return;
     // Erstellen des ausgewählten Advancements.
-    const AdvancementModel = AdvancementRegistry.get(type);
+    const AdvancementModel = AdvancementRegistry[type];
     if (!AdvancementModel) return;
-
-    // Neue Advancement-Instanz erstellen
     const advancement = new AdvancementModel();
+    await this.item.update({
+      [`system.advancements.${advancement.id}`]: advancement.toObject()
+    });
 
-    // Bestehende Advancements übernehmen und neues hinzufügen
-    const advancements = (this.item.system.advancements ?? []).map(
-      (entry) => entry.toObject()
-    );
-
-    advancements.push(advancement.toObject());
-
-    // Änderungen speichern
-    await this.item.update({ "system.advancements": advancements });
+    this.item.system.advancements[advancement.id]?.renderSheet();
   }
   /**
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
   static async #onViewAdvancement(event, target) {
-
+    this.item.system.advancements[target.dataset.advancementId]?.renderSheet();
   }
   /**
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
   static async #onRemoveAdvancement(event, target) {
-    const advancementId = target.dataset.advancementId;
-    const advancement = this.item.system.advancements?.find((entry) => entry.id === advancementId);
-    if (!advancement) {
-      return;
-    }
-
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: `Entfernen: ${advancement.name}` },
-      content: `<p>Möchtest du <strong>${advancement.name}</strong> wirklich aus dem Inventar löschen?</p>`,
-      rejectClose: false
-    });
-
-    if (!confirmed) {
-      return;
-    }
-    const advancements = this.item.system.advancements.filter((entry) => entry.id !== advancementId).map((entry) => entry.toObject());
-    await this.item.update({ "system.advancements": advancements });
+    this.item.system.advancements[target.dataset.advancementId]?.delete();
   }
 }
