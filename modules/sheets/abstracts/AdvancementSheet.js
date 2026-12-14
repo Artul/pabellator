@@ -25,7 +25,12 @@ export class AdvancementSheet extends foundry.applications.api.HandlebarsApplica
     actions: {
       toggleEditing: AdvancementSheet.#onToggleEditing,
     },
-    window: { resizable: true }
+    position: {
+      width: 600,
+    },
+    window: {
+      resizable: true,
+    }
   };
   static PARTS = {
     editToggle: { template: "systems/pabellator/templates/components/EditToggle.hbs" },

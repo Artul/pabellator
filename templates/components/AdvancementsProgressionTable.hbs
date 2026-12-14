@@ -1,7 +1,7 @@
-<div class="panel advancements">
+<div class="panel">
   <div class="panel-heading">
     <div></div>
-    <span>{{localize "PABELLATOR.sheets.advancements.title"}}</span>
+    <span>{{localize "PABELLATOR.sheets.advancements-progression-table.title"}}</span>
     <div class="panel-actions">
       {{#if @root.isEditing}}
         <div class="clickable-label" data-action="addAdvancement">
@@ -12,25 +12,25 @@
   </div>
   <div class="panel-content-section">
     {{#each advancements as |levelGroup|}}
-      <table class="advancement-table">
+      <table class="advancements-progression-table">
         <thead>
           <tr>
             <th colspan="3">
-              {{localize "PABELLATOR.sheets.advancements.level" level=levelGroup.level}}
+              {{localize "PABELLATOR.sheets.advancements-progression-table.level" level=levelGroup.level}}
             </th>
           </tr>
         </thead>
         <tbody>
         {{#each levelGroup.advancements as |advancement|}}
           <tr>
-            <td class="advancement-icon">
+            <td class="advancements-progression-table-icon">
               <img src="{{advancement.icon}}" alt="">
             </td>
-            <td class="advancement-content">
+            <td class="advancements-progression-table-content">
               {{{advancement.content}}}
             </td>
-            <td class="advancement-actions">
-              <div class="advancement-actions-content">
+            <td class="advancements-progression-table-actions">
+              <div class="advancements-progression-table-actions-content">
                 <div class="clickable-label" data-action="viewAdvancement" data-advancement-id="{{advancement.id}}">
                   <i class="fa-solid fa-eye"></i>
                 </div>

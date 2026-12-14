@@ -159,6 +159,19 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
   static async #onRemoveAdvancement(event, target) {
-    this.item.system.advancements[target.dataset.advancementId]?.delete();
+    const advancement = this.item.system.advancements[target.dataset.advancementId];
+    if (!advancement) {
+      return;
+    }
+    // Todo: localize
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: `Entfernen: ${advancement.name}` },
+      content: `<p>Möchtest du <strong>${advancement.name}</strong> wirklich löschen?</p>`,
+      rejectClose: false
+    });
+    if (!confirmed) {
+      return;
+    }
+    advancement.delete();
   }
 }

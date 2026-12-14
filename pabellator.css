@@ -61,46 +61,46 @@
   font-weight: normal;
   opacity: 0.85;
 }
-.advancement-table {
+.advancements-progression-table {
   width: 100%;
   border-collapse: collapse;
   margin: 0;
 }
-.advancement-table th {
+.advancements-progression-table th {
   text-align: left;
   padding: 0.5rem;
   border-bottom: 1px solid var(--line);
   background-color: var(--surface-raised);
 }
-.advancement-table td {
+.advancements-progression-table td {
   padding: 0.5rem;
   vertical-align: middle;
   border-bottom: 1px solid var(--line);
 }
-.advancement-table tbody tr {
+.advancements-progression-table tbody tr {
   background-color: var(--surface-input);
 }
-.advancement-table tbody tr:nth-child(even) {
+.advancements-progression-table tbody tr:nth-child(even) {
   background-color: var(--surface-track);
 }
-.advancement-icon {
+.advancements-progression-table-icon {
   width: 48px;
   box-sizing: border-box;
   text-align: center;
 }
-.advancement-icon img {
+.advancements-progression-table-icon img {
   display: block;
   width: 32px;
   min-width: 32px;
   height: 32px;
   object-fit: contain;
 }
-.advancement-actions {
+.advancements-progression-table-actions {
   width: 1%;
   white-space: nowrap;
   text-align: right;
 }
-.advancement-actions-content {
+.advancements-progression-table-actions-content {
   display: flex;
   gap: 0.5rem;
 }
@@ -259,6 +259,55 @@
 .advancement-header .advancement-header-level .input-field {
   width: 50px;
   text-align: right;
+}
+.grant-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+.grant-items-table th {
+  padding: 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface-raised);
+}
+.grant-items-table td {
+  padding: 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.grant-items-table tbody tr {
+  background-color: var(--surface-input);
+}
+.grant-items-table tbody tr:nth-child(even) {
+  background-color: var(--surface-track);
+}
+.grant-items-icon {
+  width: 48px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.grant-items-icon img {
+  display: block;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.grant-items-quantity {
+  width: 50px;
+}
+.grant-items-quantity .input-field {
+  width: 100%;
+  text-align: center;
+}
+.grant-items-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+.grant-items-actions-content {
+  display: inline-flex;
+  gap: 0.5rem;
 }
 .character-header {
   display: grid;

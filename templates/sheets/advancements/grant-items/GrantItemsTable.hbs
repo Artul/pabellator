@@ -1,0 +1,51 @@
+<div class="panel">
+  <div class="panel-heading">
+    <div></div>
+    <span>{{localize "PABELLATOR.sheets.advancements.grantItems.items"}}</span>
+    <div class="panel-actions">
+      {{#if @root.isEditing}}
+        <div class="clickable-label" data-action="addItem">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+  <div class="panel-content-section">
+    <table class="grant-items-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>{{localize "PABELLATOR.sheets.advancements.grantItems.quantity"}}</th>
+          <th colspan="2">{{localize "PABELLATOR.sheets.advancements.grantItems.name"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+      {{#each items as |item|}}
+        <tr>
+          <td class="grant-items-icon">
+            <img src="{{item.icon}}" alt="">
+          </td>
+          <td class="grant-items-quantity">
+            <input class="input-field" type="number" value="{{item.quantity}}" min="1" step="1" name="items.{{item.id}}.quantity" {{#unless @root.isEditing}}disabled{{/unless}}>
+          </td>
+          <td class="grant-items-name">
+            {{item.name}}
+          </td>
+          <td class="grant-items-actions">
+            <div class="grant-items-actions-content">
+              <div class="clickable-label" data-action="viewItem" data-item-uuid="{{item.uuid}}">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              {{#if @root.isEditing}}
+                <div class="clickable-label" data-action="removeItem" data-item-id="{{item.id}}">
+                  <i class="fa-solid fa-trash"></i>
+                </div>
+              {{/if}}
+            </div>
+          </td>
+        </tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

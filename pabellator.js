@@ -80,7 +80,7 @@ function preloadHandlebarsTemplates() {
   const templatePaths = [
     // "systems/pabellator/templates/partials/template.hbs",
     "systems/pabellator/templates/chat/WeaponAttackCard.hbs",
-    "systems/pabellator/templates/components/Advancements.hbs",
+    "systems/pabellator/templates/components/AdvancementsProgressionTable.hbs",
     "systems/pabellator/templates/components/EditToggle.hbs",
     "systems/pabellator/templates/components/HtmlEditor.hbs",
     "systems/pabellator/templates/components/Progressbar.hbs",

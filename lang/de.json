@@ -135,9 +135,17 @@
           "thrown": "Werfen"
         }
       },
-      "advancements": {
+      "advancements-progression-table": {
         "title": "Aufstiege",
         "level": "{level}. Level"
+      },
+      "advancements": {
+        "level": "Level",
+        "grantItems": {
+          "items": "Items",
+          "name": "Name",
+          "quantity": "Menge"
+        }
       },
       "add-advancement-dialog": {
         "title": "Aufstieg Hinzufügen",

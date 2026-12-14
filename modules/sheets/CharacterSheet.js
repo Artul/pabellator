@@ -596,6 +596,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
             return;
         }
 
+      // Todo: localize
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: { title: `Entfernen: ${item.name}` },
             content: `<p>Möchtest du <strong>${item.name}</strong> wirklich aus dem Inventar löschen?</p>`,
