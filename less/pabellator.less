@@ -1,14 +1,6 @@
-@import "armor-sheet/ArmorSheet.less";
-@import "character-sheet/CharacterSheet.less";
-@import "chat/WeaponAttackCard.less";
-@import "item-sheet/ItemSheet.less";
-@import "species-sheet/SpeciesSheet.less";
-@import "weapon-sheet/WeaponSheet.less";
-@import "Advancements.less";
-@import "EditToggle.less";
-@import "HtmlEditor.less";
-@import "Progressbar.less";
-@import "TabNavigation.less";
+@import "./chat/index.less";
+@import "./components/index.less";
+@import "./sheets/index.less";
 
 // Dark theme – zentral anpassbare Farbpalette
 :root {
@@ -106,6 +98,13 @@
   &:active {
     filter: brightness(1.2);
   }
+}
+
+.system-logo {
+  aspect-ratio: 1 / 1;
+  background-image: url(icons/PaBellatorLogo.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .system-banner {

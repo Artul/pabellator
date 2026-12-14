@@ -16,30 +16,30 @@
       <div class="vital-heading">
         <span>{{localize "PABELLATOR.sheets.character.sidebar.health"}}</span>
       </div>
-      {{#> "systems/pabellator/templates/sheets/Progressbar.hbs" min=0 value=@root.character.health.value max=@root.character.health.maximum type="hp"}}
+      {{#> "systems/pabellator/templates/components/Progressbar.hbs" min=0 value=@root.character.health.value max=@root.character.health.maximum type="hp"}}
         <div class="hp-input-wrapper">
           <span class="hp-display">{{@root.character.health.value}} / {{@root.character.health.maximum}}</span>
           <input class="vital-input hp-input" type="text" value="{{@root.character.health.value}}" data-change-action="updateHealth" data-pool="health"/>
         </div>
-      {{/"systems/pabellator/templates/sheets/Progressbar.hbs"}}
+      {{/"systems/pabellator/templates/components/Progressbar.hbs"}}
     </div>
 
     <div class="vital">
       <div class="vital-heading">
         <span>{{localize "PABELLATOR.sheets.character.sidebar.temporary-health"}}</span>
       </div>
-      {{#> "systems/pabellator/templates/sheets/Progressbar.hbs" min=0 value=@root.character.health.temporary max=@root.character.health.temporaryMaximum type="temp"}}
+      {{#> "systems/pabellator/templates/components/Progressbar.hbs" min=0 value=@root.character.health.temporary max=@root.character.health.temporaryMaximum type="temp"}}
         <input class="vital-input" type="text" value="{{@root.character.health.temporary}}" data-change-action="updateHealth" data-pool="temporary"/>
-      {{/"systems/pabellator/templates/sheets/Progressbar.hbs"}}
+      {{/"systems/pabellator/templates/components/Progressbar.hbs"}}
     </div>
 
     <div class="vital">
       <div class="vital-heading">
         <span>{{localize "PABELLATOR.sheets.character.sidebar.encumbrance"}}</span>
       </div>
-      {{#> "systems/pabellator/templates/sheets/Progressbar.hbs" min=0 value=@root.character.encumbrance.value max=@root.character.encumbrance.maximum type="weight"}}
+      {{#> "systems/pabellator/templates/components/Progressbar.hbs" min=0 value=@root.character.encumbrance.value max=@root.character.encumbrance.maximum type="weight"}}
         <div class="encumbrance">{{@root.character.encumbrance.value}} / {{@root.character.encumbrance.maximum}} kg</div>
-      {{/"systems/pabellator/templates/sheets/Progressbar.hbs"}}
+      {{/"systems/pabellator/templates/components/Progressbar.hbs"}}
     </div>
   </section>
 

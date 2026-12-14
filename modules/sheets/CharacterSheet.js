@@ -56,7 +56,7 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         }
     }
     static PARTS = {
-        editToggle: { template: "systems/pabellator/templates/sheets/EditToggle.hbs" },
+        editToggle: { template: "systems/pabellator/templates/components/EditToggle.hbs" },
         header: { template: "systems/pabellator/templates/sheets/character/CharacterHeader.hbs" },
         character: {
             template: "systems/pabellator/templates/sheets/character/Character.hbs",

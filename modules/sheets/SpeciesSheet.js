@@ -37,7 +37,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
     }
   }
   static PARTS = {
-    editToggle: { template: "systems/pabellator/templates/sheets/EditToggle.hbs" },
+    editToggle: { template: "systems/pabellator/templates/components/EditToggle.hbs" },
     speciesHeader: { template: "systems/pabellator/templates/sheets/species/SpeciesHeader.hbs" },
     speciesSheet: {
       template: "systems/pabellator/templates/sheets/species/SpeciesSheet.hbs",

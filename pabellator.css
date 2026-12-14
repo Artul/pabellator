@@ -1,8 +1,273 @@
+.pabellator.chat-card.weapon-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pabellator.chat-card.weapon-card header.card-header {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+}
+.pabellator.chat-card.weapon-card header.card-header img {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 4px;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details {
+  display: flex;
+  flex-direction: column;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+.pabellator.chat-card.weapon-card header.card-header .header-details .advantage-label {
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+.pabellator.chat-card.weapon-card .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.pabellator.chat-card.weapon-card .card-tags .tag {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label .damage-type {
+  font-weight: normal;
+  opacity: 0.85;
+}
+.advancement-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+.advancement-table th {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface-raised);
+}
+.advancement-table td {
+  padding: 0.5rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.advancement-table tbody tr {
+  background-color: var(--surface-input);
+}
+.advancement-table tbody tr:nth-child(even) {
+  background-color: var(--surface-track);
+}
+.advancement-icon {
+  width: 48px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.advancement-icon img {
+  display: block;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.advancement-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+.advancement-actions-content {
+  display: flex;
+  gap: 0.5rem;
+}
+.edit-toggle {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.edit-toggle .edit-toggle-slider {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.edit-toggle .edit-toggle-knob {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.edit-toggle[data-editing="true"] .edit-toggle-slider {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+}
+.edit-toggle[data-editing="true"] .edit-toggle-knob {
+  transform: translateX(17px);
+  background: var(--surface);
+}
+.edit-toggle:hover .edit-toggle-slider {
+  border-color: var(--accent);
+}
+.edit-toggle:focus-visible .edit-toggle-slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.html-editor {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+}
+.html-editor .html-editor-heading > span {
+  text-align: center;
+}
+.html-editor .html-editor-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+.html-editor .html-editor-content .html-editor-text {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.html-editor prose-mirror .editor-menu {
+  background: var(--surface-raised);
+  border-radius: 0;
+}
+.html-editor prose-mirror .editor-container .editor-content {
+  padding: 0 10px;
+}
+.progressbar {
+  position: relative;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--surface-track);
+  --progress-range: max(1, calc(var(--progress-max) - var(--progress-min)));
+}
+.progressbar .progressbar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(0%, calc((var(--progress-value) - var(--progress-min)) / var(--progress-range) * 100%), 100%);
+  transition: width 0.15s ease;
+}
+.progressbar .progressbar-fill.hp {
+  background: var(--hp);
+}
+.progressbar .progressbar-fill.temp {
+  background: var(--temp);
+}
+.progressbar .progressbar-fill.weight {
+  background: var(--weight);
+}
+.pabellator-tabs {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+}
+.pabellator-tab-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, text-shadow 0.15s ease, filter 0.15s ease;
+}
+.pabellator-tab-button:hover {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+  filter: brightness(1.2);
+}
+.pabellator-tab-button span {
+  line-height: 1.1;
+}
+.pabellator-tab-button i {
+  font-size: 1.1rem;
+}
+.pabellator-tab-button.active {
+  color: var(--accent);
+}
+.advancement-header {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+}
+.advancement-header .system-logo {
+  width: 108px;
+}
+.advancement-header .advancement-header-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.advancement-header .advancement-header-level {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.advancement-header .advancement-header-level label {
+  color: var(--muted);
+}
+.advancement-header .advancement-header-level .input-field {
+  width: 50px;
+  text-align: right;
+}
 .character-header {
   display: grid;
   grid-template-columns: 108px minmax(0, 1fr) 108px;
   gap: 14px;
   align-items: center;
+}
+.character-header .system-logo {
+  width: 108px;
 }
 .character-identity {
   display: grid;
@@ -41,12 +306,6 @@
   border-width: 3px;
   border-style: solid;
   border-color: var(--accent-strong);
-}
-.system-image {
-  width: 108px;
-  background-image: url(icons/PaBellatorLogo.webp) !important;
-  background-repeat: no-repeat !important;
-  background-size: contain !important;
 }
 .character-sidebar {
   display: flex;
@@ -577,69 +836,6 @@
   gap: 0.5rem;
   padding-top: 0.5rem;
 }
-.pabellator.chat-card.weapon-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.pabellator.chat-card.weapon-card header.card-header {
-  display: flex !important;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 0.4rem;
-}
-.pabellator.chat-card.weapon-card header.card-header img {
-  flex: 0 0 auto;
-  border: none;
-  border-radius: 4px;
-}
-.pabellator.chat-card.weapon-card header.card-header .header-details {
-  display: flex;
-  flex-direction: column;
-}
-.pabellator.chat-card.weapon-card header.card-header .header-details h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.2;
-}
-.pabellator.chat-card.weapon-card header.card-header .header-details .advantage-label {
-  font-size: 0.8rem;
-  font-style: italic;
-  opacity: 0.8;
-}
-.pabellator.chat-card.weapon-card .card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-.pabellator.chat-card.weapon-card .card-tags .tag {
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--line, rgba(0, 0, 0, 0.2));
-  border-radius: 3px;
-  font-size: 0.75rem;
-}
-.pabellator.chat-card.weapon-card .card-rolls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.pabellator.chat-card.weapon-card .card-rolls .roll-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label {
-  font-size: 0.85rem;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.pabellator.chat-card.weapon-card .card-rolls .roll-section .roll-label .damage-type {
-  font-weight: normal;
-  opacity: 0.85;
-}
 .item-header {
   display: flex;
   flex-direction: row;
@@ -719,6 +915,7 @@
 .species-details .form-group .input-field {
   flex: 1;
   min-width: 50px;
+  text-align: right;
 }
 .species-header {
   display: grid;
@@ -865,174 +1062,6 @@
   flex: 1 1 fit-content;
   max-width: 100%;
 }
-.advancement-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0;
-}
-.advancement-table th {
-  text-align: left;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--line);
-  background-color: var(--surface-raised);
-}
-.advancement-table td {
-  padding: 0.5rem;
-  vertical-align: middle;
-  border-bottom: 1px solid var(--line);
-}
-.advancement-table tbody tr {
-  background-color: var(--surface-input);
-}
-.advancement-table tbody tr:nth-child(even) {
-  background-color: var(--surface-track);
-}
-.advancement-icon {
-  width: 48px;
-  box-sizing: border-box;
-  text-align: center;
-}
-.advancement-icon img {
-  display: block;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.advancement-actions {
-  width: 1%;
-  white-space: nowrap;
-  text-align: right;
-}
-.advancement-actions-content {
-  display: flex;
-  gap: 0.5rem;
-}
-.edit-toggle {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-}
-.edit-toggle .edit-toggle-slider {
-  position: relative;
-  width: 38px;
-  height: 21px;
-  border-radius: 12px;
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-.edit-toggle .edit-toggle-knob {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  left: 3px;
-  top: 3px;
-  border-radius: 50%;
-  background: var(--muted);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.edit-toggle[data-editing="true"] .edit-toggle-slider {
-  background: var(--accent);
-  border-color: var(--accent-strong);
-}
-.edit-toggle[data-editing="true"] .edit-toggle-knob {
-  transform: translateX(17px);
-  background: var(--surface);
-}
-.edit-toggle:hover .edit-toggle-slider {
-  border-color: var(--accent);
-}
-.edit-toggle:focus-visible .edit-toggle-slider {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.html-editor {
-  height: 150px;
-  display: flex;
-  flex-direction: column;
-}
-.html-editor .html-editor-heading > span {
-  text-align: center;
-}
-.html-editor .html-editor-content {
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  padding: 10px;
-  overflow-y: auto;
-}
-.html-editor .html-editor-content .html-editor-text {
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.html-editor prose-mirror .editor-menu {
-  background: var(--surface-raised);
-  border-radius: 0;
-}
-.html-editor prose-mirror .editor-container .editor-content {
-  padding: 0 10px;
-}
-.progressbar {
-  position: relative;
-  height: 34px;
-  overflow: hidden;
-  border-radius: 7px;
-  background: var(--surface-track);
-  --progress-range: max(1, calc(var(--progress-max) - var(--progress-min)));
-}
-.progressbar .progressbar-fill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: clamp(0%, calc((var(--progress-value) - var(--progress-min)) / var(--progress-range) * 100%), 100%);
-  transition: width 0.15s ease;
-}
-.progressbar .progressbar-fill.hp {
-  background: var(--hp);
-}
-.progressbar .progressbar-fill.temp {
-  background: var(--temp);
-}
-.progressbar .progressbar-fill.weight {
-  background: var(--weight);
-}
-.pabellator-tabs {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem;
-  width: 100%;
-}
-.pabellator-tab-button {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  color: var(--muted);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color 0.15s ease, text-shadow 0.15s ease, filter 0.15s ease;
-}
-.pabellator-tab-button:hover {
-  color: var(--accent);
-  text-shadow: 0 0 6px var(--accent);
-  filter: brightness(1.2);
-}
-.pabellator-tab-button span {
-  line-height: 1.1;
-}
-.pabellator-tab-button i {
-  font-size: 1.1rem;
-}
-.pabellator-tab-button.active {
-  color: var(--accent);
-}
 :root {
   --ink: #e2e8f0;
   --muted: #94a3b8;
@@ -1116,6 +1145,12 @@
 }
 .clickable-label:active {
   filter: brightness(1.2);
+}
+.system-logo {
+  aspect-ratio: 1 / 1;
+  background-image: url(icons/PaBellatorLogo.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 .system-banner {
   aspect-ratio: 2172 / 406;
