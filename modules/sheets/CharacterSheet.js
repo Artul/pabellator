@@ -1,6 +1,9 @@
 import {GetAdvantageMode, GetBaseRollDice} from "../utils.js";
+import {ChangeActionsMixin} from "../mixins/ChangeActionsMixin.js";
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
 
-export class CharacterSheet extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+export class CharacterSheet extends ChangeActionsMixin(HandlebarsApplicationMixin(ActorSheetV2)) {
     sheetContext = {};
     isEditing = false;
     previousIsEditing = false;
@@ -132,15 +135,6 @@ export class CharacterSheet extends foundry.applications.api.HandlebarsApplicati
         super._postRender(context, options);
         this.previousIsEditing = this.isEditing;
         this.previousIsShowingTokenImage = this.isShowingTokenImage;
-    }
-    _onChangeForm(formConfig, event) {
-        const actionName = event.target?.dataset?.changeAction;
-        if (actionName && actionName in this.constructor.CHANGE_ACTIONS) {
-            event.stopPropagation();
-            this.constructor.CHANGE_ACTIONS[actionName].call(this, event, event.target);
-            return;
-        }
-        super._onChangeForm(formConfig, event);
     }
     _prepareSubmitData(event, form, formData) {
         if (event.type === "change" && event.target === this.element.querySelector("prose-mirror")) {

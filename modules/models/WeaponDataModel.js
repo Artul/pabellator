@@ -1,7 +1,8 @@
 import { EquipmentDataModel } from "./abstracts/EquipmentDataModel.js";
-import {DamageData, DamageField} from "../fields/DamageField.js";
+import {DamageField} from "../fields/DamageField.js";
 import {FormulaField} from "../fields/FormulaField.js";
 import {GetBaseRollDice} from "../utils.js";
+import {DamageData} from "./fields/DamageData.js";
 const { SchemaField, StringField, TypedObjectField, ObjectField, BooleanField } = foundry.data.fields;
 
 export class WeaponDataModel extends EquipmentDataModel {

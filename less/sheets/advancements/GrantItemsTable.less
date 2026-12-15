@@ -1,56 +1,8 @@
 .grant-items-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 0;
-  th {
-    padding: 0.5rem;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--line);
-    background-color: var(--surface-raised);
-  }
-  td {
-    padding: 0.5rem;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--line);
-  }
-  tbody {
-    tr {
-      background-color: var(--surface-input);
-      &:nth-child(even) {
-        background-color: var(--surface-track);
-      }
+  .grant-items-quantity {
+    width: 50px;
+    .input-field {
+      width: 100%;
     }
   }
-}
-.grant-items-icon {
-  width: 48px;
-  box-sizing: border-box;
-  text-align: center;
-  img {
-    display: block;
-    width: 32px;
-    min-width: 32px;
-    height: 32px;
-    object-fit: contain;
-  }
-}
-
-.grant-items-name {
-}
-.grant-items-quantity {
-  width: 50px;
-  .input-field {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-.grant-items-actions {
-  //width: 1%;
-  white-space: nowrap;
-  text-align: right;
-}
-.grant-items-actions-content {
-  display: inline-flex;
-  gap: 0.5rem;
 }

@@ -79,15 +79,13 @@ export function mapAdvancements(items) {
     if (!(item instanceof AdvancementModel)) {
       continue;
     }
-    const level = item.level;
-    if (!advancementsByLevel.has(level)) {
-      advancementsByLevel.set(level, []);
+    const tableEntries = item.toTableEntries();
+    for (const entry of tableEntries) {
+      if (!advancementsByLevel.has(entry.level)) {
+        advancementsByLevel.set(entry.level, []);
+      }
+      advancementsByLevel.get(entry.level).push(entry);
     }
-    advancementsByLevel.get(level).push({
-      id: item.id,
-      icon: item.constructor.icon,
-      content: item.toTableHTML(item)
-    });
   }
   return Array.from(advancementsByLevel, ([level, advancements]) => ({ level, advancements }))
     .sort((a, b) => a.level - b.level);

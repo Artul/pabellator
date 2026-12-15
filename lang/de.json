@@ -149,6 +149,12 @@
           "items": "Items",
           "name": "Name",
           "quantity": "Menge"
+        },
+        "scale-value": {
+          "scaling": "Skalierung",
+          "dice-amount": "Anzahl",
+          "dice-denomination": "Größe",
+          "formula": "Bonus Formel"
         }
       },
       "add-advancement-dialog": {
@@ -313,7 +319,8 @@
     },
     "advancements": {
       "grantItems": "Items gewähren",
-      "chooseItems": "Items auswählen"
+      "chooseItems": "Items auswählen",
+      "scaleValue": "Skalierungswert"
     },
     "common": {
       "confirm": "Bestätigen"

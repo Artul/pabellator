@@ -59,8 +59,17 @@ export class AdvancementData extends foundry.abstract.DataModel {
       [`system.advancements.-=${this.id}`]: null
     });
   }
-  toTableHTML(item) {
-    return `<div class="advancement-name">${foundry.utils.escapeHTML(item.name)}</div>`;
+  toTableEntries() {
+    return [{
+      level: this.level,
+      id: this.id,
+      icon: this.constructor.icon,
+      name: this.name,
+      content: this._toTableHTML()
+    }];
+  }
+  _toTableHTML() {
+    return `<div class="advancement-name">${foundry.utils.escapeHTML(this.name)}</div>`;
   }
 }
 

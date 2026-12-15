@@ -2,8 +2,9 @@
   <div class="panel-heading">
     {{localize "PABELLATOR.sheets.character.weapon-table.title"}}
   </div>
-  <table class="inventory-table">
+  <table class="data-table">
     <colgroup>
+      <col>
       <col>
       <col>
       <col>
@@ -13,6 +14,7 @@
     </colgroup>
     <thead>
     <tr>
+      <th></th>
       <th>{{localize "PABELLATOR.sheets.character.item-table.name"}}</th>
       <th>{{localize "PABELLATOR.sheets.character.weapon-table.attack"}}</th>
       <th>{{localize "PABELLATOR.sheets.character.weapon-table.damage"}}</th>
@@ -24,16 +26,16 @@
     <tbody>
     {{#each items as |item|}}
       <tr class="inventory-item">
-        <td class="inventory-item-name">
-          <div class="inventory-item-name-content">
-            <img src="{{item.img}}" alt="{{item.name}}" class="inventory-item-image">
-            <span class="clickable-label" data-action="weaponAttack" data-item-id="{{item.id}}">{{item.name}}</span>
-          </div>
+        <td class="data-table-icon">
+          <img src="{{item.img}}" alt="{{item.name}}">
         </td>
-        <td class="inventory-attack">
+        <td>
+          <span class="clickable-label" data-action="weaponAttack" data-item-id="{{item.id}}">{{item.name}}</span>
+        </td>
+        <td>
           {{item.attackRollBonusFormula}}
         </td>
-        <td class="inventory-damage">
+        <td>
           {{item.damageRollFormula}}
         </td>
         <td class="inventory-quantity">
@@ -48,8 +50,8 @@
             <i class="fa-solid fa-shield"></i>
           </div>
         </td>
-        <td class="inventory-actions">
-          <div class="inventory-actions-content">
+        <td class="data-table-actions">
+          <div class="data-table-actions-content">
             <div class="clickable-label" data-action="viewItem" data-item-id="{{item.id}}">
               <i class="fa-solid fa-eye"></i>
             </div>

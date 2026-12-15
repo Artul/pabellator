@@ -11,7 +11,7 @@
     </div>
   </div>
   <div class="panel-content-section">
-    <table class="grant-items-table">
+    <table class="data-table grant-items-table">
       <thead>
         <tr>
           <th></th>
@@ -22,17 +22,17 @@
       <tbody>
       {{#each items as |item|}}
         <tr>
-          <td class="grant-items-icon">
+          <td class="data-table-icon">
             <img src="{{item.icon}}" alt="">
           </td>
           <td class="grant-items-quantity">
-            <input class="input-field" type="number" value="{{item.quantity}}" min="1" step="1" name="items.{{item.id}}.quantity" {{#unless @root.isEditing}}disabled{{/unless}}>
+            <input class="input-field number-input" type="number" value="{{item.quantity}}" min="1" step="1" name="items.{{item.id}}.quantity" {{#unless @root.isEditing}}disabled{{/unless}}>
           </td>
-          <td class="grant-items-name">
+          <td>
             {{item.name}}
           </td>
-          <td class="grant-items-actions">
-            <div class="grant-items-actions-content">
+          <td class="data-table-actions">
+            <div class="data-table-actions-content">
               <div class="clickable-label" data-action="viewItem" data-item-uuid="{{item.uuid}}">
                 <i class="fa-solid fa-eye"></i>
               </div>
