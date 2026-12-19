@@ -16,8 +16,8 @@ export class ScaleValueAdvancementSheet extends ChangeActionsMixin(AdvancementSh
   }
   static PARTS = {
     ...super.PARTS,
-    header: { template: "systems/pabellator/templates/sheets/advancements/scale-value/ScaleValueHeader.hbs" },
-    scaling: { template: "systems/pabellator/templates/sheets/advancements/scale-value/ScaleValueScalingTable.hbs" },
+    header: { template: "systems/pabellator/templates/dialogs/advancements/scale-value/ScaleValueHeader.hbs" },
+    scaling: { template: "systems/pabellator/templates/dialogs/advancements/scale-value/ScaleValueScalingTable.hbs" },
   }
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);

@@ -1,5 +1,6 @@
 import {GetAdvantageMode, GetBaseRollDice} from "../utils.js";
 import {ChangeActionsMixin} from "../mixins/ChangeActionsMixin.js";
+import {ItemSelectionDialog} from "../dialogs/ItemSelectionDialog.js";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -20,6 +21,7 @@ export class CharacterSheet extends ChangeActionsMixin(HandlebarsApplicationMixi
     classes: [],
     actions: {
       toggleEditing: CharacterSheet.#onToggleEditing,
+      selectSpecies: CharacterSheet.#onSelectSpecies,
       changeLevel: CharacterSheet.#onChangeLevel,
       toggleShowTokenImage: CharacterSheet.#onToggleShowTokenImage,
       editImage: CharacterSheet.#onEditImage,
@@ -150,6 +152,19 @@ export class CharacterSheet extends ChangeActionsMixin(HandlebarsApplicationMixi
   static async #onToggleEditing(event, target) {
     this.isEditing = !this.isEditing;
     await this.render();
+  }
+  /**
+   * @param {PointerEvent} event   The originating click event
+   * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
+   */
+  static async #onSelectSpecies(event, target) {
+    const species = await ItemSelectionDialog.prompt({
+      itemType: "species",
+      window: { title: "Spezies wählen" }
+    });
+    if (species) {
+      await this.document.createEmbeddedDocuments("Item", [species.toObject()]);
+    }
   }
   /**
    * @param {PointerEvent} event   The originating click event

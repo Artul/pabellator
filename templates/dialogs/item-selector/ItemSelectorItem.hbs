@@ -1,0 +1,10 @@
+<div class="item-selector-item {{#if (eq item.uuid activeItem.uuid)}}active{{/if}}" data-action="selectPreview" data-item-uuid="{{item.uuid}}">
+  <img class="image-slot item-selector-item-icon" src="{{item.img}}" alt="">
+  <div class="item-selector-item-info">
+    <span class="item-selector-item-name">{{item.name}}</span>
+    <span class="item-selector-item-pack">{{item.packLabel}}</span>
+  </div>
+  {{#if multiSelect}}
+    <input class="input-field" type="checkbox" data-action="toggleCheckbox" data-item-uuid="{{item.uuid}}" {{#if item.isChecked}}checked{{/if}} {{#if item.isDisabled}}disabled{{/if}}>
+  {{/if}}
+</div>

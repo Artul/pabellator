@@ -1,6 +1,6 @@
 import {AdvancementData} from "./AdvancementData.js";
 import {DiceField} from "../../fields/DiceField.js";
-import {ScaleValueAdvancementSheet} from "../../sheets/advancements/ScaleValueAdvancementSheet.js";
+import {ScaleValueAdvancementSheet} from "../../dialogs/advancements/ScaleValueAdvancementSheet.js";
 const { TypedObjectField } = foundry.data.fields;
 
 export class ScaleValueAdvancementData extends AdvancementData {

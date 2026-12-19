@@ -1,11 +1,53 @@
 {
   "PABELLATOR": {
+    "dialogs": {
+      "advancements": {
+        "level": "Level",
+        "choose-items": {
+          "settings": "Einstellungen",
+          "selection-count": "Auswahl Menge"
+        },
+        "grant-items": {
+          "items": "Items",
+          "name": "Name",
+          "quantity": "Menge"
+        },
+        "scale-value": {
+          "scaling": "Skalierung",
+          "dice-amount": "Anzahl",
+          "dice-denomination": "Größe",
+          "formula": "Bonus Formel"
+        }
+      },
+      "add-advancement-dialog": {
+        "title": "Aufstieg Hinzufügen",
+        "select-type": "Aufstiegsart Auswählen"
+      },
+      "item-selector": {
+        "search-placeholder": "Suchen...",
+        "no-selection": "Keine Auswahl",
+        "selection-count": "{count} ausgewählt",
+        "selection-count-limited": "{count} von {max} ausgewählt",
+        "selection-count-exact": "{count} von {max} benötigten"
+      }
+    },
+    "components": {
+      "advancements-progression-table": {
+        "title": "Aufstiege",
+        "level": "{level}. Level"
+      }
+    },
     "sheets": {
       "armor": {
         "title": "Rüstungs daten",
         "bonusTitle": "Rüstungs bonus"
       },
       "character": {
+        "header": {
+          "name-placeholder": "Name",
+          "select-species": "Spezies auswählen",
+          "no-species-selected": "Keine Spezies ausgewählt"
+        },
         "sidebar": {
           "image": {
             "portrait": "Portrait",
@@ -134,33 +176,10 @@
           "finesse": "Finesse",
           "thrown": "Werfen"
         }
-      },
-      "advancements-progression-table": {
-        "title": "Aufstiege",
-        "level": "{level}. Level"
-      },
-      "advancements": {
-        "level": "Level",
-        "choose-items": {
-          "settings": "Einstellungen",
-          "selection-count": "Auswahl Menge"
-        },
-        "grant-items": {
-          "items": "Items",
-          "name": "Name",
-          "quantity": "Menge"
-        },
-        "scale-value": {
-          "scaling": "Skalierung",
-          "dice-amount": "Anzahl",
-          "dice-denomination": "Größe",
-          "formula": "Bonus Formel"
-        }
-      },
-      "add-advancement-dialog": {
-        "title": "Aufstieg Hinzufügen",
-        "select-type": "Aufstiegsart Auswählen"
       }
+    },
+    "common": {
+      "confirm": "Bestätigen"
     },
     "attributes": {
       "willpower": "Willenskraft",
@@ -321,9 +340,6 @@
       "grantItems": "Items gewähren",
       "chooseItems": "Items auswählen",
       "scaleValue": "Skalierungswert"
-    },
-    "common": {
-      "confirm": "Bestätigen"
     },
     "settings": {
       "enable-spectator-camera": {

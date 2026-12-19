@@ -1,5 +1,5 @@
 import {GrantItemsAdvancementData} from "./GrantItemsAdvancementData.js";
-import {ChooseItemsAdvancementSheet} from "../../sheets/advancements/ChooseItemsAdvancementSheet.js";
+import {ChooseItemsAdvancementSheet} from "../../dialogs/advancements/ChooseItemsAdvancementSheet.js";
 const { NumberField } = foundry.data.fields;
 
 export class ChooseItemsAdvancementData extends GrantItemsAdvancementData {

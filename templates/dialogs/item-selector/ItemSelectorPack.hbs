@@ -1,0 +1,14 @@
+<div class="item-selector-pack" data-action="cyclePackState" data-pack-id="{{pack.id}}">
+  <span class="item-selector-pack-state state-{{pack.state}}">
+    {{#if (eq pack.state "top")}}
+      <i class="fa-solid fa-square-caret-up"></i>
+    {{else if (eq pack.state "bottom")}}
+      <i class="fa-solid fa-square-caret-down"></i>
+    {{else if (eq pack.state "hidden")}}
+      <i class="fa-solid fa-square-minus"></i>
+    {{else}}
+      <i class="fa-regular fa-square"></i>
+    {{/if}}
+  </span>
+  <span class="item-selector-pack-name">{{pack.label}}</span>
+</div>

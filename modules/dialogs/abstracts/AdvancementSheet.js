@@ -34,7 +34,7 @@ export class AdvancementSheet extends foundry.applications.api.HandlebarsApplica
   };
   static PARTS = {
     editToggle: { template: "systems/pabellator/templates/components/EditToggle.hbs" },
-    header: { template: "systems/pabellator/templates/sheets/advancements/AdvancementHeader.hbs" },
+    header: { template: "systems/pabellator/templates/dialogs/advancements/AdvancementHeader.hbs" },
   }
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);

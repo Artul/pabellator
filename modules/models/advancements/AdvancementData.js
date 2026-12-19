@@ -1,4 +1,4 @@
-import {AdvancementSheet} from "../../sheets/abstracts/AdvancementSheet.js";
+import {AdvancementSheet} from "../../dialogs/abstracts/AdvancementSheet.js";
 
 const { NumberField, StringField, DocumentIdField } = foundry.data.fields;
 

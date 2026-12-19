@@ -1,0 +1,17 @@
+<div class="item-slot {{#unless item}}{{#unless @root.isEditing}}disabled{{/unless}}{{/unless}}" {{#if item}}data-action="{{selectAction}}" data-item-id="{{item.id}}"{{else if @root.isEditing}}data-action="{{selectAction}}"{{/if}}>
+  {{#if item}}
+    <img class="image-slot item-slot-icon" src="{{item.img}}" alt="">
+    <span class="item-slot-name">
+      {{item.name}}
+    </span>
+    {{#if @root.isEditing}}
+      <div class="clickable-label item-slot-remove" data-action="{{removeAction}}" data-item-id="{{item.id}}">
+        <i class="fa-solid fa-trash"></i>
+      </div>
+    {{/if}}
+  {{else}}
+    <span class="item-slot-placeholder">
+      {{localize placeholder}}
+    </span>
+  {{/if}}
+</div>

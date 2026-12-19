@@ -115,7 +115,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
 
     const content = `
         <div class="form-group">
-            <label>${game.i18n.localize("PABELLATOR.sheets.add-advancement-dialog.select-type")}</label>
+            <label>${game.i18n.localize("PABELLATOR.dialogs.add-advancement-dialog.select-type")}</label>
             <select name="advancementType">
                 ${options}
             </select>
@@ -124,7 +124,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
 
     const type = await foundry.applications.api.DialogV2.prompt({
       window: {
-        title: game.i18n.localize("PABELLATOR.sheets.add-advancement-dialog.title")
+        title: game.i18n.localize("PABELLATOR.dialogs.add-advancement-dialog.title")
       },
       content,
       ok: {

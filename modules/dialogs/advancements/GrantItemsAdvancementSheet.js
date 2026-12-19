@@ -12,7 +12,7 @@ export class GrantItemsAdvancementSheet extends AdvancementSheet {
   }
   static PARTS = {
     ...super.PARTS,
-    items: { template: "systems/pabellator/templates/sheets/advancements/grant-items/GrantItemsTable.hbs" },
+    items: { template: "systems/pabellator/templates/dialogs/advancements/grant-items/GrantItemsTable.hbs" },
   }
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);

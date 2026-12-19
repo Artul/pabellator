@@ -22,36 +22,6 @@
     border-color: var(--accent);
     text-shadow: 0 0 0.5px currentColor;
   }
-  input[type="checkbox"] {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    &::before {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1;
-      line-height: 1;
-      color: var(--surface-track);
-      background: var(--surface-track);
-      border-radius: 2px;
-    }
-    &:checked::before {
-      color: var(--surface-track);
-      background: var(--accent);
-    }
-    &:disabled {
-      cursor: not-allowed;
-      &::before {
-        color: var(--surface-raised);
-        background: var(--surface-raised);
-      }
-      &:checked::before {
-        background: var(--accent);
-      }
-    }
-  }
   &:has(input:disabled) {
     cursor: not-allowed;
     opacity: 0.65;

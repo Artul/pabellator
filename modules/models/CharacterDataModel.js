@@ -25,8 +25,8 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
     }
   }
   prepareDerivedData() {
-    const species = this.parentActor.items.find((item) => item.type === "species");
-    const baseSpeed = Math.max(0, Number(species?.system?.movementRate) ?? 6);
+    const species = this.parent.items.find((item) => item.type === "species");
+    const baseSpeed = Math.max(0, Number(species?.system?.movementRate ?? 6));
     this.movement.base = baseSpeed;
     this.movement.speed = baseSpeed;
     this.attributes = PrepareAttributes(this.attributes);

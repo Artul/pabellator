@@ -9,7 +9,7 @@ export class ChooseItemsAdvancementSheet extends GrantItemsAdvancementSheet {
   }
   static PARTS = {
     ...super.PARTS,
-    choose: { template: "systems/pabellator/templates/sheets/advancements/choose-items/ChooseItemsSettings.hbs" },
+    choose: { template: "systems/pabellator/templates/dialogs/advancements/choose-items/ChooseItemsSettings.hbs" },
   }
   _configureRenderOptions(options) {
     super._configureRenderOptions(options);
