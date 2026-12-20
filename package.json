@@ -1,0 +1,13 @@
+{
+  "name": "pabellator",
+  "type": "module",
+  "packageManager": "yarn@4.19.0",
+  "scripts": {
+    "packs:pack": "node scripts/packs.js pack",
+    "packs:unpack": "node scripts/packs.js unpack",
+    "foundry": "node scripts/dev.js"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
+}
