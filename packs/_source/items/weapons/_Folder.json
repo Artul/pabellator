@@ -1,0 +1,23 @@
+{
+  "type": "Item",
+  "folder": null,
+  "name": "Weapons",
+  "color": null,
+  "sorting": "a",
+  "_id": "rlk8Gj0Lqk61XrkO",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "13.351",
+    "systemId": "pabellator",
+    "systemVersion": "#{VERSION}#",
+    "createdTime": 1797787476851,
+    "modifiedTime": 1797787476851,
+    "lastModifiedBy": "u3A1sbUbZP3AdTkH"
+  },
+  "_key": "!folders!rlk8Gj0Lqk61XrkO"
+}

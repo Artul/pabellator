@@ -1,0 +1,14 @@
+{
+  "label": "Spezien",
+  "folders": {
+  },
+  "mapping": {
+    "description": "system.description"
+  },
+  "entries": {
+    "Human": {
+      "name": "Mensch",
+      "description": "<p>Menschen sind anpassungsfähig und ehrgeizig.</p>"
+    }
+  }
+}
