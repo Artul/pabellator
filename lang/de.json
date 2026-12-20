@@ -1,11 +1,53 @@
 {
   "PABELLATOR": {
+    "dialogs": {
+      "advancements": {
+        "level": "Level",
+        "choose-items": {
+          "settings": "Einstellungen",
+          "selection-count": "Auswahl Menge"
+        },
+        "grant-items": {
+          "items": "Items",
+          "name": "Name",
+          "quantity": "Menge"
+        },
+        "scale-value": {
+          "scaling": "Skalierung",
+          "dice-amount": "Anzahl",
+          "dice-denomination": "Größe",
+          "formula": "Bonus Formel"
+        }
+      },
+      "add-advancement-dialog": {
+        "title": "Aufstieg Hinzufügen",
+        "select-type": "Aufstiegsart Auswählen"
+      },
+      "item-selector": {
+        "search-placeholder": "Suchen...",
+        "no-selection": "Keine Auswahl",
+        "selection-count": "{count} ausgewählt",
+        "selection-count-limited": "{count} von {max} ausgewählt",
+        "selection-count-exact": "{count} von {max} benötigten"
+      }
+    },
+    "components": {
+      "advancements-progression-table": {
+        "title": "Aufstiege",
+        "level": "{level}. Level"
+      }
+    },
     "sheets": {
       "armor": {
         "title": "Rüstungs daten",
         "bonusTitle": "Rüstungs bonus"
       },
       "character": {
+        "header": {
+          "name-placeholder": "Name",
+          "select-species": "Spezies auswählen",
+          "no-species-selected": "Keine Spezies ausgewählt"
+        },
         "sidebar": {
           "image": {
             "portrait": "Portrait",
@@ -79,10 +121,40 @@
           "inventory": "Inventar",
           "biography": "Biographie"
         },
-        "biography": "Biographie"
+        "biography": "Biographie",
+        "weapon-table": {
+          "title": "Waffen",
+          "attack": "Angriff",
+          "damage": "Schaden",
+          "empty": "Keine Waffen vorhanden"
+        },
+        "equipment-table": {
+          "title": "Ausrüstung",
+          "empty": "Keine Ausrüstung vorhanden"
+        },
+        "item-table": {
+          "title": "Sonstiges",
+          "name": "Name",
+          "quantity": "Menge",
+          "empty": "Keine sonstige items vorhanden"
+        }
       },
       "item": {
         "description": "Beschreibung"
+      },
+      "species": {
+        "tabs": {
+          "description": "Beschreibung",
+          "detail": "Detail",
+          "advancement": "Aufstiege"
+        },
+        "general": "Allgemein",
+        "movementRate": "Bewegungsrate",
+        "creatureType": "Kreaturen art",
+        "nourishment": "Ernährung",
+        "food": "Essen",
+        "liquid": "Trinken",
+        "equipmentSlots": "Ausrüstungs plätze"
       },
       "weapon": {
         "title": "Waffen daten",
@@ -105,6 +177,9 @@
           "thrown": "Werfen"
         }
       }
+    },
+    "common": {
+      "confirm": "Bestätigen"
     },
     "attributes": {
       "willpower": "Willenskraft",
@@ -249,6 +324,22 @@
     "advantageModes": {
       "advantage": "Vorteil",
       "disadvantage": "Nachteil"
+    },
+    "equipmentSlots": {
+      "finger": "Finger",
+      "hand": "Hand",
+      "body": "Körper",
+      "head": "Kopf"
+    },
+    "creatureTypes": {
+      "humanoid": "Humanoid",
+      "beast": "Tier",
+      "monster": "Monster"
+    },
+    "advancements": {
+      "grantItems": "Items gewähren",
+      "chooseItems": "Items auswählen",
+      "scaleValue": "Skalierungswert"
     },
     "settings": {
       "enable-spectator-camera": {

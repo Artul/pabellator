@@ -1,0 +1,42 @@
+.item-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .item-slot-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .item-slot-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-slot-placeholder {
+    flex: 1;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .item-slot-remove {
+    flex-shrink: 0;
+  }
+
+}

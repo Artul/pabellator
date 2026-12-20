@@ -1,0 +1,12 @@
+<div class="advancement-header panel">
+  <div class="image-slot system-logo"></div>
+  <div class="advancement-header-content">
+    <div class="advancement-header-name">
+      <input class="input-field" type="text" name="name" value="{{advancement.name}}" {{#unless @root.isEditing}}disabled{{/unless}}>
+    </div>
+    <div class="advancement-header-level">
+      <label>{{localize "PABELLATOR.dialogs.advancements.level"}}</label>
+      <input class="input-field" type="number" name="level" value="{{advancement.level}}" min="1" step="1" {{#unless @root.isEditing}}disabled{{/unless}}>
+    </div>
+  </div>
+</div>

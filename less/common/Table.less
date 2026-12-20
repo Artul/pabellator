@@ -1,0 +1,57 @@
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  thead {
+    border: none;
+  }
+  th {
+    padding: 0.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+    background-color: var(--surface-raised);
+  }
+
+  td {
+    padding: 0.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody {
+    tr {
+      background-color: var(--surface-input);
+
+      &:nth-child(even) {
+        background-color: var(--surface-track);
+      }
+    }
+  }
+}
+
+.data-table-icon {
+  width: 48px;
+  box-sizing: border-box;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+}
+
+.data-table-actions {
+  width: 0;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.data-table-actions-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

@@ -3,39 +3,27 @@
         <img src="{{item.img}}" alt="{{item.name}}" data-edit="img" data-action="editImage" />
     </div>
     <div class="item-header-content">
-        <div class="item-banner">
+        <div class="system-banner">
             <!-- System-Banner -->
         </div>
         <div class="item-header-inputs">
             <div class="item-name">
-                {{#if @root.isEditing}}
-                    <input class="input-field" type="text" name="name" value="{{item.name}}" />
-                {{else}}
-                    <span class="item-text">{{item.name}}</span>
-                {{/if}}
+                    <input class="input-field" type="text" name="name" value="{{item.name}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
             </div>
             <div class="item-info">
                 <div class="item-price">
-                    {{#if @root.isEditing}}
-                        <input class="input-field" type="number" name="system.price.value" value="{{item.system.price.value}}" />
-                        <select class="input-field" name="system.price.currency">
+                        <input class="input-field" type="number" name="system.price.value" value="{{item.system.price.value}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
+                        <select class="input-field" name="system.price.currency" {{#unless @root.isEditing}}disabled{{/unless}}>
                             {{#each @root.config.currencies as |currency key|}}
                                 <option value="{{key}}" {{#if (eq key ../item.system.price.currency)}}selected{{/if}}>
                                     {{localize (concat "PABELLATOR.currencies." key)}}
                                 </option>
                             {{/each}}
                         </select>
-                    {{else}}
-                        <span class="item-text">{{item.system.price.value}} {{localize (concat "PABELLATOR.currencies." item.system.price.currency)}}</span>
-                    {{/if}}
                 </div>
                 <div class="item-weight">
-                    {{#if @root.isEditing}}
-                        <input class="input-field" type="number" name="system.weight" value="{{item.system.weight}}" />
+                        <input class="input-field" type="number" name="system.weight" value="{{item.system.weight}}" {{#unless @root.isEditing}}disabled{{/unless}}/>
                         <span class="item-text">Kg</span>
-                    {{else}}
-                        <span class="item-text">{{item.system.weight}} Kg</span>
-                    {{/if}}
                 </div>
             </div>
         </div>

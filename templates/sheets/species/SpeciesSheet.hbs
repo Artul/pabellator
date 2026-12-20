@@ -1,0 +1,19 @@
+<div class="species-sheet">
+  {{> "systems/pabellator/templates/components/TabNavigation.hbs"}}
+  <section class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
+    {{> "systems/pabellator/templates/components/HtmlEditor.hbs"
+      document=item
+      fieldName="system.description"
+      text=item.system.description
+      enrichedText=enrichedDescription
+      title=(localize "PABELLATOR.sheets.item.description")
+      isEditingDocument=@root.isEditing
+      isEditing=@root.isEditingDescription
+      editAction="editDescription"
+    }}
+  </section>
+  {{> "systems/pabellator/templates/sheets/species/SpeciesDetails.hbs"}}
+  <section class="tab {{tabs.advancement.cssClass}}" data-group="primary" data-tab="advancement">
+    {{> "systems/pabellator/templates/components/AdvancementsProgressionTable.hbs"}}
+  </section>
+</div>

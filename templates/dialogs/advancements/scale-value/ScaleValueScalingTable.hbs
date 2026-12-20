@@ -1,0 +1,54 @@
+<div class="panel scale-value-panel">
+  <div class="panel-heading">
+    <div></div>
+    <span>{{localize "PABELLATOR.dialogs.advancements.scale-value.scaling"}}</span>
+    <div class="panel-actions">
+      {{#if @root.isEditing}}
+        <div class="clickable-label" data-action="addScaling">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+  <div class="panel-content-section">
+    <table class="data-table scale-value-table">
+      <thead>
+        <tr>
+          <th>{{localize "PABELLATOR.dialogs.advancements.level"}}</th>
+          <th>{{localize "PABELLATOR.dialogs.advancements.scale-value.dice-amount"}}</th>
+          <th>{{localize "PABELLATOR.dialogs.advancements.scale-value.dice-denomination"}}</th>
+          <th colspan="2">{{localize "PABELLATOR.dialogs.advancements.scale-value.formula"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+      {{#each advancement.scaling as |scaling level|}}
+        <tr>
+          <td>
+            <input class="input-field" type="number" value="{{level}}" min="1" step="1" data-level="{{level}}" data-change-action="updateScalingLevel" {{#unless @root.isEditing}}disabled{{/unless}}>
+          </td>
+          <td>
+            <input class="input-field" type="number" value="{{scaling.diceAmount}}" min="0" step="1" name="scaling.{{level}}.diceAmount" {{#unless @root.isEditing}}disabled{{/unless}}>
+          </td>
+          <td>
+            <select class="input-field" name="scaling.{{level}}.diceDenomination" {{#unless @root.isEditing}}disabled{{/unless}}>
+              {{selectOptions @root.diceDenominationOptions selected=scaling.diceDenomination blank=""}}
+            </select>
+          </td>
+          <td {{#unless @root.isEditing}} colspan="2" {{/unless}}>
+            <input class="input-field" type="text" value="{{scaling.bonus}}" name="scaling.{{level}}.bonus" {{#unless @root.isEditing}}disabled{{/unless}}>
+          </td>
+          {{#if @root.isEditing}}
+            <td class="data-table-actions">
+              <div class="data-table-actions-content">
+                <div class="clickable-label" data-action="removeScaling" data-level="{{level}}">
+                  <i class="fa-solid fa-trash"></i>
+                </div>
+              </div>
+            </td>
+          {{/if}}
+        </tr>
+      {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

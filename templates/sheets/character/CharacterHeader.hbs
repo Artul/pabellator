@@ -1,13 +1,13 @@
 <header class="character-header panel">
-  <div class="image-slot system-image"></div>
+  <div class="image-slot system-logo"></div>
   <div class="character-identity">
-    {{#if @root.isEditing}}
-      <input class="input-field" type="text" name="name" placeholder="Charaktername" value="{{@root.actor.name}}">
-      <input class="input-field" type="text" name="species" placeholder="Spezies" value="{{@root.character.species}}">
-    {{else}}
-      <div class="name">{{@root.actor.name}}</div>
-      <div class="species">{{@root.character.species}}</div>
-    {{/if}}
+    <input class="input-field" type="text" name="name" placeholder="{{localize "PABELLATOR.sheets.character.header.name-placeholder"}}" value="{{@root.actor.name}}" {{#unless @root.isEditing}}disabled{{/unless}}>
+    {{> "systems/pabellator/templates/components/ItemSlot.hbs"
+      item=@root.character.species
+      selectAction=(ifThen @root.character.species "viewItem" "selectSpecies")
+      removeAction="removeItem"
+      placeholder=(ifThen @root.isEditing "PABELLATOR.sheets.character.header.select-species" "PABELLATOR.sheets.character.header.no-species-selected")
+    }}
   </div>
   <div class="character-level">
     <label class="clickable-label" data-action="changeLevel">{{@root.character.level}}</label>

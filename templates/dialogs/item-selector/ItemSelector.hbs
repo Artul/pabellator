@@ -1,0 +1,45 @@
+<div class="item-selector">
+  <aside class="item-selector-sidebar">
+    <div class="item-selector-search">
+      <input class="input-field" type="search" value="{{searchQuery}}" placeholder="{{localize 'PABELLATOR.dialogs.item-selector.search-placeholder'}}" data-search-input>
+    </div>
+    <div class="panel item-selector-items">
+      <div class="item-selector-items-list">
+        {{#each items as |item|}}
+          {{> "systems/pabellator/templates/dialogs/item-selector/ItemSelectorItem.hbs"
+            item=item
+            multiSelect=../multiSelect
+            activeItem=../activeItem
+          }}
+        {{/each}}
+      </div>
+    </div>
+    <div class="panel item-selector-packs">
+      <div class="item-selector-packs-list">
+        {{#each packs as |pack|}}
+          {{> "systems/pabellator/templates/dialogs/item-selector/ItemSelectorPack.hbs" pack=pack }}
+        {{/each}}
+      </div>
+    </div>
+  </aside>
+  <main class="item-selector-preview">
+    {{#if activeItem}}
+      <div class="item-selector-preview-content">
+        <div class="item-selector-preview-header">
+          <img src="{{activeItem.img}}" class="image-slot" alt="">
+          <div class="item-selector-preview-title">
+            <h3>{{activeItem.name}}</h3>
+            <span>{{activeItem.packLabel}}</span>
+          </div>
+        </div>
+        <div class="item-selector-description">
+          {{{enrichedDescription}}}
+        </div>
+      </div>
+    {{else}}
+      <div class="item-selector-empty">
+        {{localize "PABELLATOR.dialogs.item-selector.no-selection"}}
+      </div>
+    {{/if}}
+  </main>
+</div>

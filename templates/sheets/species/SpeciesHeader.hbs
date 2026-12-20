@@ -1,0 +1,13 @@
+<div class="species-header panel">
+    <div class="image-slot species-image">
+        <img src="{{item.img}}" alt="{{item.name}}" data-edit="img" data-action="editImage" >
+    </div>
+    <div class="species-header-content">
+        <div class="system-banner">
+            <!-- System-Banner -->
+        </div>
+        <div class="species-name">
+            <input class="input-field" type="text" name="name" value="{{item.name}}" {{#unless @root.isEditing}}disabled{{/unless}}>
+        </div>
+    </div>
+</div>

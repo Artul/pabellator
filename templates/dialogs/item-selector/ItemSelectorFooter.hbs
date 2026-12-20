@@ -1,0 +1,18 @@
+<footer class="panel item-selector-footer">
+  <div class="item-selector-selection-info">
+    {{#if multiSelect}}
+      {{#if maxSelections}}
+        {{#if exactSelections}}
+          {{localize "PABELLATOR.dialogs.item-selector.selection-count-exact" count=selectionCount max=maxSelections }}
+        {{else}}
+          {{localize "PABELLATOR.dialogs.item-selector.selection-count-limited" count=selectionCount max=maxSelections }}
+        {{/if}}
+      {{else}}
+        {{localize "PABELLATOR.dialogs.item-selector.selection-count" count=selectionCount }}
+      {{/if}}
+    {{/if}}
+  </div>
+  <button type="button" class="system-button" data-action="confirmSelection" {{#unless canConfirm}}disabled{{/unless}}>
+    {{localize "PABELLATOR.common.confirm"}}
+  </button>
+</footer>

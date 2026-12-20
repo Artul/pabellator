@@ -15,10 +15,13 @@ export class OrdinaryItemSheet extends foundry.applications.api.HandlebarsApplic
     },
     position: {
       width: 600
+    },
+    window: {
+      resizable: false,
     }
   };
   static PARTS = {
-    editToggle: { template: "systems/pabellator/templates/sheets/EditToggle.hbs" },
+    editToggle: { template: "systems/pabellator/templates/components/EditToggle.hbs" },
     itemHeader: { template: "systems/pabellator/templates/sheets/item/ItemHeader.hbs" },
     itemDescription: { template: "systems/pabellator/templates/sheets/item/ItemDescription.hbs" },
   }

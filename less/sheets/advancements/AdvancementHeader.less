@@ -1,0 +1,31 @@
+.advancement-header {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+  .system-logo {
+    width: 108px;
+  }
+  .advancement-header-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .advancement-header-level {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    label {
+      color: var(--muted);
+    }
+    .input-field {
+      width: 50px;
+      text-align: right;
+    }
+  }
+}
