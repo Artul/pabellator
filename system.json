@@ -15,8 +15,8 @@
   "esmodules": ["pabellator.js"],
   "styles": ["pabellator.css"],
   "languages": [
-    { "lang": "de", "name": "Deutsch", "path": "lang/de.json" },
-    { "lang": "en", "name": "English", "path": "lang/en.json" }
+    { "lang": "de", "name": "Deutsch", "path": "lang/system/de.json" },
+    { "lang": "en", "name": "English", "path": "lang/system/en.json" }
   ],
   "socket": true,
   "grid": {

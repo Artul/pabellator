@@ -76,6 +76,10 @@ Hooks.once("ready", async () => {
   await MigrateItem("loot", "ordinary")
 });
 
+Hooks.once("babele.init", (babele) => {
+  babele.setSystemTranslationsDir("lang/babele");
+});
+
 function preloadHandlebarsTemplates() {
   const templatePaths = [
     // "systems/pabellator/templates/partials/template.hbs",
