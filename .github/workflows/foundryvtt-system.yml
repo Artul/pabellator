@@ -55,11 +55,10 @@ jobs:
             ./system.zip                         \
             icons/                               \
             lang/                                \
-            modules/                             \
             packs/                               \
             templates/                           \
             pabellator.css                       \
-            pabellator.js                        \
+            dist/pabellator.js                   \
             system.json                          \
             --exclude "packs/_source/*"
 

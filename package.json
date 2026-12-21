@@ -3,11 +3,17 @@
   "type": "module",
   "packageManager": "yarn@4.19.0",
   "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
     "packs:pack": "node scripts/packs.js pack",
     "packs:unpack": "node scripts/packs.js unpack",
     "foundry": "node scripts/dev.js"
   },
   "devDependencies": {
-    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
+    "fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#main",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }

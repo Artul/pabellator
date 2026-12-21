@@ -12,7 +12,7 @@
     "verified": "13.351",
     "maximum": "14"
   },
-  "esmodules": ["pabellator.js"],
+  "esmodules": ["dist/pabellator.js"],
   "styles": ["pabellator.css"],
   "languages": [
     { "lang": "de", "name": "Deutsch", "path": "lang/system/de.json" },
