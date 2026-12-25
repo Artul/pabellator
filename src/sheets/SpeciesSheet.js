@@ -1,5 +1,5 @@
 import { mapAdvancements } from "../utils/utils.js";
-import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.js";
+import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.ts";
 
 export class SpeciesSheet extends foundry.applications.api.HandlebarsApplicationMixin(
   foundry.applications.sheets.ItemSheetV2,

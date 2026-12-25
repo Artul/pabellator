@@ -32,7 +32,7 @@ export class BaseActorBehavior {
       return true;
     }
     const existingCount = this.parentActor.items.filter(
-      (i) => i.type === itemType,
+      (item) => item.type === itemType,
     ).length;
     if (existingCount >= maxCount) {
       const defaultMsg =

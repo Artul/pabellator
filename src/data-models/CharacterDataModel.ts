@@ -4,8 +4,35 @@ import { EquipmentDataModel } from "./abstracts/EquipmentDataModel.js";
 const { SchemaField, NumberField, TypedObjectField, HTMLField } =
   foundry.data.fields;
 
-export class CharacterDataModel extends foundry.abstract.TypeDataModel {
-  static defineSchema() {
+interface ICharacterDataModelSchema extends foundry.data.fields.DataSchema {
+  age: foundry.data.fields.NumberField;
+  level: foundry.data.fields.NumberField;
+  health: foundry.data.fields.SchemaField<{
+    value: foundry.data.fields.NumberField;
+    maximum: foundry.data.fields.NumberField;
+    temporary: foundry.data.fields.NumberField;
+    deathProgress: foundry.data.fields.NumberField;
+  }>;
+  healthGainsByLevel: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
+  attributes: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
+  skills: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
+  movement: foundry.data.fields.SchemaField<{
+    granted: foundry.data.fields.NumberField;
+  }>;
+  currencies: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
+  biography: foundry.data.fields.HTMLField;
+}
+
+export class CharacterDataModel extends foundry.abstract.TypeDataModel<
+  ReturnType<typeof CharacterDataModel.defineSchema>,
+  Actor.Implementation
+> {
+  declare movement: {
+    granted: number;
+    base: number;
+    speed: number;
+  };
+  static override defineSchema() {
     return {
       age: new NumberField({ integer: true, initial: 20 }),
       level: new NumberField({ integer: true, initial: 1, min: 1 }),
@@ -33,7 +60,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
       biography: new HTMLField({ initial: "" }),
     };
   }
-  prepareDerivedData() {
+  override prepareDerivedData() {
     const species = this.parent.items.find((item) => item.type === "species");
     const baseSpeed = Math.max(0, Number(species?.system?.movementRate ?? 6));
     this.movement.base = baseSpeed;
@@ -54,7 +81,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
    * Gibt die maximal verfügbaren Slots pro Typ für einen Menschen zurück.
    * @returns {Record<string, number>}
    */
-  getSpeciesSlotCapacities() {
+  getSpeciesSlotCapacities(): Record<string, number> {
     return { hand: 2, body: 1, head: 1, finger: 5 };
   }
   /**
@@ -62,15 +89,18 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
    */
   getEquipmentSlots() {
     const capacities = this.getSpeciesSlotCapacities();
-    const slots = {};
+    const slots = new Map<
+      string,
+      { label: string; max: number; used: number; free: number }
+    >();
     // 1. Alle konfigurierten Slot-Typen initialisieren
     for (const type of CONFIG.PABELLATOR.equipmentSlotTypes) {
-      slots[type] = {
+      slots.set(type, {
         label: `PABELLATOR.equipmentSlots.${type}`,
         max: capacities[type] ?? 0,
         used: 0,
         free: 0,
-      };
+      });
     }
     // 2. Belegte Slots aller aktuell ausgerüsteten Items summieren
     for (const item of this.parent.items) {
@@ -81,8 +111,9 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
         continue;
       }
       const { type, size } = item.system.equipmentSlots;
-      if (type && slots[type]) {
-        slots[type].used += size;
+      const slotData = slots.get(type);
+      if (type && slotData) {
+        slots.set(type, { ...slotData, used: slotData.used + size });
       }
     }
     // 3. Freie Slots berechnen
@@ -94,7 +125,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
   /**
    * Prüft live, ob das übergebene Item noch ausgerüstet werden kann.
    */
-  canEquipItem(item) {
+  canEquipItem(item: Item): boolean {
     if (!(item.system instanceof EquipmentDataModel)) {
       return false;
     }
@@ -106,6 +137,6 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel {
       return true; // Benötigt keinen begrenzten Slot
     }
     const slots = this.getEquipmentSlots();
-    return (slots[type]?.free ?? 0) >= size;
+    return (slots.get(type)?.free ?? 0) >= size;
   }
 }

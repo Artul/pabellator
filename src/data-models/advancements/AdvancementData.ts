@@ -1,11 +1,29 @@
-import {AdvancementSheet} from "../../applications/abstracts/AdvancementSheet.js";
+import { AdvancementSheet } from "../../applications/abstracts/AdvancementSheet.js";
+import { PaBellatorItem } from "../../documents/PaBellatorItem";
+import { ApplicationV2Constructor } from "../../types/ApplicationV2Constructor";
+import { DeepPartial } from "fvtt-types/utils";
 
 const { NumberField, StringField, DocumentIdField } = foundry.data.fields;
 
-export class AdvancementData extends foundry.abstract.DataModel {
-  static type = "base";
-  static icon = null;
-  static sheetClass = null;
+interface IAdvancementDataSchema extends foundry.data.fields.DataSchema {
+  id: foundry.data.fields.DocumentIdField;
+  type: foundry.data.fields.StringField;
+  name: foundry.data.fields.StringField;
+  level: foundry.data.fields.NumberField;
+}
+
+export class AdvancementData extends foundry.abstract.DataModel<
+  IAdvancementDataSchema,
+  foundry.abstract.TypeDataModel<any, PaBellatorItem>
+> {
+  declare ["constructor"]: typeof AdvancementData;
+  declare id: string;
+  declare type: string;
+  declare name: string;
+  declare level: number;
+  static type: string = "base";
+  static icon: string = "";
+  static sheetClass: ApplicationV2Constructor<{ advancement: AdvancementData }>;
   static defineSchema() {
     return {
       id: new DocumentIdField({ initial: () => foundry.utils.randomID() }),
@@ -13,42 +31,52 @@ export class AdvancementData extends foundry.abstract.DataModel {
         required: true,
         blank: false,
         initial: this.type,
-        choices: [this.type]
+        choices: [this.type],
       }),
-      name: new StringField({ initial: () => game.i18n.localize(`PABELLATOR.advancements.${this.type}`) }),
+      name: new StringField({
+        initial: () =>
+          game.i18n?.localize(`PABELLATOR.advancements.${this.type}`) ?? "",
+      }),
       level: new NumberField({
         initial: 1,
         min: 1,
-        integer: true
-      })
+        integer: true,
+      }),
     };
   }
-  get item() {
+  get item(): PaBellatorItem | null {
     return this.parent?.parent ?? null;
   }
   /** Öffnet das Sheet (oder bringt es in den Vordergrund) und registriert es */
   renderSheet() {
     const appId = `advancement-sheet-${this.item?.uuid}-${this.id}`;
     // Verhindert doppelte Fenster für dasselbe Advancement
-    const existing = Object.values(ui.windows).find((window) => window.id === appId) ?? foundry.applications.instances.get(appId);
+    const existing =
+      Object.values(ui.windows).find((window) => window.id === appId) ??
+      foundry.applications.instances.get(appId);
     if (existing) {
-      return existing.render({force: true});
+      // @ts-ignore
+      return existing.render({ force: true });
     }
     const sheet = new this.constructor.sheetClass({
       id: appId,
-      advancement: this
+      advancement: this,
     });
     sheet.render({ force: true });
     return sheet;
   }
   /** Zentrales Update direkt auf dem Eltern-Item */
-  async update(changes) {
+  async update(
+    changes: DeepPartial<this["_source"]> & Record<string, unknown>,
+  ) {
     if (!this.item) {
       return;
     }
-    return this.item.update({
-      [`system.advancements.${this.id}`]: changes
-    });
+    return this.item.update(
+      foundry.utils.expandObject({
+        [`system.advancements.${this.id}`]: changes,
+      }) as Item.UpdateData,
+    );
   }
   /** Zentrales Löschen direkt auf dem Eltern-Item */
   async delete() {
@@ -56,23 +84,24 @@ export class AdvancementData extends foundry.abstract.DataModel {
       return;
     }
     return this.item.update({
-      [`system.advancements.-=${this.id}`]: null
+      [`system.advancements.-=${this.id}`]: null,
     });
   }
   toTableEntries() {
-    return [{
-      level: this.level,
-      id: this.id,
-      icon: this.constructor.icon,
-      name: this.name,
-      content: this._toTableHTML()
-    }];
+    return [
+      {
+        level: this.level,
+        id: this.id,
+        icon: this.constructor.icon,
+        name: this.name,
+        content: this._toTableHTML(),
+      },
+    ];
   }
   _toTableHTML() {
     return `<div class="advancement-name">${foundry.utils.escapeHTML(this.name)}</div>`;
   }
 }
-
 
 // Einmalig in deiner system.js / init-Hook registrieren:
 Hooks.on("updateItem", (item, changes) => {
@@ -109,4 +138,3 @@ Hooks.on("deleteItem", (item) => {
     }
   }
 });
-

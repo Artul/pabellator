@@ -1,5 +1,5 @@
 import { AdvancementSheet } from "../abstracts/AdvancementSheet.js";
-import { DiceData } from "../../data-models/fields/DiceData.js";
+import { DiceData } from "../../data-models/fields/DiceData.ts";
 import { ChangeActionsMixin } from "../../mixins/ChangeActionsMixin.ts";
 
 export class ScaleValueAdvancementSheet extends ChangeActionsMixin(

@@ -1,4 +1,4 @@
-import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.js";
+import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.ts";
 
 export function ScoreToModifier(score) {
   if (score <= 2) return -4;

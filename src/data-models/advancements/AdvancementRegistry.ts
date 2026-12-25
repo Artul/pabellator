@@ -1,6 +1,6 @@
-import {GrantItemsAdvancementData} from "./GrantItemsAdvancementData.js";
-import {ChooseItemsAdvancementData} from "./ChooseItemsAdvancementData.js";
-import {ScaleValueAdvancementData} from "./ScaleValueAdvancementData.js";
+import { GrantItemsAdvancementData } from "./GrantItemsAdvancementData";
+import { ChooseItemsAdvancementData } from "./ChooseItemsAdvancementData";
+import { ScaleValueAdvancementData } from "./ScaleValueAdvancementData";
 
 export const AdvancementRegistry = Object.freeze({
   [GrantItemsAdvancementData.type]: GrantItemsAdvancementData,

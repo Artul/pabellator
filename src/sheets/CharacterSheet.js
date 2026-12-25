@@ -575,7 +575,7 @@ export class CharacterSheet extends ChangeActionsMixin(
         rejectClose: false,
       });
       // Wenn der Dialog über das "X" geschlossen wurde -> abbrechen
-      if (promptResult === undefined) {
+      if (promptResult === null) {
         return;
       }
       manualChoice = promptResult;

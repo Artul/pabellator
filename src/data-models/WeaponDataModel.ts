@@ -1,8 +1,13 @@
-import { EquipmentDataModel } from "./abstracts/EquipmentDataModel";
+import {
+  EquipmentDataModel,
+  IEquipmentDataModelSchema,
+} from "./abstracts/EquipmentDataModel";
 import { DamageField } from "../data-fields/DamageField.js";
 import { FormulaField } from "../data-fields/FormulaField.js";
 import { GetBaseRollDice } from "../utils/utils.js";
 import { DamageData } from "./fields/DamageData.js";
+import { IAttackRoll } from "../types/IAttackRoll";
+import { AnyObject } from "fvtt-types/utils";
 const {
   SchemaField,
   StringField,
@@ -11,7 +16,34 @@ const {
   BooleanField,
 } = foundry.data.fields;
 
-export class WeaponDataModel extends EquipmentDataModel {
+interface IWeaponDataModelSchema extends IEquipmentDataModelSchema {
+  attackRoll: foundry.data.fields.SchemaField<{
+    attribute: foundry.data.fields.StringField;
+    skill: foundry.data.fields.StringField;
+    bonus: foundry.data.fields.StringField;
+  }>;
+  damageRoll: DamageField;
+  properties: foundry.data.fields.TypedObjectField<
+    foundry.data.fields.SchemaField<{
+      enabled: foundry.data.fields.BooleanField;
+      overrides: foundry.data.fields.ObjectField;
+    }>
+  >;
+}
+
+export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> {
+  declare attackRoll: {
+    attribute: string;
+    skill: string;
+    bonus: string;
+  };
+  declare damageRoll: DamageData;
+  declare properties: {
+    [x: string]: {
+      enabled: boolean;
+      overrides: AnyObject;
+    };
+  };
   static defineSchema() {
     return {
       ...super.defineSchema(),
@@ -44,7 +76,7 @@ export class WeaponDataModel extends EquipmentDataModel {
         }),
         bonus: new FormulaField({ initial: "" }),
       }),
-      damageRoll: new DamageField(), // make array to allow for multiple damage sections
+      damageRoll: new DamageField(), // todo: make something to allow for multiple damage sections
       properties: new TypedObjectField(
         new SchemaField({
           enabled: new BooleanField({ initial: false }),
@@ -64,9 +96,16 @@ export class WeaponDataModel extends EquipmentDataModel {
       if (!propertyOverrides?.enabled) {
         continue;
       }
-      const cfg = CONFIG.PABELLATOR.weaponProperties[propertyKey];
-      if (cfg?.mode === "passive") {
-        this.#applyOverridesToTarget(this, propertyKey, propertyOverrides);
+      const config =
+        pabellator.config.weaponProperties[
+          propertyKey as keyof typeof pabellator.config.weaponProperties
+        ];
+      if (config?.mode === "passive") {
+        this.#applyOverridesToTarget(
+          this,
+          propertyKey as keyof typeof pabellator.config.weaponProperties,
+          propertyOverrides,
+        );
       }
     }
   }
@@ -74,7 +113,10 @@ export class WeaponDataModel extends EquipmentDataModel {
    * Berechnet die finalen Attack- und Damage-Daten für einen Angriff.
    * @param {string|null} manualChoice - Key der vom Spieler gewählten "manual"-Property (z.B. "versatile")
    */
-  resolveAttackData(manualChoice = null) {
+  resolveAttackData(manualChoice: string | null = null): {
+    attackRoll: IAttackRoll;
+    damageRoll: DamageData;
+  } {
     const rollData = this.parent?.actor?.getRollData() ?? {};
 
     // 1. Startzustand klonen (enthält bereits "passive"-Properties aus prepareDerivedData)
@@ -92,7 +134,9 @@ export class WeaponDataModel extends EquipmentDataModel {
       .filter(
         ([key, cfg]) => cfg.mode === "best" && this.properties[key]?.enabled,
       )
-      .map(([key]) => [key, this.properties[key].overrides ?? {}]);
+      .map(([key]) => [key, this.properties[key].overrides ?? {}]) as [
+      [string, AnyObject],
+    ];
 
     // 3. Für attackRoll und damageRoll GETRENNT das beste Ergebnis unter allen "best"-Properties finden
     let bestAttackMax = this.#getMaxAttackTotal(resolved.attackRoll, rollData);
@@ -106,7 +150,11 @@ export class WeaponDataModel extends EquipmentDataModel {
           parent: this.parent,
         }),
       };
-      this.#applyOverridesToTarget(candidate, propKey, propOverrides);
+      this.#applyOverridesToTarget(
+        candidate,
+        propKey as keyof typeof pabellator.config.weaponProperties,
+        propOverrides,
+      );
 
       // A) Prüfen, ob dieser Kandidat einen besseren attackRoll liefert
       const candAttackMax = this.#getMaxAttackTotal(
@@ -136,7 +184,9 @@ export class WeaponDataModel extends EquipmentDataModel {
       : manualChoice;
     if (
       chosenManualKey &&
-      CONFIG.PABELLATOR.weaponProperties[chosenManualKey]?.mode === "manual" &&
+      pabellator.config.weaponProperties[
+        chosenManualKey as keyof typeof pabellator.config.weaponProperties
+      ].mode === "manual" &&
       this.properties[chosenManualKey]?.enabled
     ) {
       this.#applyOverridesToTarget(
@@ -170,9 +220,13 @@ export class WeaponDataModel extends EquipmentDataModel {
   /**
    * Hilfsmethode: Überschreibt gezielt erlaubte Pfade auf einem Ziel-Objekt
    */
-  #applyOverridesToTarget(target, propertyKey, propertyOverrides) {
+  #applyOverridesToTarget(
+    target: object,
+    propertyKey: keyof typeof pabellator.config.weaponProperties,
+    propertyOverrides: AnyObject,
+  ) {
     const allowed =
-      CONFIG.PABELLATOR.weaponProperties[propertyKey]?.overrides ?? [];
+      pabellator.config.weaponProperties[propertyKey]?.overrides ?? [];
     const flatOverrides = foundry.utils.flattenObject(propertyOverrides);
     for (const [path, value] of Object.entries(flatOverrides)) {
       if (value !== null && value !== "" && allowed.includes(path)) {
@@ -183,7 +237,7 @@ export class WeaponDataModel extends EquipmentDataModel {
   /**
    * Hilfsmethode: Berechnet das theoretische Maximum für attackRoll (Attribute + Skill + Bonus)
    */
-  #getMaxAttackTotal(attackRoll, rollData) {
+  #getMaxAttackTotal(attackRoll: IAttackRoll, rollData: AnyObject) {
     const attributeValue =
       foundry.utils.getProperty(
         rollData,
@@ -205,27 +259,27 @@ export class WeaponDataModel extends EquipmentDataModel {
   /**
    * Hilfsmethode: Berechnet das theoretische Maximum für damageRoll
    */
-  #getMaxDamageTotal(damageData, rollData) {
+  #getMaxDamageTotal(damageData: DamageData, rollData: AnyObject) {
     return damageData.toRoll(rollData).evaluateSync({ maximize: true }).total;
   }
   /**
    * Führt den Angriffswurf aus und postet ihn in den Chat.
    * @param {string[]} manualChoices - Optionale manuelle Properties (z.B. ["versatile"])
    */
-  async rollAttack(manualChoices = []) {
+  async rollAttack(manualChoices: string[] = []) {
     const actor = this.parent.actor;
     const rollData = actor?.getRollData() ?? {};
-    const { attackRoll } = this.resolveAttackData(manualChoices);
+    const { attackRoll } = this.resolveAttackData(manualChoices[0]);
     const roll = await new Roll(
       `1d20 + ${this.#buildAttackRollBonuses(attackRoll)}`,
       rollData,
     ).evaluate();
     return roll.toMessage({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `${this.parent.name} — ${game.i18n.localize("PABELLATOR.sheets.weapon.attackRollTitle")}`,
+      speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored | null }),
+      flavor: `${this.parent.name} — ${game.i18n?.localize("PABELLATOR.sheets.weapon.attackRollTitle")}`,
     });
   }
-  #buildAttackRollBonuses(attackRoll) {
+  #buildAttackRollBonuses(attackRoll: IAttackRoll) {
     const parts = [];
     if (attackRoll.attribute) {
       parts.push(`@attributes.${attackRoll.attribute}.modifier`);
@@ -250,19 +304,19 @@ export class WeaponDataModel extends EquipmentDataModel {
    * Führt den Schadenswurf aus und postet ihn in den Chat.
    * @param {string[]} manualChoices - Optionale manuelle Properties (z.B. ["versatile"])
    */
-  async rollDamage(manualChoices = []) {
+  async rollDamage(manualChoices: string[] = []) {
     const actor = this.parent.actor;
     const rollData = actor?.getRollData() ?? {};
-    const { damageRoll } = this.resolveAttackData(manualChoices);
+    const { damageRoll } = this.resolveAttackData(manualChoices[0]);
 
     const roll = await damageRoll.toRoll(rollData).evaluate();
     const typeLabel = damageRoll.type
-      ? ` (${game.i18n.localize(`PABELLATOR.damageTypes.${damageRoll.type}`)})`
+      ? ` (${game.i18n?.localize(`PABELLATOR.damageTypes.${damageRoll.type}`)})`
       : "";
 
     return roll.toMessage({
-      speaker: ChatMessage.getSpeaker({ actor }),
-      flavor: `${this.parent.name} — ${game.i18n.localize("PABELLATOR.sheets.weapon.damageRollTitle")}${typeLabel}`,
+      speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored | null }),
+      flavor: `${this.parent.name} — ${game.i18n?.localize("PABELLATOR.sheets.weapon.damageRollTitle")}${typeLabel}`,
     });
   }
 
@@ -299,22 +353,24 @@ export class WeaponDataModel extends EquipmentDataModel {
       .filter(
         ([propertyKey, propertyData]) =>
           propertyData?.enabled &&
-          (CONFIG.PABELLATOR.weaponProperties[propertyKey].mode !== "manual" ||
+          (CONFIG.PABELLATOR.weaponProperties[
+            propertyKey as keyof typeof pabellator.config.weaponProperties
+          ].mode !== "manual" ||
             manualChoice === propertyKey),
       )
       .map(([propertyKey]) =>
-        game.i18n.localize(
+        game.i18n?.localize(
           `PABELLATOR.sheets.weapon.properties.${propertyKey}`,
         ),
       );
 
     const damageTypeLabel = damageRoll.type
-      ? game.i18n.localize(`PABELLATOR.damageTypes.${damageRoll.type}`)
+      ? game.i18n?.localize(`PABELLATOR.damageTypes.${damageRoll.type}`)
       : "";
 
     const advantageLabel =
       advantageMode !== "normal"
-        ? game.i18n.localize(`PABELLATOR.advantageModes.${advantageMode}`)
+        ? game.i18n?.localize(`PABELLATOR.advantageModes.${advantageMode}`)
         : "";
 
     const attackRollHtml = await evaluatedAttackRoll.render();
@@ -334,7 +390,7 @@ export class WeaponDataModel extends EquipmentDataModel {
 
     // 5. Nachricht mit beiden Rolls im `rolls`-Array erstellen (wichtig für 3D-Würfel!)
     return ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor }),
+      speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored | null }),
       content: chatContent,
       rolls: [evaluatedAttackRoll, evaluatedDamageRoll],
       sound: CONFIG.sounds.dice,

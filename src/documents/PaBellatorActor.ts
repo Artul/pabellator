@@ -1,11 +1,12 @@
-import { PlayerCharacterBehavior } from "./behaviors/PlayerCharacterBehavior";
+import { PlayerCharacterBehavior } from "./behaviors/PlayerCharacterBehavior.js";
 import { BaseActorBehavior } from "./behaviors/abstracts/BaseActorBehavior";
 
-const ActorBehaviorRegistry = {
+const ActorBehaviorRegistry: Record<string, typeof BaseActorBehavior> = {
   character: PlayerCharacterBehavior,
 };
 
 export class PaBellatorActor extends Actor {
+  protected _behavior?: BaseActorBehavior;
   /** @returns {BaseActorBehavior} */
   get behavior() {
     if (!this._behavior) {

@@ -1,8 +1,9 @@
 import { BaseItemBehavior } from "./behaviors/abstracts/BaseItemBehavior.js";
 
-const ItemBehaviorRegistry = {};
+const ItemBehaviorRegistry: Record<string, typeof BaseItemBehavior> = {};
 
 export class PaBellatorItem extends Item {
+  protected _behavior?: BaseItemBehavior;
   /** @returns {BaseItemBehavior} */
   get behavior() {
     if (!this._behavior) {
