@@ -1,5 +1,3 @@
-import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.ts";
-
 export function ScoreToModifier(score) {
   if (score <= 2) return -4;
   if (score <= 4) return -3;
@@ -62,33 +60,4 @@ export function GetAdvantageMode(event) {
     advantageMode = "disadvantage";
   }
   return advantageMode;
-}
-export function mapAdvancements(items) {
-  if (!items) {
-    return [];
-  }
-  const advancementsByLevel = new Map();
-  for (const item of Object.values(items)) {
-    if (!item?.type) {
-      continue;
-    }
-    const AdvancementModel = AdvancementRegistry[item.type];
-    if (!AdvancementModel) {
-      continue;
-    }
-    if (!(item instanceof AdvancementModel)) {
-      continue;
-    }
-    const tableEntries = item.toTableEntries();
-    for (const entry of tableEntries) {
-      if (!advancementsByLevel.has(entry.level)) {
-        advancementsByLevel.set(entry.level, []);
-      }
-      advancementsByLevel.get(entry.level).push(entry);
-    }
-  }
-  return Array.from(advancementsByLevel, ([level, advancements]) => ({
-    level,
-    advancements,
-  })).sort((a, b) => a.level - b.level);
 }

@@ -6,7 +6,6 @@ export class ChooseItemsAdvancementData extends GrantItemsAdvancementData {
   static override type = "chooseItems";
   static override icon =
     "systems/pabellator/icons/advancements/ChooseItems.webp";
-  static override sheetClass = ChooseItemsAdvancementSheet;
   static override defineSchema() {
     return {
       ...super.defineSchema(),

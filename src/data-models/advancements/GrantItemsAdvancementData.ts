@@ -7,7 +7,9 @@ export class GrantItemsAdvancementData extends AdvancementData {
   static override type = "grantItems";
   static override icon =
     "systems/pabellator/icons/advancements/GrantItems.webp";
-  static override sheetClass = GrantItemsAdvancementSheet;
+  declare items: {
+    [x: string]: { uuid: string; quantity: number };
+  };
   static override defineSchema() {
     return {
       ...super.defineSchema(),

@@ -1,5 +1,5 @@
 import type { PABELLATOR } from "../config";
-import {SpectatorCamera} from "../spectatorCamera";
+import { SpectatorCamera } from "../spectatorCamera";
 
 export interface PaBellatorGlobal {
   config: typeof PABELLATOR;
@@ -7,9 +7,7 @@ export interface PaBellatorGlobal {
 }
 
 declare global {
-  const pabellator: PaBellatorGlobal = {
-    config: PABELLATOR,
-  };
+  var pabellator: PaBellatorGlobal;
 }
 
 export {};

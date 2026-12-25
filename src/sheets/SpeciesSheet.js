@@ -1,5 +1,6 @@
-import { mapAdvancements } from "../utils/utils.js";
+import { MapAdvancements } from "../utils/MapAdvancements.ts";
 import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.ts";
+import { RenderAdvancementSheet } from "../utils/RenderAdvancementSheet.ts";
 
 export class SpeciesSheet extends foundry.applications.api.HandlebarsApplicationMixin(
   foundry.applications.sheets.ItemSheetV2,
@@ -86,7 +87,7 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
           baseData.document.system.description,
           { async: true, relativeTo: baseData.document },
         ),
-      advancements: mapAdvancements(baseData.document.system.advancements),
+      advancements: MapAdvancements(baseData.document.system.advancements),
     };
   }
   async _onRender(context, options) {
@@ -174,14 +175,19 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
       [`system.advancements.${advancement.id}`]: advancement.toObject(),
     });
 
-    this.item.system.advancements[advancement.id]?.renderSheet();
+    RenderAdvancementSheet(advancement);
   }
   /**
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
   static async #onViewAdvancement(event, target) {
-    this.item.system.advancements[target.dataset.advancementId]?.renderSheet();
+    const advancement =
+      this.item.system.advancements[target.dataset.advancementId];
+    if (!advancement) {
+      return;
+    }
+    RenderAdvancementSheet(advancement);
   }
   /**
    * @param {PointerEvent} event   The originating click event

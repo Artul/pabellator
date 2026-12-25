@@ -1,5 +1,8 @@
-import { AdvancementRegistry } from "./advancements/AdvancementRegistry.js";
-import { AdvancementData } from "./advancements/AdvancementData";
+import {
+  AdvancementDataModels,
+  AdvancementModelMap,
+  AdvancementType,
+} from "./advancements/AdvancementRegistry";
 
 const {
   HTMLField,
@@ -21,7 +24,7 @@ export interface ISpeciesDataModelSchema
   movementRate: foundry.data.fields.NumberField;
   creatureType: foundry.data.fields.NumberField;
   advancements: foundry.data.fields.TypedObjectField<
-    foundry.data.fields.TypedSchemaField<typeof AdvancementRegistry>
+    foundry.data.fields.TypedSchemaField<AdvancementModelMap>
   >;
 }
 
@@ -38,11 +41,7 @@ export class SpeciesDataModel extends foundry.abstract.TypeDataModel<
   declare movementRate: number;
   // @ts-ignore
   declare creatureType: string;
-  declare advancements: {
-    [x: string]: {
-      type: string;
-    } & AdvancementData;
-  };
+  declare advancements: Record<string, AdvancementType>;
   static defineSchema() {
     return {
       description: new HTMLField({ initial: "" }),
@@ -68,7 +67,7 @@ export class SpeciesDataModel extends foundry.abstract.TypeDataModel<
         }),
       }),
       advancements: new TypedObjectField(
-        new TypedSchemaField(AdvancementRegistry),
+        new TypedSchemaField(AdvancementDataModels),
       ),
     };
   }

@@ -18,6 +18,10 @@ import { SpeciesDataModel } from "./data-models/SpeciesDataModel.js";
 import { SpeciesSheet } from "./sheets/SpeciesSheet.js";
 import { MigrateItem } from "./utils/MigrateItem.js";
 
+globalThis.pabellator = {
+  config: PABELLATOR,
+};
+
 Hooks.once("init", async () => {
   console.log("PaBellator | Initializing Pen and Bellator System");
   InitKeybinds();

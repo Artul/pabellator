@@ -8,7 +8,6 @@ export class ScaleValueAdvancementData extends AdvancementData {
   static override type = "scaleValue";
   static override icon =
     "systems/pabellator/icons/advancements/ScaleValue.webp";
-  static override sheetClass = ScaleValueAdvancementSheet;
   static override defineSchema() {
     return {
       ...super.defineSchema(),

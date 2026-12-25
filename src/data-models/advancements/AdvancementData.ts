@@ -2,6 +2,7 @@ import { AdvancementSheet } from "../../applications/abstracts/AdvancementSheet.
 import { PaBellatorItem } from "../../documents/PaBellatorItem";
 import { ApplicationV2Constructor } from "../../types/ApplicationV2Constructor";
 import { DeepPartial } from "fvtt-types/utils";
+import { AdvancementRegistry, AdvancementType } from "./AdvancementRegistry";
 
 const { NumberField, StringField, DocumentIdField } = foundry.data.fields;
 
@@ -12,7 +13,7 @@ interface IAdvancementDataSchema extends foundry.data.fields.DataSchema {
   level: foundry.data.fields.NumberField;
 }
 
-export class AdvancementData extends foundry.abstract.DataModel<
+export abstract class AdvancementData extends foundry.abstract.DataModel<
   IAdvancementDataSchema,
   foundry.abstract.TypeDataModel<any, PaBellatorItem>
 > {
@@ -23,7 +24,6 @@ export class AdvancementData extends foundry.abstract.DataModel<
   declare level: number;
   static type: string = "base";
   static icon: string = "";
-  static sheetClass: ApplicationV2Constructor<{ advancement: AdvancementData }>;
   static defineSchema() {
     return {
       id: new DocumentIdField({ initial: () => foundry.utils.randomID() }),
@@ -47,28 +47,8 @@ export class AdvancementData extends foundry.abstract.DataModel<
   get item(): PaBellatorItem | null {
     return this.parent?.parent ?? null;
   }
-  /** Öffnet das Sheet (oder bringt es in den Vordergrund) und registriert es */
-  renderSheet() {
-    const appId = `advancement-sheet-${this.item?.uuid}-${this.id}`;
-    // Verhindert doppelte Fenster für dasselbe Advancement
-    const existing =
-      Object.values(ui.windows).find((window) => window.id === appId) ??
-      foundry.applications.instances.get(appId);
-    if (existing) {
-      // @ts-ignore
-      return existing.render({ force: true });
-    }
-    const sheet = new this.constructor.sheetClass({
-      id: appId,
-      advancement: this,
-    });
-    sheet.render({ force: true });
-    return sheet;
-  }
   /** Zentrales Update direkt auf dem Eltern-Item */
-  async update(
-    changes: DeepPartial<this["_source"]> & Record<string, unknown>,
-  ) {
+  async update(changes: Record<string, unknown>) {
     if (!this.item) {
       return;
     }
@@ -124,6 +104,7 @@ Hooks.on("updateItem", (item, changes) => {
       app.close();
     } else {
       // Referenz aktualisieren & Sheet neu rendern (Name, Level etc. aktualisieren sich)
+      // @ts-ignore
       app.advancement = updatedAdvancement;
       app.render();
     }

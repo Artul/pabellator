@@ -2,7 +2,7 @@ export function ChangeActionsMixin<
   TBase extends AnyConstructor<foundry.applications.api.ApplicationV2.Any>,
 >(Base: TBase) {
   abstract class ChangeActionsClass extends Base {
-    static CHANGE_ACTIONS: Record<string, ChangeActionHandler<any>> = {};
+    static CHANGE_ACTIONS: Record<string, ChangeActionHandler<any, any>> = {};
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     constructor(...args: any[]) {
@@ -34,12 +34,11 @@ export function ChangeActionsMixin<
 type AnyConstructor<T = object> = abstract new (...args: any[]) => T;
 
 // Typ für einzelne Change-Action-Handler
-export type ChangeActionHandler<TThis = unknown> = (
-  this: TThis,
-  event: Event,
-  target: HTMLElement,
-) => Promise<void> | void;
+export type ChangeActionHandler<
+  TThis = unknown,
+  TTarget extends HTMLElement = HTMLElement,
+> = (this: TThis, event: Event, target: TTarget) => Promise<void> | void;
 
 export interface ChangeActionsStatic {
-  CHANGE_ACTIONS: Record<string, ChangeActionHandler<any>>;
+  CHANGE_ACTIONS: Record<string, ChangeActionHandler<any, any>>;
 }
