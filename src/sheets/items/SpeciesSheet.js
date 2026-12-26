@@ -1,6 +1,6 @@
-import { MapAdvancements } from "../utils/MapAdvancements.ts";
-import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry.ts";
-import { RenderAdvancementSheet } from "../utils/RenderAdvancementSheet.ts";
+import { MapAdvancements } from "../../utils/MapAdvancements.ts";
+import { AdvancementRegistry } from "../../data-models/advancements/AdvancementRegistry.ts";
+import { RenderAdvancementSheet } from "../../utils/RenderAdvancementSheet.ts";
 
 export class SpeciesSheet extends foundry.applications.api.HandlebarsApplicationMixin(
   foundry.applications.sheets.ItemSheetV2,

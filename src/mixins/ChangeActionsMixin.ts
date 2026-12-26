@@ -1,3 +1,5 @@
+import { AnyConstructor } from "../types/AnyConstructor";
+
 export function ChangeActionsMixin<
   TBase extends AnyConstructor<foundry.applications.api.ApplicationV2.Any>,
 >(Base: TBase) {
@@ -30,9 +32,6 @@ export function ChangeActionsMixin<
   // Gibt den vollen ursprünglichen Typ TBase + unsere Mixin-Erweiterung zurück!
   return ChangeActionsClass as unknown as TBase & ChangeActionsStatic;
 }
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyConstructor<T = object> = abstract new (...args: any[]) => T;
-
 // Typ für einzelne Change-Action-Handler
 export type ChangeActionHandler<
   TThis = unknown,

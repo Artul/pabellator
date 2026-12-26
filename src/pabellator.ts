@@ -1,21 +1,21 @@
 import "./combat.js";
 import { PABELLATOR } from "./config";
-import { CharacterSheet } from "./sheets/CharacterSheet.js";
+import { CharacterSheet } from "./sheets/actors/CharacterSheet.js";
 import { CharacterDataModel } from "./data-models/CharacterDataModel";
 import { WeaponDataModel } from "./data-models/WeaponDataModel.js";
 import { ArmorDataModel } from "./data-models/ArmorDataModel.js";
 import { PaBellatorItem } from "./documents/PaBellatorItem.js";
 import { PaBellatorActor } from "./documents/PaBellatorActor.js";
-import { WeaponSheet } from "./sheets/WeaponSheet.js";
-import { OrdinaryItemSheet } from "./sheets/OrdinaryItemSheet.js";
-import { ArmorSheet } from "./sheets/ArmorSheet.js";
+import { WeaponSheet } from "./sheets/items/WeaponSheet.js";
+import { OrdinaryItemSheet } from "./sheets/items/OrdinaryItemSheet.js";
+import { ArmorSheet } from "./sheets/items/ArmorSheet.js";
 import { InitKeybinds } from "./keybinds.js";
 import { InitSettings } from "./settings.js";
 import { InitSpectatorCamera } from "./spectatorCamera.js";
 import { OrdinaryItemDataModel } from "./data-models/OrdinaryItemDataModel.js";
 import { PaBellatorTokenRuler } from "./PaBellatorTokenRuler.js";
 import { SpeciesDataModel } from "./data-models/SpeciesDataModel.js";
-import { SpeciesSheet } from "./sheets/SpeciesSheet.js";
+import { SpeciesSheet } from "./sheets/items/SpeciesSheet.js";
 import { MigrateItem } from "./utils/MigrateItem.js";
 
 globalThis.pabellator = {
