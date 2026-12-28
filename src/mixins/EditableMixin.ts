@@ -1,4 +1,7 @@
 import ApplicationV2 = foundry.applications.api.ApplicationV2;
+import DocumentSheetV2 = foundry.applications.api.DocumentSheetV2;
+import ItemSheetV2 = foundry.applications.sheets.ItemSheetV2;
+import ActorSheetV2 = foundry.applications.sheets.ActorSheetV2;
 import HandlebarsApplicationMixin = foundry.applications.api.HandlebarsApplicationMixin;
 import { BaseContext, BaseRenderOptions } from "../types/AppTypes";
 
@@ -7,22 +10,96 @@ export interface IEditableMixinContext {
   previousIsEditing: boolean;
 }
 
-// Verwendet ApplicationV2.DefaultOptions (mit DeepPartial), passend zu ItemSheetV2 / ActorSheetV2
 type HandlebarsAppConstructor = (new (
   ...args: any[]
 ) => ApplicationV2<any, any, any>) & {
   DEFAULT_OPTIONS?: ApplicationV2.DefaultOptions<any>;
   PARTS?: Record<string, HandlebarsApplicationMixin.HandlebarsTemplatePart>;
 };
-export type EditableSheetConstructor = ReturnType<typeof EditableMixin>;
+
+export declare class EditableItemSheet<
+  TContext extends ItemSheetV2.RenderContext & IEditableMixinContext =
+    ItemSheetV2.RenderContext & IEditableMixinContext,
+  TConfig extends ItemSheetV2.Configuration = ItemSheetV2.Configuration,
+  TRenderOptions extends ItemSheetV2.RenderOptions = ItemSheetV2.RenderOptions,
+> extends ItemSheetV2<TContext, TConfig, TRenderOptions> {
+  static override DEFAULT_OPTIONS: ApplicationV2.DefaultOptions<any>;
+  static PARTS: Record<
+    string,
+    HandlebarsApplicationMixin.HandlebarsTemplatePart
+  >;
+}
+
+export declare class EditableActorSheet<
+  TContext extends ActorSheetV2.RenderContext & IEditableMixinContext =
+    ActorSheetV2.RenderContext & IEditableMixinContext,
+  TConfig extends ActorSheetV2.Configuration = ActorSheetV2.Configuration,
+  TRenderOptions extends ActorSheetV2.RenderOptions =
+    ActorSheetV2.RenderOptions,
+> extends ActorSheetV2<TContext, TConfig, TRenderOptions> {
+  static override DEFAULT_OPTIONS: ApplicationV2.DefaultOptions<any>;
+  static PARTS: Record<
+    string,
+    HandlebarsApplicationMixin.HandlebarsTemplatePart
+  >;
+}
+
+export declare class EditableDocumentSheet<
+  TContext extends DocumentSheetV2.RenderContext<any> & IEditableMixinContext =
+    DocumentSheetV2.RenderContext<any> & IEditableMixinContext,
+  TConfig extends DocumentSheetV2.Configuration<any> =
+    DocumentSheetV2.Configuration<any>,
+  TRenderOptions extends DocumentSheetV2.RenderOptions =
+    DocumentSheetV2.RenderOptions,
+> extends DocumentSheetV2<any, TContext, TConfig, TRenderOptions> {
+  static override DEFAULT_OPTIONS: ApplicationV2.DefaultOptions<any>;
+  static PARTS: Record<
+    string,
+    HandlebarsApplicationMixin.HandlebarsTemplatePart
+  >;
+}
+
+export declare class EditableApplication<
+  TContext extends IEditableMixinContext = IEditableMixinContext,
+  TConfig extends ApplicationV2.Configuration = ApplicationV2.Configuration,
+  TRenderOptions extends ApplicationV2.RenderOptions =
+    ApplicationV2.RenderOptions,
+> extends ApplicationV2<TContext, TConfig, TRenderOptions> {
+  static override DEFAULT_OPTIONS: ApplicationV2.DefaultOptions<any>;
+  static PARTS: Record<
+    string,
+    HandlebarsApplicationMixin.HandlebarsTemplatePart
+  >;
+}
+
+export type EditableSheetConstructor = (new (
+  ...args: any[]
+) => ApplicationV2<IEditableMixinContext, any, any>) & {
+  DEFAULT_OPTIONS?: ApplicationV2.DefaultOptions<any>;
+  PARTS?: Record<string, HandlebarsApplicationMixin.HandlebarsTemplatePart>;
+};
+
 /**
  * Mixin, das einem ApplicationV2-Sheet (Actor/Item) einen Edit-Toggle-Modus hinzufügt
  * und alle bestehenden Context-, Options-, PARTS- und DEFAULT_OPTIONS-Typen durchreicht.
  */
+export function EditableMixin<
+  TBase extends new (...args: any[]) => ItemSheetV2<any, any, any>,
+>(Base: TBase): typeof EditableItemSheet;
+export function EditableMixin<
+  TBase extends new (...args: any[]) => ActorSheetV2<any, any, any>,
+>(Base: TBase): typeof EditableActorSheet;
+export function EditableMixin<
+  TBase extends new (...args: any[]) => DocumentSheetV2<any, any, any, any>,
+>(Base: TBase): typeof EditableDocumentSheet;
+export function EditableMixin<TBase extends HandlebarsAppConstructor>(
+  Base: TBase,
+): typeof EditableApplication;
+
 export function EditableMixin<TBase extends HandlebarsAppConstructor>(
   Base: TBase,
 ) {
-  return class EditableSheet extends Base {
+  class EditableSheet extends Base {
     #isEditing = false;
     #previousIsEditing = false;
 
@@ -92,5 +169,6 @@ export function EditableMixin<TBase extends HandlebarsAppConstructor>(
       await super._postRender(context, options);
       this.#previousIsEditing = this.#isEditing;
     }
-  };
+  }
+  return EditableSheet;
 }

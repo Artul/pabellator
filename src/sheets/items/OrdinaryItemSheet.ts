@@ -12,37 +12,36 @@ import {
 } from "../../mixins/HTMLFieldsMixin";
 
 const htmlFieldsConfig = {
-  description: "system.description",
-};
+  description: "document.system.description",
+} as const;
 
-interface IOrdinaryItemSheetContext
+export interface IOrdinaryItemSheetContext
   extends
     ItemSheetV2.RenderContext,
     IEditableMixinContext,
     IHTMLFieldsContext<typeof htmlFieldsConfig> {
+  user: User.Implementation;
   isOwner: boolean;
   item: PaBellatorItem;
   config: typeof pabellator.config;
   isGM: boolean;
 }
-interface IOrdinaryItemSheetConfiguration extends ItemSheetV2.Configuration {}
-interface IOrdinaryItemSheetRenderOptions
+export interface IOrdinaryItemSheetConfiguration
+  extends ItemSheetV2.Configuration {}
+export interface IOrdinaryItemSheetRenderOptions
   extends ItemSheetV2.RenderOptions, HandlebarsApplicationMixin.RenderOptions {}
 
-export class OrdinaryItemSheet extends HTMLFieldsMixin(
-  EditableMixin(
-    HandlebarsApplicationMixin(
-      ItemSheetV2<
-        IOrdinaryItemSheetContext,
-        IOrdinaryItemSheetConfiguration,
-        IOrdinaryItemSheetRenderOptions
-      >,
-    ),
-  ),
+export class OrdinaryItemSheet<
+  TContext extends IOrdinaryItemSheetContext = IOrdinaryItemSheetContext,
+  TConfig extends IOrdinaryItemSheetConfiguration =
+    IOrdinaryItemSheetConfiguration,
+  TRenderOptions extends IOrdinaryItemSheetRenderOptions =
+    IOrdinaryItemSheetRenderOptions,
+> extends HTMLFieldsMixin(
+  EditableMixin(HandlebarsApplicationMixin(ItemSheetV2)),
   htmlFieldsConfig,
-) {
+)<TContext, TConfig, TRenderOptions> {
   static override DEFAULT_OPTIONS = {
-    ...super.DEFAULT_OPTIONS,
     tag: "form",
     classes: [],
     form: {
@@ -72,14 +71,18 @@ export class OrdinaryItemSheet extends HTMLFieldsMixin(
     return this.item.name;
   }
   protected override _configureRenderOptions(
-    options: DeepPartial<IOrdinaryItemSheetRenderOptions>,
+    options: DeepPartial<TRenderOptions>,
   ) {
     super._configureRenderOptions(options);
-    options.parts = ["editToggle", "itemHeader", "itemDescription"];
+    (options as DeepPartial<IOrdinaryItemSheetRenderOptions>).parts = [
+      "editToggle",
+      "itemHeader",
+      "itemDescription",
+    ];
   }
   protected override async _prepareContext(
-    options: IOrdinaryItemSheetRenderOptions,
-  ): Promise<IOrdinaryItemSheetContext> {
+    options: DeepPartial<TRenderOptions> & { isFirstRender: boolean },
+  ): Promise<TContext> {
     const baseData = await super._prepareContext(options);
     return {
       ...baseData,
