@@ -2,17 +2,20 @@ import { AdvancementData } from "../../data-models/advancements/AdvancementData"
 import ApplicationV2 = foundry.applications.api.ApplicationV2;
 import HandlebarsApplicationMixin = foundry.applications.api.HandlebarsApplicationMixin;
 import { DeepPartial } from "fvtt-types/utils";
+import {
+  EditableMixin,
+  IEditableMixinContext,
+} from "../../mixins/EditableMixin";
 
 export interface IAdvancementSheetConfiguration
   extends ApplicationV2.Configuration {
   advancement: AdvancementData;
 }
-export interface IAdvancementSheetContext extends ApplicationV2.RenderContext {
+export interface IAdvancementSheetContext
+  extends ApplicationV2.RenderContext, IEditableMixinContext {
   isOwner: boolean;
   isGM: boolean;
   editable: boolean;
-  isEditing: boolean;
-  previousIsEditing: boolean;
   config: typeof pabellator.config;
   advancement: AdvancementData;
 }
@@ -27,14 +30,11 @@ export class AdvancementSheet<
     advancement: TAdvancement;
   } = IAdvancementSheetConfiguration & { advancement: TAdvancement },
   TRenderOptions extends IAdvancementRenderOptions = IAdvancementRenderOptions,
-> extends HandlebarsApplicationMixin(ApplicationV2)<
+> extends EditableMixin(HandlebarsApplicationMixin(ApplicationV2))<
   TContext,
   TConfig,
   TRenderOptions
 > {
-  private isEditing = false;
-  private previousIsEditing = false;
-
   private _advancement: TAdvancement;
   public constructor(options: DeepPartial<TConfig>) {
     super(options);
@@ -63,9 +63,7 @@ export class AdvancementSheet<
         submitOnChange: true,
         closeOnSubmit: false,
       },
-      actions: {
-        toggleEditing: AdvancementSheet.onToggleEditing,
-      },
+      actions: {},
       position: {
         width: 600,
       },
@@ -86,44 +84,27 @@ export class AdvancementSheet<
     },
   };
   protected override _configureRenderOptions(
-    options: DeepPartial<IAdvancementRenderOptions>,
+    options: DeepPartial<TRenderOptions>,
   ) {
     super._configureRenderOptions(options);
-    options.parts = ["editToggle", "header"];
+    (options as DeepPartial<IAdvancementRenderOptions>).parts = [
+      "editToggle",
+      "header",
+    ];
   }
   protected override async _prepareContext(
-    options: DeepPartial<TRenderOptions>,
+    options: DeepPartial<TRenderOptions> & { isFirstRender: boolean },
   ): Promise<TContext> {
-    const editable = game.user
-      ? (this.item?.canUserModify(game.user, "update") ?? false)
-      : false;
+    const baseData = await super._prepareContext(options);
     return {
+      ...baseData,
       isOwner: this.item?.isOwner ?? false,
       isGM: game.user?.isGM ?? false,
-      editable,
-      isEditing: editable ? this.isEditing : false,
-      previousIsEditing: this.previousIsEditing,
       config: CONFIG.PABELLATOR,
       advancement: this._advancement,
     } as unknown as TContext;
   }
-  protected override async _onRender(
-    context: DeepPartial<TContext>,
-    options: DeepPartial<TRenderOptions>,
-  ) {
-    await super._onRender(context, options);
-    const toggle = this.element.querySelector<HTMLElement>(".edit-toggle");
-    if (toggle) {
-      toggle.dataset.editing = String(context.isEditing);
-    }
-  }
-  protected override async _postRender(
-    context: DeepPartial<TContext>,
-    options: DeepPartial<TRenderOptions>,
-  ) {
-    super._postRender(context, options);
-    this.previousIsEditing = this.isEditing;
-  }
+
   private static async onSubmit(
     this: AdvancementSheet,
     event: SubmitEvent | Event,
@@ -132,12 +113,13 @@ export class AdvancementSheet<
   ) {
     await this._advancement.update(formData.object);
   }
-  private static async onToggleEditing(
-    this: AdvancementSheet,
-    event: PointerEvent,
-    target: HTMLElement,
-  ) {
-    this.isEditing = !this.isEditing;
-    await this.render();
+
+  protected override async _resolveEditable(
+    context: TContext & { editable?: boolean },
+    options: TRenderOptions,
+  ): Promise<boolean> {
+    return game.user
+      ? (this.item?.canUserModify(game.user, "update") ?? false)
+      : false;
   }
 }

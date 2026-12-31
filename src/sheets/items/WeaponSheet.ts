@@ -112,7 +112,7 @@ export class WeaponSheet<
     target: HTMLElement,
   ) {
     const choices = await this.promptManualProperty();
-    if (choices === undefined) {
+    if (choices == undefined) {
       return; // Abgebrochen
     }
     await this.item.system.rollAttack(choices);
@@ -127,7 +127,7 @@ export class WeaponSheet<
     target: HTMLElement,
   ) {
     const choices = await this.promptManualProperty();
-    if (choices === undefined) {
+    if (choices == undefined) {
       return; // Abgebrochen
     }
     await this.item.system.rollDamage(choices);
@@ -136,18 +136,16 @@ export class WeaponSheet<
    * Zeigt nur dann einen kurzen DialogV2, wenn die Waffe aktive "manual"-Properties besitzt.
    * Gibt ein Array der gewählten Keys zurück (oder null bei Abbruch).
    */
-  private async promptManualProperty() {
+  private async promptManualProperty(): Promise<Array<string>> {
     const manualKeys = Object.keys(this.document.system.properties).filter(
       (key) =>
         pabellator.config.weaponProperties[
           key as keyof typeof pabellator.config.weaponProperties
         ]?.mode === "manual" && this.document.system.properties[key]?.enabled,
     );
-
     if (manualKeys.length === 0) {
-      return null;
+      return [];
     }
-
     const optionsHtml = [
       `<label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
       <input type="radio" name="manualProp" value="" checked />
@@ -165,7 +163,7 @@ export class WeaponSheet<
 
     // Todo: is getting its own ApplicationV2 anyway so fixing the typing is not worth it as long as it works
     // @ts-ignore
-    return foundry.applications.api.DialogV2.prompt({
+    return await foundry.applications.api.DialogV2.prompt({
       window: { title: this.document.name },
       content: `<form>${optionsHtml}</form>`,
       ok: {
@@ -173,7 +171,7 @@ export class WeaponSheet<
         callback: (event: PointerEvent, button: HTMLButtonElement) =>
           button.form?.querySelector<HTMLInputElement>(
             'input[name="manualProp"]:checked',
-          )?.value || null,
+          )?.value || [],
       },
       rejectClose: false,
     });

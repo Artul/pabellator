@@ -6,6 +6,7 @@ import HandlebarsApplicationMixin = foundry.applications.api.HandlebarsApplicati
 import { BaseContext, BaseRenderOptions } from "../types/AppTypes";
 
 export interface IEditableMixinContext {
+  editable: boolean;
   isEditing: boolean;
   previousIsEditing: boolean;
 }
@@ -28,6 +29,10 @@ export declare class EditableItemSheet<
     string,
     HandlebarsApplicationMixin.HandlebarsTemplatePart
   >;
+  protected _resolveEditable(
+    baseContext: TContext & { editable?: boolean },
+    options: TRenderOptions,
+  ): Promise<boolean>;
 }
 
 export declare class EditableActorSheet<
@@ -42,6 +47,10 @@ export declare class EditableActorSheet<
     string,
     HandlebarsApplicationMixin.HandlebarsTemplatePart
   >;
+  protected _resolveEditable(
+    baseContext: TContext & { editable?: boolean },
+    options: TRenderOptions,
+  ): Promise<boolean>;
 }
 
 export declare class EditableDocumentSheet<
@@ -57,6 +66,10 @@ export declare class EditableDocumentSheet<
     string,
     HandlebarsApplicationMixin.HandlebarsTemplatePart
   >;
+  protected _resolveEditable(
+    baseContext: TContext & { editable?: boolean },
+    options: TRenderOptions,
+  ): Promise<boolean>;
 }
 
 export declare class EditableApplication<
@@ -70,6 +83,10 @@ export declare class EditableApplication<
     string,
     HandlebarsApplicationMixin.HandlebarsTemplatePart
   >;
+  protected _resolveEditable(
+    baseContext: TContext & { editable?: boolean },
+    options: TRenderOptions,
+  ): Promise<boolean>;
 }
 
 export type EditableSheetConstructor = (new (
@@ -78,6 +95,16 @@ export type EditableSheetConstructor = (new (
   DEFAULT_OPTIONS?: ApplicationV2.DefaultOptions<any>;
   PARTS?: Record<string, HandlebarsApplicationMixin.HandlebarsTemplatePart>;
 };
+
+/**
+ * Callback-Typ, um zu ermitteln, ob das Sheet grundsätzlich editierbar (`editable`) ist.
+ * `this` ist voll auf die Instanz der Basisklasse (z. B. ItemSheetV2) typisiert.
+ */
+type EditableResolver<TBase extends HandlebarsAppConstructor> = (
+  this: InstanceType<TBase>,
+  context: BaseContext<TBase>,
+  options: BaseRenderOptions<TBase>,
+) => boolean;
 
 /**
  * Mixin, das einem ApplicationV2-Sheet (Actor/Item) einen Edit-Toggle-Modus hinzufügt
@@ -138,12 +165,14 @@ export function EditableMixin<TBase extends HandlebarsAppConstructor>(
     protected override async _prepareContext(
       options: BaseRenderOptions<TBase>,
     ): Promise<BaseContext<TBase> & IEditableMixinContext> {
-      const context = (await super._prepareContext(
+      const baseContext = (await super._prepareContext(
         options,
       )) as BaseContext<TBase>;
+      const editable = await this._resolveEditable(baseContext, options);
       return {
-        ...context,
-        isEditing: context.editable ? this.#isEditing : false,
+        ...baseContext,
+        editable,
+        isEditing: editable ? this.#isEditing : false,
         previousIsEditing: this.#previousIsEditing,
       };
     }
@@ -168,6 +197,13 @@ export function EditableMixin<TBase extends HandlebarsAppConstructor>(
     ): Promise<void> {
       await super._postRender(context, options);
       this.#previousIsEditing = this.#isEditing;
+    }
+
+    protected async _resolveEditable(
+      baseContext: BaseContext<TBase> & { editable?: boolean },
+      options: BaseRenderOptions<TBase>,
+    ): Promise<boolean> {
+      return Boolean(baseContext.editable);
     }
   }
   return EditableSheet;

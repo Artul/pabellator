@@ -44,7 +44,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       overrides: AnyObject;
     };
   };
-  static defineSchema() {
+  static override defineSchema() {
     return {
       ...super.defineSchema(),
       attackRoll: new SchemaField({
@@ -54,7 +54,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
           choices: () => ({
             "": "",
             ...Object.fromEntries(
-              CONFIG.PABELLATOR.attackRollAttributes.map((entry) => [
+              pabellator.config.attackRollAttributes.map((entry) => [
                 entry,
                 `PABELLATOR.attributes.${entry}`,
               ]),
@@ -67,7 +67,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
           choices: () => ({
             "": "",
             ...Object.fromEntries(
-              CONFIG.PABELLATOR.attackRollSkills.map((entry) => [
+              pabellator.config.attackRollSkills.map((entry) => [
                 entry,
                 `PABELLATOR.skills.${entry}`,
               ]),
@@ -89,7 +89,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
    * 1. Wendet alle "passive"-Eigenschaften direkt in prepareDerivedData an,
    * damit sie auf dem Sheet schon als Standardwerte sichtbar sind.
    */
-  prepareDerivedData() {
+  public override prepareDerivedData() {
     for (const [propertyKey, propertyOverrides] of Object.entries(
       this.properties,
     )) {
@@ -101,7 +101,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
           propertyKey as keyof typeof pabellator.config.weaponProperties
         ];
       if (config?.mode === "passive") {
-        this.#applyOverridesToTarget(
+        this.applyOverridesToTarget(
           this,
           propertyKey as keyof typeof pabellator.config.weaponProperties,
           propertyOverrides,
@@ -113,12 +113,11 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
    * Berechnet die finalen Attack- und Damage-Daten für einen Angriff.
    * @param {string|null} manualChoice - Key der vom Spieler gewählten "manual"-Property (z.B. "versatile")
    */
-  resolveAttackData(manualChoice: string | null = null): {
+  public resolveAttackData(manualChoice: string | null = null): {
     attackRoll: IAttackRoll;
     damageRoll: DamageData;
   } {
     const rollData = this.parent?.actor?.getRollData() ?? {};
-
     // 1. Startzustand klonen (enthält bereits "passive"-Properties aus prepareDerivedData)
     const resolved = {
       attackRoll: foundry.utils.deepClone(this.attackRoll),
@@ -126,10 +125,9 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
         parent: this.parent,
       }),
     };
-
     // 2. Alle aktiven "best"-Properties mit ihren gespeicherten Override-Werten sammeln
     const activeBestProperties = Object.entries(
-      CONFIG.PABELLATOR.weaponProperties,
+      pabellator.config.weaponProperties,
     )
       .filter(
         ([key, cfg]) => cfg.mode === "best" && this.properties[key]?.enabled,
@@ -137,10 +135,9 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       .map(([key]) => [key, this.properties[key].overrides ?? {}]) as [
       [string, AnyObject],
     ];
-
     // 3. Für attackRoll und damageRoll GETRENNT das beste Ergebnis unter allen "best"-Properties finden
-    let bestAttackMax = this.#getMaxAttackTotal(resolved.attackRoll, rollData);
-    let bestDamageMax = this.#getMaxDamageTotal(resolved.damageRoll, rollData);
+    let bestAttackMax = this.getMaxAttackTotal(resolved.attackRoll, rollData);
+    let bestDamageMax = this.getMaxDamageTotal(resolved.damageRoll, rollData);
 
     for (const [propKey, propOverrides] of activeBestProperties) {
       // Kandidat mit diesem einen "best"-Override testen
@@ -150,14 +147,14 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
           parent: this.parent,
         }),
       };
-      this.#applyOverridesToTarget(
+      this.applyOverridesToTarget(
         candidate,
         propKey as keyof typeof pabellator.config.weaponProperties,
         propOverrides,
       );
 
       // A) Prüfen, ob dieser Kandidat einen besseren attackRoll liefert
-      const candAttackMax = this.#getMaxAttackTotal(
+      const candAttackMax = this.getMaxAttackTotal(
         candidate.attackRoll,
         rollData,
       );
@@ -167,7 +164,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       }
 
       // B) Unabhängig davon prüfen, ob dieser Kandidat einen besseren damageRoll liefert
-      const candDamageMax = this.#getMaxDamageTotal(
+      const candDamageMax = this.getMaxDamageTotal(
         candidate.damageRoll,
         rollData,
       );
@@ -189,7 +186,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       ].mode === "manual" &&
       this.properties[chosenManualKey]?.enabled
     ) {
-      this.#applyOverridesToTarget(
+      this.applyOverridesToTarget(
         resolved,
         chosenManualKey,
         this.properties[chosenManualKey].overrides ?? {},
@@ -198,11 +195,11 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
     return resolved;
   }
 
-  async GetAttackRollBonusFormula() {
+  public async GetAttackRollBonusFormula() {
     try {
       const rollData = this.parent?.actor?.getRollData() ?? {};
       const { attackRoll } = this.resolveAttackData();
-      const rawRollFormula = this.#buildAttackRollBonuses(attackRoll);
+      const rawRollFormula = this.buildAttackRollBonuses(attackRoll);
       const roll = await new Roll(rawRollFormula, rollData).evaluate();
       return roll.formula;
     } catch (error) {
@@ -210,7 +207,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       return "-";
     }
   }
-  async GetDamageRollFormula() {
+  public async GetDamageRollFormula() {
     const rollData = this.parent?.actor?.getRollData() ?? {};
     const roll = await this.resolveAttackData()
       .damageRoll.toRoll(rollData)
@@ -220,7 +217,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
   /**
    * Hilfsmethode: Überschreibt gezielt erlaubte Pfade auf einem Ziel-Objekt
    */
-  #applyOverridesToTarget(
+  private applyOverridesToTarget(
     target: object,
     propertyKey: keyof typeof pabellator.config.weaponProperties,
     propertyOverrides: AnyObject,
@@ -237,7 +234,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
   /**
    * Hilfsmethode: Berechnet das theoretische Maximum für attackRoll (Attribute + Skill + Bonus)
    */
-  #getMaxAttackTotal(attackRoll: IAttackRoll, rollData: AnyObject) {
+  private getMaxAttackTotal(attackRoll: IAttackRoll, rollData: AnyObject) {
     const attributeValue =
       foundry.utils.getProperty(
         rollData,
@@ -259,19 +256,19 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
   /**
    * Hilfsmethode: Berechnet das theoretische Maximum für damageRoll
    */
-  #getMaxDamageTotal(damageData: DamageData, rollData: AnyObject) {
+  private getMaxDamageTotal(damageData: DamageData, rollData: AnyObject) {
     return damageData.toRoll(rollData).evaluateSync({ maximize: true }).total;
   }
   /**
    * Führt den Angriffswurf aus und postet ihn in den Chat.
-   * @param {string[]} manualChoices - Optionale manuelle Properties (z.B. ["versatile"])
+   * @param {string} manualChoice - Optionale manuelle Properties (z.B. ["versatile"])
    */
-  async rollAttack(manualChoices: string[] = []) {
+  public async rollAttack(manualChoice: string | null = null) {
     const actor = this.parent.actor;
     const rollData = actor?.getRollData() ?? {};
-    const { attackRoll } = this.resolveAttackData(manualChoices[0]);
+    const { attackRoll } = this.resolveAttackData(manualChoice);
     const roll = await new Roll(
-      `1d20 + ${this.#buildAttackRollBonuses(attackRoll)}`,
+      `1d20 + ${this.buildAttackRollBonuses(attackRoll)}`,
       rollData,
     ).evaluate();
     return roll.toMessage({
@@ -279,7 +276,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       flavor: `${this.parent.name} — ${game.i18n?.localize("PABELLATOR.sheets.weapon.attackRollTitle")}`,
     });
   }
-  #buildAttackRollBonuses(attackRoll: IAttackRoll) {
+  private buildAttackRollBonuses(attackRoll: IAttackRoll) {
     const parts = [];
     if (attackRoll.attribute) {
       parts.push(`@attributes.${attackRoll.attribute}.modifier`);
@@ -302,12 +299,12 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
   }
   /**
    * Führt den Schadenswurf aus und postet ihn in den Chat.
-   * @param {string[]} manualChoices - Optionale manuelle Properties (z.B. ["versatile"])
+   * @param {string} manualChoice - Optionale manuelle Properties (z.B. ["versatile"])
    */
-  async rollDamage(manualChoices: string[] = []) {
+  public async rollDamage(manualChoice: string | null = null) {
     const actor = this.parent.actor;
     const rollData = actor?.getRollData() ?? {};
-    const { damageRoll } = this.resolveAttackData(manualChoices[0]);
+    const { damageRoll } = this.resolveAttackData(manualChoice);
 
     const roll = await damageRoll.toRoll(rollData).evaluate();
     const typeLabel = damageRoll.type
@@ -326,7 +323,10 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
    * @param {"normal"|"advantage"|"disadvantage"} [options.advantageMode="normal"]
    * @param {string|null} [options.manualChoice=null]
    */
-  async useWeapon({ advantageMode = "normal", manualChoice = null } = {}) {
+  public async useWeapon({
+    advantageMode = "normal",
+    manualChoice = null,
+  } = {}) {
     const actor = this.parent.actor;
     const rollData = actor?.getRollData() ?? {};
     const { attackRoll, damageRoll } = this.resolveAttackData(manualChoice);
@@ -337,7 +337,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
 
     const attackFormulaParts = [
       baseDiceFormula,
-      this.#buildAttackRollBonuses(attackRoll),
+      this.buildAttackRollBonuses(attackRoll),
     ];
 
     const evaluatedAttackRoll = await new Roll(
@@ -353,7 +353,7 @@ export class WeaponDataModel extends EquipmentDataModel<IWeaponDataModelSchema> 
       .filter(
         ([propertyKey, propertyData]) =>
           propertyData?.enabled &&
-          (CONFIG.PABELLATOR.weaponProperties[
+          (pabellator.config.weaponProperties[
             propertyKey as keyof typeof pabellator.config.weaponProperties
           ].mode !== "manual" ||
             manualChoice === propertyKey),
