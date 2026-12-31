@@ -1,37 +1,29 @@
-import { PrepareAttributes, PrepareSkills } from "../utils/utils.js";
 import { EquipmentDataModel } from "./abstracts/EquipmentDataModel.js";
+import { PrepareAttributes } from "../utils/PrepareAttributes";
+import { PrepareSkills } from "../utils/PrepareSkills";
+import { IValueAndModifierData } from "../types/IValueAndModifierData";
 
 const { SchemaField, NumberField, TypedObjectField, HTMLField } =
   foundry.data.fields;
 
-interface ICharacterDataModelSchema extends foundry.data.fields.DataSchema {
-  age: foundry.data.fields.NumberField;
-  level: foundry.data.fields.NumberField;
-  health: foundry.data.fields.SchemaField<{
-    value: foundry.data.fields.NumberField;
-    maximum: foundry.data.fields.NumberField;
-    temporary: foundry.data.fields.NumberField;
-    deathProgress: foundry.data.fields.NumberField;
-  }>;
-  healthGainsByLevel: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
-  attributes: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
-  skills: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
-  movement: foundry.data.fields.SchemaField<{
-    granted: foundry.data.fields.NumberField;
-  }>;
-  currencies: foundry.data.fields.TypedObjectField<foundry.data.fields.NumberField>;
-  biography: foundry.data.fields.HTMLField;
-}
+type CharacterDerivedData = {
+  attributes: Record<string, IValueAndModifierData>;
+  skills: Record<string, IValueAndModifierData>;
+};
 
 export class CharacterDataModel extends foundry.abstract.TypeDataModel<
   ReturnType<typeof CharacterDataModel.defineSchema>,
-  Actor.Implementation
+  Actor.Implementation,
+  {},
+  CharacterDerivedData
 > {
   declare movement: {
     granted: number;
     base: number;
     speed: number;
   };
+  declare attributes: Record<string, IValueAndModifierData>;
+  declare skills: Record<string, IValueAndModifierData>;
   static override defineSchema() {
     return {
       age: new NumberField({ integer: true, initial: 20 }),
@@ -65,8 +57,8 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
     const baseSpeed = Math.max(0, Number(species?.system?.movementRate ?? 6));
     this.movement.base = baseSpeed;
     this.movement.speed = baseSpeed;
-    this.attributes = PrepareAttributes(this.attributes);
-    this.skills = PrepareSkills(this.skills);
+    this.attributes = PrepareAttributes(this._source.attributes);
+    this.skills = PrepareSkills(this._source.skills);
   }
   getRollData() {
     return {

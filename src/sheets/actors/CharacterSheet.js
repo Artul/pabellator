@@ -1,6 +1,7 @@
-import { GetAdvantageMode, GetBaseRollDice } from "../../utils/utils.js";
+import { GetBaseRollDice } from "../../utils/GetBaseRollDice.ts";
 import { ChangeActionsMixin } from "../../mixins/ChangeActionsMixin.ts";
 import { ItemSelectionDialog } from "../../applications/ItemSelectionDialog.ts";
+import { GetAdvantageMode } from "../../utils/GetAdvantageMode.ts";
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
 

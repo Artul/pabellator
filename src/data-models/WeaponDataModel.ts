@@ -4,7 +4,7 @@ import {
 } from "./abstracts/EquipmentDataModel";
 import { DamageField } from "../data-fields/DamageField.js";
 import { FormulaField } from "../data-fields/FormulaField.js";
-import { GetBaseRollDice } from "../utils/utils.js";
+import { GetBaseRollDice } from "../utils/GetBaseRollDice.js";
 import { DamageData } from "./fields/DamageData.js";
 import { IAttackRoll } from "../types/IAttackRoll";
 import { AnyObject } from "fvtt-types/utils";
