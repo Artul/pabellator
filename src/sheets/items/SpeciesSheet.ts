@@ -1,22 +1,60 @@
-import { MapAdvancements } from "../../utils/MapAdvancements.ts";
-import { AdvancementRegistry } from "../../data-models/advancements/AdvancementRegistry.ts";
-import { RenderAdvancementSheet } from "../../utils/RenderAdvancementSheet.ts";
+import ItemSheetV2 = foundry.applications.sheets.ItemSheetV2;
+import ApplicationV2 = foundry.applications.api.ApplicationV2;
+import HandlebarsApplicationMixin = foundry.applications.api.HandlebarsApplicationMixin;
+import {
+  IAdvancementGroup,
+  MapAdvancements,
+} from "../../utils/MapAdvancements";
+import { AdvancementRegistry } from "../../data-models/advancements/AdvancementRegistry";
+import { RenderAdvancementSheet } from "../../utils/RenderAdvancementSheet";
+import {
+  EditableMixin,
+  IEditableMixinContext,
+} from "../../mixins/EditableMixin";
+import {
+  HTMLFieldsMixin,
+  IHTMLFieldsContext,
+} from "../../mixins/HTMLFieldsMixin";
+import { PaBellatorItem } from "../../documents/PaBellatorItem";
+import { DeepPartial } from "fvtt-types/utils";
 
-export class SpeciesSheet extends foundry.applications.api.HandlebarsApplicationMixin(
-  foundry.applications.sheets.ItemSheetV2,
-) {
-  isEditing = false;
-  previousIsEditing = false;
-  isEditingDescription = false;
+const htmlFieldsConfig = {
+  description: "document.system.description",
+} as const;
+
+export interface ISpeciesSheetContext
+  extends
+    ItemSheetV2.RenderContext,
+    IEditableMixinContext,
+    IHTMLFieldsContext<typeof htmlFieldsConfig> {
+  user: User.Implementation;
+  isOwner: boolean;
+  item: PaBellatorItem;
+  config: typeof pabellator.config;
+  isGM: boolean;
+  tabs: Record<string, ApplicationV2.Tab>;
+  advancements: Array<IAdvancementGroup>;
+}
+export interface ISpeciesSheetConfiguration extends ItemSheetV2.Configuration {}
+export interface ISpeciesSheetRenderOptions
+  extends ItemSheetV2.RenderOptions, HandlebarsApplicationMixin.RenderOptions {}
+
+export class SpeciesSheet<
+  TContext extends ISpeciesSheetContext = ISpeciesSheetContext,
+  TConfig extends ISpeciesSheetConfiguration = ISpeciesSheetConfiguration,
+  TRenderOptions extends ISpeciesSheetRenderOptions =
+    ISpeciesSheetRenderOptions,
+> extends HTMLFieldsMixin(
+  EditableMixin(HandlebarsApplicationMixin(ItemSheetV2)),
+  htmlFieldsConfig,
+)<TContext, TConfig, TRenderOptions> {
   static DEFAULT_OPTIONS = {
     tag: "form",
     classes: [],
     actions: {
-      toggleEditing: SpeciesSheet.#onToggleEditing,
-      editDescription: SpeciesSheet.#onEditDescription,
-      addAdvancement: SpeciesSheet.#onAddAdvancement,
-      viewAdvancement: SpeciesSheet.#onViewAdvancement,
-      removeAdvancement: SpeciesSheet.#onRemoveAdvancement,
+      addAdvancement: SpeciesSheet.onAddAdvancement,
+      viewAdvancement: SpeciesSheet.onViewAdvancement,
+      removeAdvancement: SpeciesSheet.onRemoveAdvancement,
     },
     form: {
       submitOnChange: true,
@@ -66,76 +104,43 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
   get title() {
     return this.item.name;
   }
-  _configureRenderOptions(options) {
+  _configureRenderOptions(options: DeepPartial<TRenderOptions>) {
     super._configureRenderOptions(options);
-    options.parts = ["editToggle", "speciesHeader", "speciesSheet"];
+    (options as DeepPartial<ISpeciesSheetRenderOptions>).parts = [
+      "editToggle",
+      "speciesHeader",
+      "speciesSheet",
+    ];
   }
-  async _prepareContext(options) {
+  async _prepareContext(
+    options: DeepPartial<TRenderOptions> & { isFirstRender: boolean },
+  ) {
     const baseData = await super._prepareContext(options);
     return {
+      ...baseData,
       isOwner: baseData.document.isOwner,
       editable: baseData.editable,
-      isEditing: baseData.editable ? this.isEditing : false,
-      previousIsEditing: this.previousIsEditing,
-      isEditingDescription: this.isEditing ? this.isEditingDescription : false,
       item: baseData.document,
       config: CONFIG.PABELLATOR,
       isGM: baseData.user.isGM,
       tabs: this._prepareTabs("primary"),
-      enrichedDescription:
-        await foundry.applications.ux.TextEditor.implementation.enrichHTML(
-          baseData.document.system.description,
-          { async: true, relativeTo: baseData.document },
-        ),
       advancements: MapAdvancements(baseData.document.system.advancements),
     };
   }
-  async _onRender(context, options) {
-    await super._onRender(context, options);
-    const toggle = this.element.querySelector(".edit-toggle");
-    if (toggle) {
-      toggle.dataset.editing = String(context.isEditing);
-    }
-  }
-  async _postRender(context, options) {
-    super._postRender(context, options);
-    this.previousIsEditing = this.isEditing;
-  }
-  _prepareSubmitData(event, form, formData) {
-    if (
-      event.type === "change" &&
-      event.target === this.element.querySelector("prose-mirror")
-    ) {
-      this.isEditingDescription = false;
-    }
-    return super._prepareSubmitData(event, form, formData);
-  }
   /**
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
-  static async #onToggleEditing(event, target) {
-    this.isEditing = !this.isEditing;
-    await this.render();
-  }
-  /**
-   * @param {PointerEvent} event   The originating click event
-   * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
-   */
-  static async #onEditDescription(event, target) {
-    this.isEditingDescription = true;
-    await this.render();
-  }
-  /**
-   * @param {PointerEvent} event   The originating click event
-   * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
-   */
-  static async #onAddAdvancement(event, target) {
+  private static async onAddAdvancement(
+    this: SpeciesSheet,
+    event: PointerEvent,
+    target: HTMLElement,
+  ) {
     const options = Object.keys(AdvancementRegistry)
       .map(
         (Type) => `
             <option value="${Type}">
-                ${game.i18n.localize(`PABELLATOR.advancements.${Type}`)}
+                ${game.i18n?.localize(`PABELLATOR.advancements.${Type}`)}
             </option>
         `,
       )
@@ -143,23 +148,28 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
 
     const content = `
         <div class="form-group">
-            <label>${game.i18n.localize("PABELLATOR.dialogs.add-advancement-dialog.select-type")}</label>
+            <label>${game.i18n?.localize("PABELLATOR.dialogs.add-advancement-dialog.select-type")}</label>
             <select name="advancementType">
                 ${options}
             </select>
         </div>
     `;
-
+    // Todo: is getting its own ApplicationV2 anyway so fixing the typing is not worth it as long as it works
+    // @ts-ignore
     const type = await foundry.applications.api.DialogV2.prompt({
       window: {
-        title: game.i18n.localize(
+        title: game.i18n?.localize(
           "PABELLATOR.dialogs.add-advancement-dialog.title",
         ),
       },
       content,
       ok: {
-        label: game.i18n.localize("PABELLATOR.common.confirm"),
-        callback: (event, button, dialog) => {
+        label: game.i18n?.localize("PABELLATOR.common.confirm"),
+        callback: (
+          event: PointerEvent,
+          button: HTMLButtonElement,
+          dialog: any,
+        ) => {
           return dialog.element.querySelector('[name="advancementType"]').value;
         },
       },
@@ -168,20 +178,27 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
 
     if (!type) return;
     // Erstellen des ausgewählten Advancements.
-    const AdvancementModel = AdvancementRegistry[type];
-    if (!AdvancementModel) return;
+    const AdvancementModel = AdvancementRegistry[type].dataClass;
+    if (!AdvancementModel) {
+      return;
+    }
     const advancement = new AdvancementModel();
+    // Todo: fix
+    // @ts-ignore
     await this.item.update({
       [`system.advancements.${advancement.id}`]: advancement.toObject(),
     });
-
-    RenderAdvancementSheet(advancement);
+    RenderAdvancementSheet(this.item.system.advancements[advancement.id]);
   }
   /**
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
-  static async #onViewAdvancement(event, target) {
+  private static async onViewAdvancement(
+    this: SpeciesSheet,
+    event: PointerEvent,
+    target: HTMLElement,
+  ) {
     const advancement =
       this.item.system.advancements[target.dataset.advancementId];
     if (!advancement) {
@@ -193,7 +210,11 @@ export class SpeciesSheet extends foundry.applications.api.HandlebarsApplication
    * @param {PointerEvent} event   The originating click event
    * @param {HTMLElement} target   The capturing HTML element that defined [data-action]
    */
-  static async #onRemoveAdvancement(event, target) {
+  private static async onRemoveAdvancement(
+    this: SpeciesSheet,
+    event: PointerEvent,
+    target: HTMLElement,
+  ) {
     const advancement =
       this.item.system.advancements[target.dataset.advancementId];
     if (!advancement) {

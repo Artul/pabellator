@@ -1,6 +1,12 @@
 import { AdvancementRegistry } from "../data-models/advancements/AdvancementRegistry";
+import { AdvancementData } from "../data-models/advancements/AdvancementData";
 
-export function MapAdvancements(items: Item[]) {
+export interface IAdvancementGroup {
+  readonly level: number;
+  readonly advancements: Array<AdvancementData>;
+}
+
+export function MapAdvancements(items: Item[]): Array<IAdvancementGroup> {
   if (!items) {
     return [];
   }

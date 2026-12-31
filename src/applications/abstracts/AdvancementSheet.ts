@@ -35,16 +35,24 @@ export class AdvancementSheet<
   private isEditing = false;
   private previousIsEditing = false;
 
-  public get advancement(): TAdvancement {
-    return this.options.advancement;
+  private _advancement: TAdvancement;
+  public constructor(options: DeepPartial<TConfig>) {
+    super(options);
+    this._advancement = options.advancement as TAdvancement;
+  }
+  get advancement(): TAdvancement {
+    return this._advancement;
+  }
+  set advancement(value: TAdvancement) {
+    this._advancement = value;
   }
   public get item() {
-    return this.advancement.item;
+    return this._advancement.item;
   }
 
   // Fenstertitel aktualisiert sich bei Umbenennung im Spezies-Sheet automatisch!
   public get title(): string {
-    return `${this.item?.name}: ${this.advancement.name}`;
+    return `${this.item?.name}: ${this._advancement.name}`;
   }
 
   static override DEFAULT_OPTIONS: DeepPartial<IAdvancementSheetConfiguration> =
@@ -96,7 +104,7 @@ export class AdvancementSheet<
       isEditing: editable ? this.isEditing : false,
       previousIsEditing: this.previousIsEditing,
       config: CONFIG.PABELLATOR,
-      advancement: this.advancement,
+      advancement: this._advancement,
     } as unknown as TContext;
   }
   protected override async _onRender(
@@ -122,7 +130,7 @@ export class AdvancementSheet<
     form: HTMLFormElement,
     formData: foundry.applications.ux.FormDataExtended,
   ) {
-    await this.advancement.update(formData.object);
+    await this._advancement.update(formData.object);
   }
   private static async onToggleEditing(
     this: AdvancementSheet,

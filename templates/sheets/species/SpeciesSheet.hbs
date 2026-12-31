@@ -4,12 +4,13 @@
     {{> "systems/pabellator/templates/components/HtmlEditor.hbs"
       document=item
       fieldName="system.description"
+      field="description"
       text=item.system.description
-      enrichedText=enrichedDescription
+      enrichedText=@root.enrichedFields.description
       title=(localize "PABELLATOR.sheets.item.description")
       isEditingDocument=@root.isEditing
-      isEditing=@root.isEditingDescription
-      editAction="editDescription"
+      isEditing=@root.isEditingFields.description
+      editAction="editHTMLField"
     }}
   </section>
   {{> "systems/pabellator/templates/sheets/species/SpeciesDetails.hbs"}}

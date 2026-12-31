@@ -104,7 +104,6 @@ Hooks.on("updateItem", (item, changes) => {
       app.close();
     } else {
       // Referenz aktualisieren & Sheet neu rendern (Name, Level etc. aktualisieren sich)
-      // @ts-ignore
       app.advancement = updatedAdvancement;
       app.render();
     }
